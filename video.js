@@ -1,4 +1,4 @@
-(() => {
+(window.portfolioSections ||= {})["video"] = function (listen) {
   'use strict';
   const $ = selector => document.querySelector(selector);
   const video = $('#experience-video');
@@ -171,8 +171,8 @@
     try { await navigator.clipboard.writeText($('#chapter-url').value); $('#share-status').textContent = 'Chapter link copied.'; }
     catch { $('#chapter-url').focus(); $('#chapter-url').select(); $('#share-status').textContent = 'The link is selected. Use your device’s copy command.'; }
   });
-  window.addEventListener('message', event => {
+  listen(window, 'message', event => {
     if (event.source === window.parent && event.origin === location.origin && event.data?.type === 'portfolio:pause') { if (pending) pending.play = false; video.pause(); }
   });
   selectMedia(cut, true);
-})();
+};

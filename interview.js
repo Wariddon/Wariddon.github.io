@@ -1,4 +1,4 @@
-(() => {
+(window.portfolioSections ||= {})["interview"] = function (listen) {
   const steps = [
     { key: 'film', name: 'Career film', title: 'Start with a 45-second overview.', href: 'video.html?cut=short&v=20261106-scb' },
     { key: 'slides', name: 'Presentation', title: 'Open the seven-slide presentation.', href: 'presentation.html?deck=short&v=20261106-scb' },
@@ -71,8 +71,8 @@
     setPresenting(true);
     if (document.fullscreenEnabled && shell.requestFullscreen) { try { await shell.requestFullscreen(); } catch {} }
   });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') leave(); });
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setPresenting(false); });
+  listen(document, 'keydown', event => { if (event.key === 'Escape') leave(); });
+  listen(document, 'fullscreenchange', () => { if (!document.fullscreenElement) setPresenting(false); });
   const fromAddress = () => { const found = steps.findIndex(step => `#${step.key}` === location.hash); show(found < 0 ? 0 : found, false); };
-  window.addEventListener('hashchange', fromAddress); fromAddress();
-})();
+  listen(window, 'hashchange', fromAddress); fromAddress();
+};

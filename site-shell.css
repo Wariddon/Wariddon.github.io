@@ -197,3 +197,43 @@
   .asset-preview button { min-height: 44px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding-inline: 16px; }
   .asset-preview :is(iframe, img, video) { display: block; width: 100%; height: min(72vh, 54rem); border: 0; object-fit: contain; }
 }
+
+/* Keep the profile, its summary and the actions within one reading band. */
+@media screen {
+  .cv .cv-identity strong { display: block; color: var(--teal); }
+  .cv .cv-identity h1 { max-width: none; }
+  .cv .cv-identity p { color: var(--muted); margin: 4px 0 0; }
+  .cv .contacts { display: grid; justify-content: start; gap: 4px; }
+  .cv-actions, .cv-channels { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+  .cv .contacts a { display: inline-flex; align-items: center; min-height: 40px; }
+  .interview-main > #interview-present { margin-inline-start: 12px; }
+  .interview-main .interview-intro { clear: none; display: flow-root; }
+  .interview-main .interview-intro p { max-width: 72ch; margin: 3px 0 0; }
+  .interview-presenting .interview-intro { display: none; }
+  .presentation-bar { column-gap: 16px; }
+  .library .workspace-bar-inner { justify-content: flex-start; }
+  .library .workspace-search { width: min(100%, 52rem); max-width: 52rem; min-width: 0; }
+}
+@media screen and (min-width: 900px) {
+  .cv .intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); gap: 8px clamp(20px, 3vw, 54px); align-items: start; }
+  .cv .intro .summary { grid-column: 2; grid-row: 1 / 3; margin: 0; max-width: 85ch; }
+  .cv .intro .contacts { grid-column: 1; }
+  .cv .cv-identity h1 { font-size: clamp(1.7rem, 2.5vw, 2.65rem); }
+  .hero .intro { max-width: 70ch; }
+  .section-heading { justify-content: start; gap: clamp(18px, 3vw, 48px); }
+  .section-heading > div { flex: 0 1 auto; }
+  .section-heading > p { max-width: 60ch; }
+  .film-intro { grid-template-columns: minmax(15rem,.65fr) minmax(0,1.35fr); gap: 24px; align-items: start; }
+  .film-intro .film-intro-copy { justify-self: start; max-width: 68ch; }
+  .film-intro-copy > p { margin-bottom: 8px; }
+}
+@media screen and (min-width: 1360px) {
+  .cv .intro { grid-template-columns: minmax(0, .95fr) minmax(0, 1.6fr) minmax(0, .8fr); column-gap: clamp(24px, 2vw, 40px); }
+  .cv .intro .summary { grid-row: 1; }
+  .cv .intro .contacts { grid-column: 3; border-inline-start: 1px solid var(--line); padding-inline-start: 18px; }
+  .cv-content #skills dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 24px; }
+}
+@media screen and (min-width: 1360px) {
+  .cv .cv-channels { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 16px; }
+  .cv .cv-channels a { min-height: 32px; }
+}

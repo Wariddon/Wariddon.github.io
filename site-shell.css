@@ -127,10 +127,53 @@
   .chapter-share button, .language-switch button[aria-pressed=true] { color: var(--on-action); background: var(--action); }
   .media-error { color: #492d14; }
 }
-@media screen and (max-width:520px) {
-  .site-header nav.site-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+/* Compact page furniture; keep the reading text and presentation canvas at their native size. */
+@media screen {
+  body .site-header { min-height: 54px; padding-block: 5px; }
+  .site-header .site-links a { padding-block: 7px; }
+  .hero.wrap { padding-block: clamp(20px, 2.4vw, 36px); gap: clamp(16px, 3vw, 44px); }
+  .hero #hero-title, .cv h1, .film-intro h1, .interview-intro h1 {
+    font-size: clamp(1.75rem, 3.25vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+  .hero #hero-title { margin-bottom: 14px; }
+  .hero .intro, .cv .intro .summary { font-size: 1rem; line-height: 1.6; }
+  .hero .current { padding: clamp(14px, 1.5vw, 22px); }
+  .hero-actions { margin-top: 18px; gap: 10px 16px; }
+  .section.wrap { padding-block: clamp(24px, 3vw, 44px); }
+  .section-heading { margin-bottom: 16px; }
+  .section-heading h2, .contact-section h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+  body .cv { padding-block: clamp(12px, 1.5vw, 22px); }
+  .cv .intro { padding: clamp(14px, 1.8vw, 25px); }
+  .cv .intro > strong { margin-bottom: 6px; }
+  .cv .intro p { margin-block: 8px; }
+  .cv .contacts { gap: 6px 14px; }
+  .cv .download { padding: 7px 12px; }
+  .cv-layout { margin-top: 16px; gap: clamp(14px, 2vw, 30px); }
+  .cv section[id] { padding-block: 16px; }
+  .cv-content > section:first-child { padding-top: 0; }
+  .cv h2 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); margin-bottom: 8px; }
+  .cv h3 { font-size: 1.125rem; }
+  .cv article { padding: clamp(12px, 1.3vw, 18px); }
+  .cv li { margin-block: 4px; }
+  .film-intro, .interview-intro { margin-bottom: 16px; }
+  .film-main, .interview-main { padding-block-start: 16px; }
+  .film-toolbar, .interview-stage-heading { padding: 12px 16px; }
+  .chapter-grid button { min-height: 44px; padding-block: 8px; }
+  .interview-steps { margin-bottom: 14px; }
+  .presentation-bar { padding-block: 10px; }
+  .slide-controls { padding-top: 6px; }
+  .library .workspace-bar-inner { padding-block: 6px; }
+  .library .catalog-layout { padding-top: 14px; }
+  .workspace-bar h1 { font-size: 1.25rem; }
+  .library .results, .library .shelves { padding: 9px; }
+}
+@media screen and (max-width: 520px) {
+  .site-header nav.site-links { display: flex; padding: 0; }
   .site-header .site-links a {
-    display: grid; place-items: center; min-height: 44px; padding: 8px 2px;
+    display: grid; place-items: center; min-height: 44px;
+    padding: 4px 6px; font-size: .8rem;
   }
   .exit-presentation { min-height: 44px; font-size: .8rem; }
 }

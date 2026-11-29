@@ -22,6 +22,7 @@
   function showFrameState(frame) {
     loadingFrame = frame;
     loading.hidden = !frame || frameReady(frame);
+    if (frame) frame.inert = !loading.hidden;
     if (frame) document.querySelector('#interview-loading-text').textContent = `Preparing ${steps[current].name.toLowerCase()}… If it does not appear, reload this view or open the section.`;
   }
   document.querySelectorAll('.interview-stage iframe').forEach(frame => frame.addEventListener('load', () => {
@@ -31,6 +32,7 @@
     if (!loadingFrame) return;
     const frame = loadingFrame;
     frame.src = frame.dataset.src || frame.getAttribute('src');
+    frame.inert = true;
     loading.hidden = false;
   });
   function show(index, update = true) {

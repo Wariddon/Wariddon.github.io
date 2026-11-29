@@ -14,15 +14,18 @@
     const init = window.portfolioSections?.[pageName(location)];
     init?.((target, type, handler) => target.addEventListener(type, handler, {signal: active.signal}));
   }
-  mount();
-  if (location.protocol === 'file:') return;
   const embedded = window !== window.top;
-  if (!embedded) {
+  const useNavigation = location.protocol !== 'file:';
+  if (useNavigation && !embedded) {
     entry ||= nextEntry();
     history.replaceState({...history.state, sectionEntry: entry}, '');
     const header = document.querySelector('.site-header');
-    new ResizeObserver(() => document.documentElement.style.setProperty('--shell-height', header.offsetHeight + 'px')).observe(header);
+    const setHeaderHeight = () => document.documentElement.style.setProperty('--shell-height', header.offsetHeight + 'px');
+    setHeaderHeight();
+    new ResizeObserver(setHeaderHeight).observe(header);
   }
+  mount();
+  if (!useNavigation) return;
 
   function loadScript(source) {
     const url = source.src;

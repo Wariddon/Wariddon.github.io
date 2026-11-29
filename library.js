@@ -7,7 +7,7 @@
   const normalize = value => value.normalize('NFC').toLowerCase().trim();
   const index = entries.map(entry => {
     const content = entry.cloneNode(true);
-    content.querySelectorAll('.lesson-neighbors, .permalink').forEach(link => link.remove());
+    content.querySelectorAll('.lesson-neighbors, .permalink, .lesson-intro h3').forEach(element => element.remove());
     return normalize([content.textContent, entry.dataset.terms].join(' '));
   });
   const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('th',{granularity:'word'}) : null;

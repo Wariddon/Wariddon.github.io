@@ -142,3 +142,17 @@
   .shelf-list, .reader-rail nav { margin-bottom: 8px; }
   .shelf-list button { min-height: 44px; }
 }
+
+.lesson-intro {
+  padding-block: 2px 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.lesson-intro h3,
+.answer .example h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.lesson-intro p { margin: 0 0 8px; }
+.lesson-intro p:last-child { margin-bottom: 0; }

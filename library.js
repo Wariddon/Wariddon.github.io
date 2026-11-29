@@ -92,6 +92,9 @@
     download.download = panel.dataset.filename;
     download.href = URL.createObjectURL(file);
     download.textContent = 'ดาวน์โหลด ' + download.download;
+    const fileName = document.createElement('code');
+    fileName.textContent = download.download;
+    download.replaceChildren('ดาวน์โหลดไฟล์ ', fileName);
     panel.querySelector('figcaption').append(' · ', download);
   });
 };

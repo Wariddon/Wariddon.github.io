@@ -28,7 +28,7 @@
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url);
   }
   function update() {
     const matches = queryMatcher();

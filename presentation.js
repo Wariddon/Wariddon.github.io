@@ -41,7 +41,7 @@
     if(!Object.hasOwn(decks,key)) return;
     deckKey=key; titles=decks[key].titles;
     const url=new URL(location.href); url.searchParams.set('deck',key); url.hash='slide=1';
-    history.replaceState(null,'',url); buildOverview(); show(0,false);
+    history.replaceState(history.state,'',url); buildOverview(); show(0,false);
   }
   document.querySelectorAll('[data-deck]').forEach(button=>button.addEventListener('click',()=>chooseDeck(button.dataset.deck)));
   function show(index,updateAddress=true) {
@@ -60,7 +60,7 @@
     position.replaceChildren(document.createTextNode(`${current+1} / ${titles.length}`)); const label = document.createElement('span'); label.textContent = titles[current]; position.append(label);
     previous.disabled = current === 0; next.disabled = current === titles.length-1;
     buttons.forEach((button,i)=>{ if(i===current)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current'); });
-    if(updateAddress) { const url=new URL(location.href); url.hash=`slide=${current+1}`; history.replaceState(null,'',url); }
+    if(updateAddress) { const url=new URL(location.href); url.hash=`slide=${current+1}`; history.replaceState(history.state,'',url); }
     document.title = `${current+1}/${titles.length} ${titles[current]} | Wariddon Rattanamalee`;
     [current-1,current+1].filter(i=>i>=0&&i<titles.length).forEach(i=>{ const preload = new Image(); preload.src = source(i); });
   }

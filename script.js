@@ -28,7 +28,7 @@
     if (updateAddress) {
       const url = new URL(location.href);
       if (activeCompany === 'all') url.searchParams.delete('company'); else url.searchParams.set('company', activeCompany);
-      history.replaceState(null, '', url);
+      history.replaceState(history.state, '', url);
     }
   }
   filters.forEach(button => button.addEventListener('click', () => { activeCategory = button.dataset.filter; filterWork(); }));
@@ -65,7 +65,7 @@
     if (updateAddress) {
       const url = new URL(location.href);
       if (key === 'all') url.searchParams.delete('focus'); else url.searchParams.set('focus', key);
-      history.replaceState(null, '', url);
+      history.replaceState(history.state, '', url);
     }
   }
   roleButtons.forEach(button => button.addEventListener('click', () => applyRole(button.dataset.roleFocus)));

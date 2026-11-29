@@ -187,3 +187,13 @@
   .site-header[aria-busy="true"] nav { cursor: progress; }
   main[tabindex="-1"]:focus { outline: none; }
 }
+
+@media screen {
+  body .site-header { position: sticky; top: 0; z-index: 12; }
+  html { scroll-padding-top: calc(var(--shell-height, 0px) + 8px); }
+  .asset-preview { width: min(94vw, 72rem); max-width: 96vw; padding: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .asset-preview::backdrop { background: rgb(0 0 0 / .72); }
+  .asset-preview > div { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 6px 12px; }
+  .asset-preview button { min-height: 44px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding-inline: 16px; }
+  .asset-preview :is(iframe, img, video) { display: block; width: 100%; height: min(72vh, 54rem); border: 0; object-fit: contain; }
+}

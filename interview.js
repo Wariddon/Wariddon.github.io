@@ -22,7 +22,7 @@
   function showFrameState(frame) {
     loadingFrame = frame;
     loading.hidden = !frame || frameReady(frame);
-    if (frame) document.querySelector('#interview-loading-text').textContent = `Preparing ${steps[current].name.toLowerCase()}… If it does not appear, reload this view or open it separately.`;
+    if (frame) document.querySelector('#interview-loading-text').textContent = `Preparing ${steps[current].name.toLowerCase()}… If it does not appear, reload this view or open the section.`;
   }
   document.querySelectorAll('.interview-stage iframe').forEach(frame => frame.addEventListener('load', () => {
     if (frame === loadingFrame) showFrameState(frame);
@@ -49,7 +49,7 @@
     showFrameState(document.querySelector(`#panel-${steps[current].key} iframe`));
     previous.disabled = current === 0; next.disabled = current === steps.length - 1;
     next.textContent = current < steps.length - 1 ? `Next: ${steps[current + 1].name} →` : 'Finished';
-    if (update) history.replaceState(null, '', `${location.pathname}${location.search}#${steps[current].key}`);
+    if (update) history.replaceState(history.state, '', `${location.pathname}${location.search}#${steps[current].key}`);
   }
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => show(i));

@@ -40,7 +40,7 @@
   function updateAddress(time) {
     params.set('lang', language); params.set('cut', cut);
     if (time !== undefined) params.set('t', String(Math.round(time * 1000) / 1000));
-    if (location.protocol !== 'file:') history.replaceState(null, '', `${location.pathname}?${params}${location.hash}`);
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', `${location.pathname}?${params}${location.hash}`);
   }
   function updateCaptions() {
     track.mode = captions.value === 'off' ? 'disabled' : 'showing';

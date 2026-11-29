@@ -5,6 +5,8 @@
   const pageAssets = 'style, link[rel="stylesheet"], link[rel="canonical"], link[rel="alternate"], meta[name="description"], meta[property], meta[name^="twitter:"]';
   const loaded = new Map();
   let current = location.pathname;
+  let entry = history.state?.sectionEntry;
+  const nextEntry = () => String(performance.timeOrigin + performance.now());
   let active = new AbortController();
   let pending;
 
@@ -13,7 +15,14 @@
     init?.((target, type, handler) => target.addEventListener(type, handler, {signal: active.signal}));
   }
   mount();
-  if (window !== window.top || location.protocol === 'file:') return;
+  if (location.protocol === 'file:') return;
+  const embedded = window !== window.top;
+  if (!embedded) {
+    entry ||= nextEntry();
+    history.replaceState({...history.state, sectionEntry: entry}, '');
+    const header = document.querySelector('.site-header');
+    new ResizeObserver(() => document.documentElement.style.setProperty('--shell-height', header.offsetHeight + 'px')).observe(header);
+  }
 
   function loadScript(source) {
     const url = source.src;
@@ -68,9 +77,10 @@
       if (request.signal.aborted) return;
       const position = restore ? history.state?.sectionScroll : null;
       if (!restore) {
-        history.replaceState({...history.state, sectionScroll: scrollY}, '');
-        history.pushState(null, '', url);
+        history.replaceState({...history.state, sectionEntry: entry, sectionScroll: scrollY}, '');
+        history.pushState({sectionEntry: nextEntry()}, '', url);
       }
+      entry = history.state?.sectionEntry;
       active.abort();
       active = new AbortController();
       current = location.pathname;
@@ -116,19 +126,83 @@
     }
   }
 
+  function preview(url, label) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'asset-preview';
+    dialog.setAttribute('aria-label', label);
+    const bar = document.createElement('div');
+    const direct = document.createElement('a');
+    direct.href = url.href;
+    direct.target = '_blank';
+    direct.rel = 'noopener';
+    direct.textContent = document.documentElement.lang === 'th' ? 'เปิดไฟล์โดยตรง' : 'Open file';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = document.documentElement.lang === 'th' ? 'ปิด' : 'Close';
+    close.autofocus = true;
+    close.onclick = () => dialog.close();
+    bar.append(direct, close);
+    let content;
+    if (url.pathname.endsWith('.svg')) {
+      content = document.createElement('img');
+      content.alt = label;
+    } else if (url.pathname.endsWith('.mp4')) {
+      content = document.createElement('video');
+      content.controls = true;
+      document.querySelectorAll('video').forEach(video => video.pause());
+    } else {
+      content = document.createElement('iframe');
+      content.title = label;
+    }
+    content.src = url.href;
+    dialog.append(bar, content);
+    document.body.append(dialog);
+    dialog.addEventListener('close', () => dialog.remove(), {once: true});
+    dialog.showModal();
+  }
+
+  const isAsset = url => /^\/assets\/.+\.(pdf|svg|txt|mp4)$/i.test(url.pathname);
+  const isSection = url => /^\/(?:[\w-]+\.html)?$/.test(url.pathname) &&
+    pages.has(pageName(url)) && !url.searchParams.has('embed');
+  function route(url, label) {
+    if (url.origin !== location.origin) return false;
+    if (isAsset(url)) {
+      preview(url, label);
+      return true;
+    }
+    if (!isSection(url)) return false;
+    visit(url);
+    return true;
+  }
+  if (!embedded) {
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.data?.type !== 'portfolio:open' ||
+          ![...document.querySelectorAll('.interview-stage iframe')].some(frame => frame.contentWindow === event.source)) return;
+      route(new URL(event.data.href), event.data.label);
+    });
+  }
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const url = new URL(link.href);
-    if (url.origin !== location.origin || url.pathname === location.pathname ||
-        !/^\/(?:[\w-]+\.html)?$/.test(url.pathname) || !pages.has(pageName(url)) || url.searchParams.has('embed')) return;
-    event.preventDefault();
-    visit(url);
+    if (url.origin !== location.origin || link.getAttribute('href').startsWith('#')) return;
+    const label = link.getAttribute('aria-label') || link.textContent.trim();
+    if (embedded) {
+      if (!window.frameElement?.closest('.interview-stage') || !(isSection(url) || isAsset(url))) return;
+      event.preventDefault();
+      window.parent.postMessage({type: 'portfolio:open', href: url.href, label}, location.origin);
+    } else if (url.href === location.href) {
+      event.preventDefault();
+      pending?.abort();
+      document.getElementById(url.hash.slice(1))?.scrollIntoView();
+      if (!url.hash) scrollTo(0, 0);
+    } else if (route(url, label)) event.preventDefault();
   });
+  if (embedded) return;
   window.addEventListener('popstate', event => {
     pending?.abort();
-    if (location.pathname === current) return;
+    if (location.pathname === current && (!history.state?.sectionEntry || history.state.sectionEntry === entry)) return;
     event.stopImmediatePropagation();
     visit(new URL(location.href), true);
   }, true);

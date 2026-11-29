@@ -133,9 +133,8 @@
     const bar = document.createElement('div');
     const direct = document.createElement('a');
     direct.href = url.href;
-    direct.target = '_blank';
-    direct.rel = 'noopener';
-    direct.textContent = document.documentElement.lang === 'th' ? 'เปิดไฟล์โดยตรง' : 'Open file';
+    direct.download = '';
+    direct.textContent = document.documentElement.lang === 'th' ? 'ดาวน์โหลดไฟล์' : 'Download file';
     const close = document.createElement('button');
     close.type = 'button';
     close.textContent = document.documentElement.lang === 'th' ? 'ปิด' : 'Close';

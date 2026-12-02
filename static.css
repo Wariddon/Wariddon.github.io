@@ -90,7 +90,6 @@ body .tools h1 { letter-spacing:-.025em; }
   body .hero #hero-title span { font-style:normal; }
   .hero-main .eyebrow { font:550 .92rem/1.5 Consolas,monospace; }
   body .hero .intro { max-width:42ch; color:var(--muted); }
-  .hero-knot { width: min(92%,44vh,470px); aspect-ratio:1; justify-self:center; object-fit:contain; }
   body .hero .current { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; column-gap:4vw; }
   body .hero .current > .eyebrow { grid-column:1/-1; margin:0 0 6px; }
   body .hero .current-role { min-width:0; }
@@ -178,7 +177,6 @@ body .tools h1 { letter-spacing:-.025em; }
 @media screen and (max-width:700px) {
   body .hero.wrap { display:block;position:relative;padding-top:24px; }
   body .hero #hero-title { font-size:clamp(2.55rem,10vw,4rem); }
-  .hero-knot {position:absolute; top:4px;right:var(--edge);width:clamp(58px,20vw,120px);}
   body .hero .current { display:block;margin-top:28px; }
   .hero-main .eyebrow {font-size:.82rem;}
   body .hero-actions .button {padding:8px 11px;gap:7px;font-size:.9rem;}
@@ -186,7 +184,6 @@ body .tools h1 { letter-spacing:-.025em; }
   .quick-lessons a {text-align:center;display:grid;place-items:center;min-height:42px;padding:4px;font-size:.8rem;}
   .sheet {scroll-margin-top:0;}
 }
-@media print { .hero-knot {display:none;} }
 @media screen {
   body .hero .current > .eyebrow { font:600 .88rem/1.5 var(--display-face); letter-spacing:0; }
   .hero .current-role > p:not(.current-company) { font-size:.96rem; line-height:1.5; }

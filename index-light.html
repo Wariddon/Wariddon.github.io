@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="reading.css?v=forest">
   <link rel="stylesheet" href="portfolio-ui.css?v=black">
 <link rel="stylesheet" href="site-shell.css?v=4a752116">
-<link rel="stylesheet" href="knot.css?v=1">
+<link rel="stylesheet" href="signature.css?v=1">
 <link rel="stylesheet" href="static.css?v=studio">
 </head>
 <body class="">
@@ -36,17 +36,41 @@
         <p class="eyebrow">Software Engineer  /  Thailand</p>
         <h1 id="hero-title">Wariddon<br><span>Rattanamalee</span></h1>
 
-        <p class="intro">I build banking APIs and full-stack tools for managing orders and payments.</p>
+        <p class="intro">I develop banking APIs with Java and Spring Boot. I also lead a team building order and payment systems and maintain the Linux servers they run on.</p>
         <div class="hero-actions"><a class="button primary" href="resume-light.html">View resume <span aria-hidden="true">↗</span></a><a class="button secondary" href="video-short-light.html">Watch intro · 45s <span aria-hidden="true">▷</span></a></div>
       </div>
-      <div class="hero-knot">
-        <input type="checkbox" aria-label="Pause animation" title="Pause or resume animation">
-        <div class="knot-motion" aria-hidden="true">
-          <img src="assets/knot.webp" alt="" fetchpriority="high">
-          <span class="knot-light"></span>
-        </div>
-        <span class="motion-icon" aria-hidden="true"></span>
-      </div>
+      <svg class="wr-mark" viewBox="-4 7 74 54" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="initials">
+            <path id="wr-w" pathLength="1" d="M5 16h7l2.8 20 6.7-12h3l4 12L35 16h7L31 48h-5l-4.3-12.5L15 48h-5z"/>
+            <path id="wr-r" pathLength="1" d="M42 16h4c7.6 0 12 3.9 12 10.3 0 5.2-3.4 9-9.1 10.1L58 48h-8.6L39.3 34.6l1.6-4.6H46c3.1 0 5-1.3 5-4s-1.9-4-5-4h-6.1z"/>
+          </g>
+          <linearGradient id="wr-jade" x2=".65" y2="1">
+            <stop stop-color="var(--wr-top)"/><stop offset="1" stop-color="var(--wr-base)"/>
+          </linearGradient>
+          <pattern id="wr-grid" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="0.5" r=".12" fill="currentColor"/></pattern>
+        </defs>
+        <g class="wr-guides">
+          <rect x="0" y="10" width="65" height="48" fill="url(#wr-grid)" opacity=".32"/>
+          <path opacity=".42" d="M-2 16H68M-2 48H68M5 9V57M58 9V57M44.4 9L27.9 57M37.4 9L20.9 57"/>
+          <path stroke-width=".2" d="M4 16h2m-1-1v2M57 16h2m-1-1v2M4 48h2m-1-1v2M57 48h2m-1-1v2"/>
+        </g>
+        <g class="wr-solid">
+          <g class="wr-depth">
+            <use href="#initials" x="3.2" y="4.4"/>
+            <use href="#initials" x="2.8" y="3.85"/>
+            <use href="#initials" x="2.4" y="3.3"/>
+            <use href="#initials" x="2" y="2.75"/>
+            <use href="#initials" x="1.6" y="2.2"/>
+            <use href="#initials" x="1.2" y="1.65"/>
+            <use href="#initials" x="0.8" y="1.1"/>
+            <use href="#initials" x="0.4" y="0.55"/>
+          </g>
+          <use href="#wr-w" fill="url(#wr-jade)"/>
+          <use href="#wr-r" fill="var(--ink)"/>
+        </g>
+        <use class="wr-trace" href="#initials"/>
+      </svg>
       <aside class="current" aria-label="Current engineering roles">
         <p class="eyebrow">Current roles</p>
         <div class="current-role"><img src="assets/scb.png" alt="" width="48" height="48"><p class="current-company"><span>SCB</span> <time datetime="2024">Since 2024</time></p><p>Banking services and integrations</p><span>Software engineering, Full Stack Developer</span></div>

@@ -1,0 +1,33 @@
+.wr-mark {
+  --wr-top:color-mix(in srgb,var(--teal),var(--ink) 22%);
+  --wr-base:color-mix(in srgb,var(--teal),#05936b 62%);
+  width:min(100%,520px);
+  height:auto;
+  justify-self:center;
+  color:var(--teal);
+}
+.wr-guides path { stroke:currentColor; fill:none; }
+.wr-guides { stroke-width:.09; }
+.wr-depth { fill:var(--paper); stroke:currentColor; stroke-width:.11; stroke-linejoin:round; }
+.wr-trace { fill:none; stroke:currentColor; stroke-width:.28; opacity:0; }
+body .hero.wrap .intro { max-width:54ch; }
+@media (prefers-reduced-motion:no-preference) {
+  .wr-trace { stroke-dasharray:1; animation:wr-draw 2s ease-in-out both; }
+  .wr-solid { animation:wr-fill .8s ease-out 1.15s backwards; }
+  .wr-depth { transition:transform .45s ease; }
+  @media (hover:hover) {
+    .wr-mark:hover .wr-depth { transform:translate(-.4px,-.55px); }
+  }
+  @keyframes wr-draw {
+    0% { opacity:1; stroke-dashoffset:1; }
+    65% { opacity:1; stroke-dashoffset:0; }
+    100% { opacity:0; stroke-dashoffset:0; }
+  }
+  @keyframes wr-fill { from {opacity:0;} }
+}
+@media screen and (max-width:700px) {
+  .wr-mark { position:absolute; top:4px; right:var(--edge); width:clamp(76px,23vw,140px); }
+  .wr-guides { display:none; }
+  .wr-trace { stroke-width:.8; }
+}
+@media print { .wr-mark {display:none;} }

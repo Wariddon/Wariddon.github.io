@@ -23,6 +23,8 @@ pub const FULL: &[&str] = &[
     "Anticipated Questions — Technical",
     "Anticipated Questions — Projects & Experience",
     "Anticipated Questions — Behavioral",
+    "AI engineering skills in practice",
+    "How I’d test an order assistant",
     "Thank you",
 ];
 pub const FULL_CUES: &[(f64, f64, &str)] = &[

@@ -8,7 +8,7 @@
 
 - **Leptos** สร้าง HTML จาก component `Header` และฟอร์มค้นหา ผ่าน `view!` และ `.to_html()` ส่วนเนื้อหาอื่นใช้เทมเพลต HTML กับฟังก์ชัน Rust
 - **Axum** รับ HTTP request บนเครื่อง เช่น `GET /workspace.html?q=WebFlux` แล้วส่ง HTML ที่กรองแล้วกลับไป
-- **GitHub Pages** เสิร์ฟไฟล์ที่คำสั่ง `export` สร้างล่วงหน้า การค้นหาที่นี่ใช้หมวดกับ Find in page ของเบราว์เซอร์
+- **GitHub Pages** เสิร์ฟไฟล์ที่คำสั่ง `export` สร้างล่วงหน้า Rust สร้างดัชนีชื่อบทสองภาษาและคำสำคัญให้เบราว์เซอร์แนะนำผ่าน HTML `datalist` โดยเก็บคำค้นไว้ในเครื่อง
 
 ## เริ่มบน Windows
 
@@ -67,10 +67,16 @@ fn filename(slug: &str, light: bool) -> String {
 ## วิธีใช้บน GitHub Pages
 
 - เมนูเปิดเอกสารในแท็บเดิม หน้าเริ่มต้นเป็น Dark mode ส่วน Light mode ใช้ URL ที่ลงท้ายด้วย `-light.html` และตามไปกับลิงก์ในเว็บ บันทึก URL นี้ไว้เพื่อเปิดธีมสว่างครั้งต่อไป การสลับธีมเปิดหน้าใหม่และอาจรีเซ็ตตำแหน่ง
-- Workspace ใช้ [หมวด Go](https://wariddon.github.io/workspace.html#shelf-14) หรือเปิด [บท Rust](https://wariddon.github.io/workspace.html#rust-start) โดยตรง ค้นด้วย Ctrl+F / ⌘F หรือ Find in page บนมือถือ เลือก All lessons เพื่อค้นทุกหมวด
+- Workspace ใช้ [หมวด Go](https://wariddon.github.io/workspace.html#shelf-14) หรือเปิด [บท Rust](https://wariddon.github.io/workspace.html#rust-start) โดยตรง พิมพ์ชื่อหรือคำสำคัญ เช่น `แพตช์` หรือ `flatMap` แล้วดูรหัสในรายการแนะนำ ตัวอย่างบท Kotlin WebFlux แสดง `Q08` ให้แตะ `Q` แล้วแตะ `Q08` เพื่อเปิดบท กด Clear เพื่อเริ่มใหม่
 - [ชุด 7 สไลด์](https://wariddon.github.io/presentation-short.html) และ [ชุด 25 สไลด์](https://wariddon.github.io/presentation.html#slide=8) ใช้ลูกศรบนหน้าเว็บ, All slides, Zoom และ Present กด F11 บนเดสก์ท็อปเพื่อเต็มจอ
 - [คลิป 45 วินาที](https://wariddon.github.io/video-short.html) และ [คลิปเต็ม](https://wariddon.github.io/video.html) ใช้ตัวเล่นกับเมนูซับของเบราว์เซอร์ เลือกช่วงแล้วแชร์ URL เช่น [SCB](https://wariddon.github.io/video-short-scb.html) การเลือกบทเปิดหน้าใหม่ที่เวลาเริ่มของบท
 - ใช้เส้นทางด้านบนแทนพารามิเตอร์เดิม เช่น `?cut=short`, `?deck=short`, `?shelf=14`, `?q=` และ `?t=` บนเว็บสาธารณะ
+
+## ดัชนีค้นหาบน GitHub Pages
+
+`static_search` ใน `web/src/library.rs` อ่านชื่อไทยและอังกฤษจาก summary และคำสำคัญจาก `data-terms` ของแต่ละบทใน `web/content/library.json` ตอน export แล้วสร้างรายการแนะนำกับลิงก์รหัสบทใน HTML ทั้งสองธีม รหัสมาจากลำดับหมวดและลำดับบท ใช้ลิงก์ในบทเมื่อแชร์ เพราะรหัสอาจเปลี่ยนถ้าจัดลำดับใหม่
+
+เบราว์เซอร์เป็นผู้กรองรายการแนะนำ วิธีจับคำและจำนวนรายการที่แสดงอาจต่างกัน ถ้ารายการไม่ขึ้น ให้เลือก Categories ด้านล่าง ส่วนการค้นในเนื้อหาทั้งบททำได้บน Axum
 
 ## ตรวจหลังแก้
 

@@ -39,6 +39,52 @@ fn downloads(html: &str) -> String {
     result.push_str(rest);
     result
 }
+// A datalist can suggest text but cannot navigate. The matching links use
+// the same shelf letter and lesson number, with native radios to pick a shelf.
+fn static_search(library: &Library) -> String {
+    let mut options = String::new();
+    let mut picker = String::new();
+    for (i, shelf) in library.shelves.iter().enumerate() {
+        let letter = char::from(b'A' + u8::try_from(i).unwrap());
+        let shelf = html_escape::encode_double_quoted_attribute(shelf);
+        picker.push_str(&format!(r#"<label title="{shelf}"><input type="radio" name="group" aria-label="{letter} · {shelf}">{letter}</label><div class="code-links"><strong>{shelf}</strong>"#));
+        for (j, lesson) in library
+            .lessons
+            .iter()
+            .filter(|row| row.shelf == i)
+            .enumerate()
+        {
+            let field = |begin: &str, end: char| {
+                let raw = lesson
+                    .html
+                    .split_once(begin)
+                    .unwrap()
+                    .1
+                    .split_once(end)
+                    .unwrap()
+                    .0;
+                let decoded = html_escape::decode_html_entities(raw);
+                html_escape::encode_double_quoted_attribute(&decoded).into_owned()
+            };
+            let en = field(r#"<strong lang="en">"#, '<');
+            let th = field(r#"<span class="lesson-subtitle" lang="th">"#, '<');
+            let terms = field("data-terms=\"", '"');
+            let code = format!("{letter}{:02}", j + 1);
+            options.push_str(&format!(r#"<option value="{code} · {en} · {th} · {terms} [{code}]" label="{code} · {th} · {en}"></option>"#));
+            picker.push_str(&format!(r##"<a href="#{}" aria-label="{code} · {en} · {th}" title="{en} · {th}">{code}</a>"##, lesson.id));
+        }
+        picker.push_str("</div>");
+    }
+    format!(
+        r#"<form class="lesson-lookup" role="search" method="dialog">
+    <div class="lookup-input"><input type="search" list="lesson-index" placeholder="Search lessons · ค้นหาบทเรียน" aria-label="Search lessons in Thai or English" aria-describedby="lookup-help" autocomplete="off"><button type="reset">Clear</button></div>
+    <datalist id="lesson-index">{options}</datalist>
+    <div class="lookup-results"><p id="lookup-help">Tap the letter, then the lesson code. <span lang="th">เช่น A01 แตะ A แล้วแตะ A01</span></p>
+    <div class="code-picker" role="group" aria-label="Lesson codes">{picker}</div>
+    <p lang="th">ถ้าไม่มีคำแนะนำ ลองใช้คำสั้นลง หรือเลือกหมวดด้านล่าง</p></div></form>"#
+    )
+}
+
 pub fn render(query: Option<&str>) -> String {
     let library = &*LIBRARY;
     let needle = query.unwrap_or("").trim().to_lowercase();
@@ -46,7 +92,7 @@ pub fn render(query: Option<&str>) -> String {
         Some(q)=>view!{<form class="workspace-search" method="get" action="workspace.html">
             <input type="search" name="q" value=q.to_string() aria-label="Search lessons" placeholder="Search lessons"/>
             <button type="submit">"Search"</button></form>}.to_html(),
-        None=>String::from("<p>Search with Ctrl+F, ⌘F or Find in page on mobile.</p>"),
+        None=>static_search(library),
     };
     let mut categories = String::new();
     let mut groups = String::new();

@@ -15,7 +15,7 @@ No package installation or build step is required.
 - `styles.css`: responsive layout, typography and reduced motion support
 - `script.js`: accessible menu, project filters and email copy action
 - `resume.html`: responsive two-page resume reader, text version and PDF download
-- `presentation.html`, `presentation.js`: 20-slide interview presentation with
+- `presentation.html`, `presentation.js`: 23-slide interview presentation with
   keyboard navigation, full-screen mode, thumbnails and direct slide links
 - `materials.css`: resume and presentation layouts
 - `assets/Wariddon_Rattanamalee_Resume.pdf`: downloadable resume
@@ -51,8 +51,8 @@ Links such as `presentation.html#slide=8` open a specific slide.
 - `/?focus=backend` puts backend/cloud cases and backend skills first.
 - `/?focus=fullstack` puts application/integration cases and web skills first.
 - `presentation.html?deck=short` opens the 7-slide, approximately 5-minute deck.
-- `presentation.html?deck=full` opens the full 20-slide presentation, with technical skills, SDLC and TDD after the contact slide.
-- Both presentation modes have their own PDF download and a portfolio QR on the contact slide.
+- `presentation.html?deck=full` opens the full 23-slide interview presentation, including the SDLC and TDD appendix.
+- Both presentation modes have their own PDF download. The short deck includes a portfolio QR on the contact slide.
 - `assets/social-preview.png` is the 1200 x 630 Open Graph and Twitter card.
 
 Project illustrations explain the workflows using original shapes and text.

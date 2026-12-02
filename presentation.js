@@ -1,7 +1,30 @@
 (window.portfolioSections ||= {})["presentation"] = function (listen) {
-  const fullTitles = ["Wariddon Rattanamalee", "What I work on", "Where I\u2019ve worked", "My work at SCB", "Keeping Redis connections alive", "Sending monthly AML reports", "When a customer clears an address", "My work at InblackM", "Handing over an order", "One staff login for two apps", "Finding an order with the admin assistant", "How I use Claude and Codex", "TISCO Financial Group", "CAT Telecom", "Thai Insurance", "Education and training", "Contact", "Technical skills", "Software Development Life Cycle (SDLC)", "Test-Driven Development (TDD)"];
+  const fullTitles = [
+    "Wariddon Rattanamalee",
+    "Professional Profile",
+    "Technical Skills",
+    "Professional Experience",
+    "Thai Insurance PCL",
+    "CAT Telecom",
+    "TISCO Financial Group",
+    "Siam Commercial Bank (SCB)",
+    "InblackM",
+    "Questions and Discussion",
+    "Appendix",
+    "Software Development Life Cycle (SDLC)",
+    "Software Testing",
+    "Test-Driven Development (TDD)",
+    "Application and Server Security",
+    "Docker & Kubernetes",
+    "Architecture Styles",
+    "Kotlin WebFlux with Mono",
+    "How the WebFlux request completes",
+    "Anticipated Questions \u2014 Technical",
+    "Anticipated Questions \u2014 Projects & Experience",
+    "Anticipated Questions \u2014 Behavioral",
+    "Thank you",
+  ];
   const image = document.querySelector('#slide-image');
-  const ssoSlide = document.querySelector('#sso-slide');
   const position = document.querySelector('#slide-position');
   const previous = document.querySelector('#previous-slide');
   const next = document.querySelector('#next-slide');
@@ -12,16 +35,20 @@
   const exitPresentation = document.querySelector('#exit-presentation');
   const error = document.querySelector('#slide-error');
   const decks = {
-    full: { titles: fullTitles, directory: 'slides', pdf: 'Wariddon_Rattanamalee_Presentation.pdf' },
-    short: { titles: ["Wariddon Rattanamalee", "Where I\u2019ve worked", "My work at SCB", "Keeping Redis connections alive", "My work at InblackM", "How I use Claude and Codex", "Contact"], directory: 'slides-short', pdf: 'Wariddon_Rattanamalee_Presentation_Short.pdf' }
+    full: { titles: fullTitles, directory: 'slides', pdf: 'Wariddon_Rattanamalee_Presentation.pdf', originalArtwork: true },
+    short: { titles: ["Wariddon Rattanamalee", "Where I\u2019ve worked", "My work at SCB", "Keeping Redis connections alive", "My work at InblackM", "How I use Claude and Codex", "Contact"], directory: 'slides-short', pdf: 'Wariddon_Rattanamalee_Presentation_Short.pdf', darkSlides: [0, 6] }
   };
+  const assetVersion = "20261202-interview-2026";
   let deckKey = new URL(location.href).searchParams.get('deck') === 'short' ? 'short' : 'full';
   let titles = decks[deckKey].titles;
   let current = 0;
   let buttons = [];
-  const source = index => `assets/${decks[deckKey].directory}/slide-${String(index+1).padStart(2,'0')}.png?v=20261202-sdlc`;
-  // The cover and contact slide already have a dark background in both decks.
-  function usesDarkArtwork(index) { return index === 0 || titles[index] === "Contact"; }
+  const source = index => `assets/${decks[deckKey].directory}/slide-${String(index+1).padStart(2,'0')}.png?v=${assetVersion}`;
+  function applyArtworkTheme(img, index) {
+    const deck = decks[deckKey];
+    img.toggleAttribute('data-original-artwork', Boolean(deck.originalArtwork));
+    img.toggleAttribute('data-dark-artwork', deck.darkSlides?.includes(index) ?? false);
+  }
 
   function buildOverview() {
     grid.replaceChildren();
@@ -29,13 +56,13 @@
       const button = document.createElement('button');
       button.type = 'button'; button.setAttribute('aria-label',`Slide ${index+1}: ${title}`);
       const preview = document.createElement('img'); preview.src = source(index); preview.alt = ''; preview.loading = 'lazy'; preview.width = 1280; preview.height = 720;
-      preview.toggleAttribute('data-dark-artwork', usesDarkArtwork(index));
+      applyArtworkTheme(preview, index);
       const caption = document.createElement('span'); const number = document.createElement('strong'); number.textContent = String(index+1).padStart(2,'0'); caption.append(number,document.createTextNode(title));
       button.append(preview,caption); button.addEventListener('click',()=>{ show(index); overview.close(); }); grid.append(button); return button;
     });
     document.querySelectorAll('[data-deck]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.deck===deckKey)));
-    document.querySelector('#deck-download').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc-2`;
-    document.querySelector('#slide-error a').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc-2`;
+    document.querySelector('#deck-download').href=`assets/${decks[deckKey].pdf}?v=${assetVersion}`;
+    document.querySelector('#slide-error a').href=`assets/${decks[deckKey].pdf}?v=${assetVersion}`;
   }
   function chooseDeck(key) {
     if(!Object.hasOwn(decks,key)) return;
@@ -46,17 +73,10 @@
   document.querySelectorAll('[data-deck]').forEach(button=>button.addEventListener('click',()=>chooseDeck(button.dataset.deck)));
   function show(index,updateAddress=true) {
     current = Math.max(0,Math.min(titles.length-1,Number.isFinite(index)?Math.trunc(index):0));
-    const showSso = deckKey === 'full' && current === 9;
-    const enteringSso = showSso && ssoSlide.hidden;
-    ssoSlide.hidden = !showSso;
-    if (enteringSso) ssoSlide.scrollTop = 0;
-    image.hidden = showSso;
     error.hidden = true;
-    if (!showSso) {
-      image.alt = `Slide ${current+1}: ${titles[current]}`;
-      image.toggleAttribute('data-dark-artwork', usesDarkArtwork(current));
-      image.src = source(current);
-    }
+    image.alt = `Slide ${current+1}: ${titles[current]}`;
+    applyArtworkTheme(image, current);
+    image.src = source(current);
     position.replaceChildren(document.createTextNode(`${current+1} / ${titles.length}`)); const label = document.createElement('span'); label.textContent = titles[current]; position.append(label);
     previous.disabled = current === 0; next.disabled = current === titles.length-1;
     buttons.forEach((button,i)=>{ if(i===current)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current'); });
@@ -82,8 +102,6 @@
   listen(document, 'fullscreenchange',()=>{if(!document.fullscreenElement)presentationMode(false);});
   listen(document, 'keydown',event=>{
     if(overview.open||event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select'))return;
-    const readingSlide = ssoSlide.contains(event.target);
-    if (readingSlide && ['PageDown','PageUp','Home','End',' '].includes(event.key)) return;
     if(['ArrowRight','PageDown'].includes(event.key)||(event.code==='Space'&&!event.target.closest('button,a'))){event.preventDefault();show(current+1);}
     else if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();show(current-1);}
     else if(event.key==='Home'){event.preventDefault();show(0);}
@@ -95,6 +113,6 @@
   document.querySelector('#slide-stage').addEventListener('pointerdown',event=>{if(event.pointerType==='touch')touch={x:event.clientX,y:event.clientY,id:event.pointerId};});
   listen(window, 'pointerup',event=>{if(!touch||touch.id!==event.pointerId)return;const dx=event.clientX-touch.x,dy=event.clientY-touch.y;touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)show(current+(dx<0?1:-1));});
   listen(window, 'pointercancel',()=>{touch=null;});
-  image.addEventListener('error',()=>{if(!image.hidden)error.hidden=false;}); image.addEventListener('load',()=>{error.hidden=true;});
+  image.addEventListener('error',()=>{error.hidden=false;}); image.addEventListener('load',()=>{error.hidden=true;});
   listen(window, 'hashchange',fromAddress); buildOverview(); fromAddress();
 };

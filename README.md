@@ -21,6 +21,11 @@ No package installation or build step is required.
 - `assets/Wariddon_Rattanamalee_Resume.pdf`: downloadable resume
 - `assets/Wariddon_Rattanamalee_Presentation.pdf`: downloadable presentation
 - `assets/slides/`: rendered slides from the maintained presentation
+- `workspace.html`: Thai lesson library with category filters and search
+- `courses/`: runnable code for Workspace courses
+  - `go-shop`, `rust-shop`: storefront courses
+  - `agent-memory`: Rust + Tokio agents learning from shared ScyllaDB memory (`cargo test`)
+  - `llm-practice`: Go LLM API client, structured output, agent loop and guardrails (`go test ./...`)
 
 The case studies describe selected personal contributions at a high level.
 This repository contains no employer source code, internal endpoints, credentials,

@@ -1,0 +1,18 @@
+# One ScyllaDB node for learning on a laptop.
+#   docker compose up -d
+#   docker compose exec scylla nodetool status      # wait for "UN"
+#   docker compose exec scylla cqlsh -f /schema/schema.cql
+#
+# --smp 2           use 2 CPU cores (= 2 shards)
+# --memory 1G       cap memory; ScyllaDB otherwise takes most of the machine
+# --overprovisioned do not pin threads, the laptop runs other things too
+# --developer-mode  skip production checks (disk, kernel tuning)
+services:
+  scylla:
+    image: scylladb/scylla:2025.1
+    command: --smp 2 --memory 1G --overprovisioned 1 --developer-mode 1
+    ports:
+      - "9042:9042"   # CQL
+      - "9180:9180"   # Prometheus metrics
+    volumes:
+      - ./schema.cql:/schema/schema.cql:ro

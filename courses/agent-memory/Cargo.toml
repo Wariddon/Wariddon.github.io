@@ -1,0 +1,18 @@
+[package]
+name = "agent-memory"
+version = "0.1.0"
+edition = "2024"
+description = "Many Tokio decision loops that learn from one shared memory (in-memory or ScyllaDB)"
+
+[features]
+# cargo run                    -> in-memory store, no database needed
+# cargo run --features scylla  -> ScyllaDB store (start docker compose first)
+default = []
+scylla = ["dep:scylla"]
+
+[dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+scylla = { version = "1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "test-util"] }

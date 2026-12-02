@@ -1,7 +1,7 @@
-I build banking APIs and tools for the people who check orders. Here’s a quick look at my work.
+I develop banking APIs and build tools that help staff review orders and payments.
 
-At SCB, I work in software engineering as a full stack developer. I build Spring Boot APIs and helped migrate SCB Connect.
+At SCB, I work in software engineering as a full-stack developer. I build Spring Boot APIs and supported the SCB Connect migration.
 
-At InblackM, I work part time on pricing and order review. Before an order changes hands, the system checks who owns it and whether it’s still open.
+I develop pricing and order review tools at InblackM. Before handover, the system checks the owner and order status. It updates the order and queue in one transaction.
 
-Claude and Codex help me trace code and draft tests. I review the changes and test them myself. You can find the full examples in my portfolio.
+I use Claude and Codex to investigate issues and draft tests. I review each change and verify it before use. My portfolio includes more examples.

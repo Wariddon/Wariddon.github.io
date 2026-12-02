@@ -30,7 +30,7 @@
     return list;
   };
   const prefix = () => cut === 'short' ? 'highlight' : 'experience';
-  const mediaVersion = () => '?v=rights-20261126';
+  const mediaVersion = () => '?v=20261202-voice';
   const timeFromAddress = () => {
     const value = Number(params.get('t'));
     return Number.isFinite(value) ? Math.max(0, value) : 0;
@@ -63,7 +63,7 @@
   function shareChapter(chapter) {
     const address = new URL('video.html', location.protocol === 'file:' ? 'https://wariddon.github.io/' : location.href);
     address.searchParams.set('cut', cut); address.searchParams.set('lang', language); address.searchParams.set('t', String(chapter.start));
-    address.searchParams.set('v', '20261126-motion');
+    address.searchParams.set('v', '20261202-voice');
     $('#chapter-url').value = address.href; $('#share-chapter-title').textContent = chapter.title;
   }
   function showRelated(chapter) {

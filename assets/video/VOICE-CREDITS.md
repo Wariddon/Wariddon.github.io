@@ -1,7 +1,7 @@
 # Career film narration
 
-The two English films use a synthetic narrator reading a first-person career script. The voice is not a recording of Wariddon. Speech was generated locally and edited into the animated cards with pauses between phrases. No model weights, dataset recordings or sample clips are distributed in this site.
+The two English films use a locally generated synthetic narrator reading Wariddon’s first-person career script. The audio was paced to match the animated scenes, with separate pronunciation settings for acronyms, product names and university names.
 
-- **English** — Piper, en_US-ljspeech-medium. The publisher identifies LJ Speech as its public-domain training dataset. [Voice model card](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD) · [LJ Speech dataset provenance](https://keithito.com/LJ-Speech-Dataset/)
+- **English** Voice generated with Piper `en_US-libritts-high`. The model card identifies LibriTTS, prepared by Heiga Zen and collaborators, as its training corpus under CC BY 4.0. [Voice model card](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/libritts/high/MODEL_CARD) · [LibriTTS corpus](https://www.openslr.org/60/) · [Dataset paper](https://arxiv.org/abs/1904.02882) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 The film visuals use original typography, shapes and work descriptions. The English editions run for 45 seconds and 141.5 seconds.

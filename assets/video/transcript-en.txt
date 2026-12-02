@@ -1,31 +1,31 @@
-At SCB, I build banking APIs. At InblackM, I build tools for the people who check orders every day.
+I develop banking APIs at SCB. My work at InblackM focuses on tools for reviewing orders and payments.
 
-I started in insurance in twenty eighteen. Since then, I’ve worked on telecom services, access management, and banking.
+I began my career in insurance in 2018. Since then, I have worked in telecom, access management and banking.
 
-At Thai Insurance, I built an API that sent policy data to the insurance regulator. I also handled the certificates and encryption.
+At Thai Insurance, I developed an API for submitting policy data to the regulator. I handled certificates and encryption.
 
-I also worked on TMB Tablet and systems for agents, partners, and account statements.
+I also worked on TMB Tablet and internal systems for agents, partners and account statements.
 
-At CAT Telecom, I built Java features with Spring Boot and helped test them against the business requirements.
+At CAT Telecom, I developed Java and Spring Boot features and helped test them against business requirements.
 
-At TISCO, I worked on user access and digital signatures. My part covered Python services, Angular screens, and performance tests.
+At TISCO, I built Python services and Angular screens for access management. I also contributed to Java digital signatures.
 
-At SCB, I work in software engineering as a full stack developer. I build banking APIs with Java and Spring Boot.
+At SCB, I am a full-stack developer in software engineering. I build banking APIs with Java and Spring Boot.
 
-During the SCB Connect migration, I updated the gateway and followed up on issues the team found during testing.
+During the SCB Connect migration, I updated the gateway and investigated issues found in user acceptance testing.
 
-A service can stay up longer than its token lasts. I changed the connection pool so it reconnects to Redis with a fresh token.
+I updated Redis token renewal and connection pooling. The gateway can then reconnect with current credentials after a token expires.
 
-An empty report and a failed delivery need different follow-up. I made the monthly report emails tell the team which one happened.
+For monthly AML reporting, I separated notices for months with no data from alerts when email delivery fails.
 
-At InblackM, I work part time on pricing and order review. I build the screens staff use in React and Next.js.
+I work part-time as a technical consultant at InblackM. I build order review and pricing tools with React and Next.js.
 
-Before an order changes hands, I check its owner and status. The queue and the order record need to agree.
+Before handing over an order, the system checks its owner and status. It then updates the order and queue together.
 
-I use Claude and Codex to follow a request across services, or trace an order from a staff screen to its worker.
+I use Claude and Codex to trace requests across services. For order issues, I follow the request from the staff interface to the worker.
 
-I read the diff and run the tests myself. For the admin assistant, I also check its references and keep the original search results available.
+I review code changes and run the tests. I built the assistant to validate its references and keep the original records available.
 
-I studied computer science at Burapha University. Later, I completed an MBA in finance and banking at Ramkhamhaeng University.
+I studied computer science at Burapha University and earned an MBA in finance and banking at Ramkhamhaeng University.
 
-Thanks for watching. My portfolio has the slides, my resume, and the projects I’ve built.
+Thank you for watching. My portfolio includes my resume, interview slides and project examples.

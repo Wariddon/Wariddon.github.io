@@ -1,15 +1,42 @@
 1
-00:00:00,120 --> 00:00:07,372
-I build banking APIs and tools for the people who check orders. Here’s a quick look at my work.
+00:00:00,135 --> 00:00:04,637
+I develop banking APIs and build tools that help
+staff review orders and payments.
 
 2
-00:00:07,720 --> 00:00:18,039
-At SCB, I work in software engineering as a full stack developer. I build Spring Boot APIs and helped migrate SCB Connect.
+00:00:07,735 --> 00:00:12,240
+At SCB, I work in software engineering as a
+full-stack developer.
 
 3
-00:00:18,720 --> 00:00:28,478
-At InblackM, I work part time on pricing and order review. Before an order changes hands, the system checks who owns it and whether it’s still open.
+00:00:12,500 --> 00:00:16,401
+I build Spring Boot APIs and supported the SCB
+Connect migration.
 
 4
-00:00:31,820 --> 00:00:41,974
-Claude and Codex help me trace code and draft tests. I review the changes and test them myself. You can find the full examples in my portfolio.
+00:00:18,735 --> 00:00:21,839
+I develop pricing and order review tools at
+InblackM.
+
+5
+00:00:22,099 --> 00:00:26,148
+Before handover, the system checks the owner and
+order status.
+
+6
+00:00:26,408 --> 00:00:29,184
+It updates the order and queue in one
+transaction.
+
+7
+00:00:31,835 --> 00:00:35,563
+I use Claude and Codex to investigate issues and
+draft tests.
+
+8
+00:00:35,823 --> 00:00:38,313
+I review each change and verify it before use.
+
+9
+00:00:38,573 --> 00:00:40,977
+My portfolio includes more examples.

@@ -1,130 +1,97 @@
 1
-00:00:00,135 --> 00:00:02,387
-I develop banking APIs at SCB.
+00:00:00,135 --> 00:00:07,383
+I build banking APIs and tools that help teams
+review orders and payments.
 
 2
-00:00:02,647 --> 00:00:06,507
-My work at InblackM focuses on tools for
-reviewing orders and payments.
+00:00:09,735 --> 00:00:13,830
+My first role was in insurance in 2018.
 
 3
-00:00:09,735 --> 00:00:13,182
-I began my career in insurance in 2018.
+00:00:14,310 --> 00:00:19,380
+I later worked in telecom, access management and
+banking.
 
 4
-00:00:13,442 --> 00:00:16,954
-Since then, I have worked in telecom, access
-management and banking.
+00:00:20,335 --> 00:00:28,992
+At Thai Insurance, I built an API to submit
+encrypted policy data to the regulator.
 
 5
-00:00:20,335 --> 00:00:25,384
-At Thai Insurance, I developed an API for
-submitting policy data to the regulator.
+00:00:30,135 --> 00:00:35,467
+I also developed tools for insurance agents and
+business partners.
 
 6
-00:00:25,644 --> 00:00:27,634
-I handled certificates and encryption.
+00:00:37,402 --> 00:00:44,140
+At CAT Telecom, I developed and tested services
+in Java and Spring Boot.
 
 7
-00:00:30,135 --> 00:00:35,198
-I also worked on TMB Tablet and internal systems
-for agents, partners and account statements.
+00:00:45,035 --> 00:00:50,958
+At TISCO, I worked on access management and
+digital signatures.
 
 8
-00:00:37,402 --> 00:00:43,192
-At CAT Telecom, I developed Java and Spring Boot
-features and helped test them against business
-requirements.
+00:00:53,468 --> 00:00:59,628
+I build banking APIs as a full-stack developer
+at SCB.
 
 9
-00:00:45,035 --> 00:00:49,577
-At TISCO, I built Python services and Angular
-screens for access management.
+00:01:01,735 --> 00:01:08,958
+I updated the gateway and investigated test
+failures during the SCB Connect migration.
 
 10
-00:00:49,837 --> 00:00:52,417
-I also contributed to Java digital signatures.
+00:01:09,368 --> 00:01:13,669
+I changed how the gateway renews Redis tokens.
 
 11
-00:00:53,468 --> 00:00:57,480
-At SCB, I am a full-stack developer in software
-engineering.
+00:01:14,149 --> 00:01:17,260
+It now reconnects with fresh credentials.
 
 12
-00:00:57,740 --> 00:01:00,523
-I build banking APIs with Java and Spring Boot.
+00:01:19,835 --> 00:01:28,249
+For AML reports, I made a distinction between
+missing data and failed email delivery.
 
 13
-00:01:01,735 --> 00:01:08,173
-During the SCB Connect migration, I updated the
-gateway and investigated issues found in user
-acceptance testing.
+00:01:28,968 --> 00:01:36,901
+At InblackM, I advise the team and build pricing
+tools with React and Next.js.
 
 14
-00:01:09,368 --> 00:01:12,218
-I updated Redis token renewal and connection
-pooling.
+00:01:37,935 --> 00:01:41,878
+Before a handover, we check who owns the order.
 
 15
-00:01:12,478 --> 00:01:16,365
-The gateway can then reconnect with current
-credentials after a token expires.
+00:01:42,358 --> 00:01:45,380
+We update the order and queue together.
 
 16
-00:01:19,835 --> 00:01:25,978
-For monthly AML reporting, I separated notices
-for months with no data from alerts when email
-delivery fails.
+00:01:46,635 --> 00:01:54,827
+I use Claude and Codex to trace requests from
+the staff interface to the service that
+processes them.
 
 17
-00:01:28,968 --> 00:01:32,522
-I work part-time as a technical consultant at
-InblackM.
+00:01:56,235 --> 00:01:59,548
+I review the changes and run the tests.
 
 18
-00:01:32,782 --> 00:01:36,827
-I build order review and pricing tools with
-React and Next.js.
+00:02:00,028 --> 00:02:05,849
+Our order assistant checks its answers against
+the original records.
 
 19
-00:01:37,935 --> 00:01:41,897
-Before handing over an order, the system checks
-its owner and status.
+00:02:06,568 --> 00:02:13,034
+I studied computer science and earned an MBA in
+finance and banking.
 
 20
-00:01:42,157 --> 00:01:44,310
-It then updates the order and queue together.
+00:02:15,135 --> 00:02:17,008
+Thank you for your time.
 
 21
-00:01:46,635 --> 00:01:49,891
-I use Claude and Codex to trace requests across
-services.
-
-22
-00:01:50,151 --> 00:01:53,915
-For order issues, I follow the request from the
-staff interface to the worker.
-
-23
-00:01:56,235 --> 00:01:58,542
-I review code changes and run the tests.
-
-24
-00:01:58,802 --> 00:02:03,412
-I built the assistant to validate its references
-and keep the original records available.
-
-25
-00:02:06,568 --> 00:02:13,522
-I studied computer science at Burapha University
-and earned an MBA in finance and banking at
-Ramkhamhaeng University.
-
-26
-00:02:15,135 --> 00:02:16,150
-Thank you for watching.
-
-27
-00:02:16,410 --> 00:02:20,841
-My portfolio includes my resume, interview
-slides and project examples.
+00:02:17,488 --> 00:02:19,715
+I welcome your questions.

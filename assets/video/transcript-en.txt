@@ -1,31 +1,31 @@
-I develop banking APIs at SCB. My work at InblackM focuses on tools for reviewing orders and payments.
+I build banking APIs and tools that help teams review orders and payments.
 
-I began my career in insurance in 2018. Since then, I have worked in telecom, access management and banking.
+My first role was in insurance in 2018. I later worked in telecom, access management and banking.
 
-At Thai Insurance, I developed an API for submitting policy data to the regulator. I handled certificates and encryption.
+At Thai Insurance, I built an API to submit encrypted policy data to the regulator.
 
-I also worked on TMB Tablet and internal systems for agents, partners and account statements.
+I also developed tools for insurance agents and business partners.
 
-At CAT Telecom, I developed Java and Spring Boot features and helped test them against business requirements.
+At CAT Telecom, I developed and tested services in Java and Spring Boot.
 
-At TISCO, I built Python services and Angular screens for access management. I also contributed to Java digital signatures.
+At TISCO, I worked on access management and digital signatures.
 
-At SCB, I am a full-stack developer in software engineering. I build banking APIs with Java and Spring Boot.
+I build banking APIs as a full-stack developer at SCB.
 
-During the SCB Connect migration, I updated the gateway and investigated issues found in user acceptance testing.
+I updated the gateway and investigated test failures during the SCB Connect migration.
 
-I updated Redis token renewal and connection pooling. The gateway can then reconnect with current credentials after a token expires.
+I changed how the gateway renews Redis tokens. It now reconnects with fresh credentials.
 
-For monthly AML reporting, I separated notices for months with no data from alerts when email delivery fails.
+For AML reports, I made a distinction between missing data and failed email delivery.
 
-I work part-time as a technical consultant at InblackM. I build order review and pricing tools with React and Next.js.
+At InblackM, I advise the team and build pricing tools with React and Next.js.
 
-Before handing over an order, the system checks its owner and status. It then updates the order and queue together.
+Before a handover, we check who owns the order. We update the order and queue together.
 
-I use Claude and Codex to trace requests across services. For order issues, I follow the request from the staff interface to the worker.
+I use Claude and Codex to trace requests from the staff interface to the service that processes them.
 
-I review code changes and run the tests. I built the assistant to validate its references and keep the original records available.
+I review the changes and run the tests. Our order assistant checks its answers against the original records.
 
-I studied computer science at Burapha University and earned an MBA in finance and banking at Ramkhamhaeng University.
+I studied computer science and earned an MBA in finance and banking.
 
-Thank you for watching. My portfolio includes my resume, interview slides and project examples.
+Thank you for your time. I welcome your questions.

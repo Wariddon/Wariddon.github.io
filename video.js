@@ -42,8 +42,31 @@
     if (time !== undefined) params.set('t', String(Math.round(time * 1000) / 1000));
     if (location.protocol !== 'file:') history.replaceState(history.state, '', `${location.pathname}?${params}${location.hash}`);
   }
+  const captionBar = document.createElement('div');
+  captionBar.className = 'film-caption-bar';
+  captionBar.hidden = true;
+  screen.after(captionBar);
+  function showCaption() {
+    captionBar.textContent = track.activeCues?.[0]?.text || '';
+  }
+  track.addEventListener('cuechange', showCaption);
+  listen(window, 'resize', updateCaptions);
+  listen(document, 'fullscreenchange', updateCaptions);
+  video.addEventListener('webkitbeginfullscreen', updateCaptions);
+  video.addEventListener('webkitendfullscreen', updateCaptions);
+  video.textTracks.addEventListener('change', () => {
+    if (track.mode === 'hidden') return;
+    captions.value = track.mode === 'disabled' ? 'off' : 'en';
+    updateCaptions();
+  });
   function updateCaptions() {
-    track.mode = captions.value === 'off' ? 'disabled' : 'showing';
+    const enabled = captions.value !== 'off';
+    const below = enabled && video.clientWidth < 720 &&
+      document.fullscreenElement !== video && !video.webkitDisplayingFullscreen;
+    captionBar.hidden = !below;
+    const mode = enabled ? (below ? 'hidden' : 'showing') : 'disabled';
+    if (track.mode !== mode) track.mode = mode;
+    showCaption();
     $('#subtitle-file').href = 'assets/video/'+prefix()+'-en.srt'+mediaVersion();
   }
   function rebuildCaptions() {

@@ -2,3 +2,23 @@
 @media(min-width:1450px){.film-main{max-width:1320px}}
 @media(max-width:1000px){.film-intro{gap:36px}.film-details{grid-template-columns:minmax(0,1fr) 245px;gap:30px}.chapter-grid{column-gap:12px}.chapter-grid button{gap:10px;font-size:11px}.film-notes{flex-direction:column;gap:16px}.application-links{padding-left:24px}}
 @media(max-width:760px){.film-header{min-height:92px;flex-wrap:wrap;gap:14px;padding-top:20px;padding-bottom:17px}.film-header .brand{font-size:17px}.film-header .monogram{width:33px;height:33px;font-size:12px}.film-header nav{width:100%;justify-content:space-between;gap:12px;font-size:11px}.film-main{padding-top:29px;padding-bottom:30px}.film-intro{display:block;margin-bottom:25px}.film-intro h1{font-size:43px;letter-spacing:-1.8px}.film-intro .eyebrow{font-size:10px;letter-spacing:1.6px;margin-bottom:13px}.film-intro-copy{margin-top:21px;max-width:none}.film-intro-copy>p{font-size:13px;margin-bottom:13px}.film-facts{font-size:10px}.film-toolbar{padding:12px 14px;gap:10px}.audio-choice{gap:10px;font-size:10px}.language-switch button{min-width:68px;padding:6px 10px;font-size:12px;min-height:36px}.film-quality{font-size:9px}.film-quality span{margin:0 3px}.film-controls{align-items:flex-start;flex-direction:column;gap:9px;padding:12px 14px}.film-controls p{font-size:11px}.film-controls label{width:100%;justify-content:space-between}.film-controls select{min-width:130px}.cinema{border-radius:8px}.film-details{grid-template-columns:1fr;gap:30px;margin-top:30px}.detail-heading h2{font-size:20px}.chapter-grid{grid-template-columns:1fr}.chapter-grid button{font-size:12px;min-height:53px;gap:18px}.application-links{border-left:0;padding:25px 0 0;border-top:1px solid var(--line)}.application-links h2{font-size:23px}.film-notes{margin-top:26px}.film-notes>p{font-size:10px}.download-links{font-size:11px}.film-footer{align-items:flex-start;flex-direction:column;justify-content:center;gap:8px;padding-top:20px;padding-bottom:20px;font-size:10px}.loading-note{font-size:11px;padding:8px 12px;white-space:nowrap}}
+
+.film-screen { container-type: inline-size; }
+#experience-video::cue {
+  font-size: 14px;
+  font-size: clamp(12px, 1.55cqw, 24px);
+}
+#experience-video:fullscreen::cue {
+  font-size: clamp(14px, min(1.55vw, 2.76vh), 32px);
+}
+
+.film-caption-bar:not([hidden]) {
+  display: grid;
+  place-items: center;
+  min-height: 4.8em;
+  padding: .3em .7em;
+  background: #141414;
+  color: white;
+  font: 14px/1.4 Arial, sans-serif;
+  text-align: center;
+}

@@ -1,0 +1,207 @@
+mod data;
+mod library;
+mod media;
+mod nav;
+
+use axum::{
+    Router,
+    extract::{Path, Query},
+    http::StatusCode,
+    response::Html,
+    routing::get,
+};
+use leptos::prelude::*;
+use nav::NAV;
+use std::{collections::HashMap, fs};
+use tower_http::services::{ServeDir, ServeFile};
+
+fn content(name: &str, ext: &str) -> String {
+    fs::read_to_string(format!("web/content/{name}.{ext}"))
+        .unwrap()
+        .replace("\r\n", "\n")
+}
+fn filename(slug: &str, light: bool) -> String {
+    format!("{slug}{}.html", if light { "-light" } else { "" })
+}
+
+#[component]
+fn Header(active: String, slug: String, light: bool) -> impl IntoView {
+    let links=NAV.iter().map(|&(key,label,path)|{
+        view!{<a href=filename(key,light) aria-current=(key==active).then_some("page")>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d=path/></svg>{label}
+        </a>}
+    }).collect_view();
+    let theme = if light { "Dark mode" } else { "Light mode" };
+    view! {<header class="document-header site-header" lang="en">
+        <a class="brand" href=filename("index",light)><img src="assets/favicon.svg?v=wr2" width="36" height="36" alt=""/><span>"Wariddon"<span class="brand-dot">"."</span></span></a>
+        <nav class="site-links" aria-label="Main navigation">{links}</nav>
+        <a class="appearance-toggle" href=filename(&slug,!light) aria-label=theme title=theme><span aria-hidden="true">"◐"</span><span>{theme}</span></a>
+    </header>}
+}
+
+fn pages() -> Vec<String> {
+    let mut names: Vec<_> = NAV.iter().map(|x| x.0.to_string()).collect();
+    names.extend(["resume-th", "presentation-short", "video-short"].map(String::from));
+    for short in [false, true] {
+        for (_, c) in media::chapters(short).into_iter().skip(1) {
+            names.push(format!("{}-{}", media::film_slug(short), c.key));
+        }
+    }
+    names
+}
+
+fn render(slug: &str, light: bool, query: Option<&str>) -> String {
+    let page = slug.split('-').next().unwrap();
+    let base = if slug == "resume-th" { slug } else { page };
+    let lang = if base == "resume-th" { "th" } else { "en" };
+    let (class, mut body) = match page {
+        "workspace" => ("library", library::render(query)),
+        "presentation" => ("presentation-page", media::slides(slug.ends_with("short"))),
+        "video" => ("video-page", media::film(slug)),
+        "interview" => ("", media::interview()),
+        "resume" => ("document-page", content(base, "body")),
+        _ => ("", content(base, "body")),
+    };
+    if light {
+        body = body.replace(
+            "action=\"workspace.html\"",
+            "action=\"workspace-light.html\"",
+        );
+        for name in pages() {
+            body = body.replace(
+                &format!("href=\"{name}.html"),
+                &format!("href=\"{name}-light.html"),
+            );
+        }
+    }
+    let theme = if light { "light" } else { "dark" };
+    let mut head = content(base, "head");
+    if !light {
+        head = head.replace("content=\"#173b38\"", "content=\"#0e0e0e\"");
+    }
+    let header =
+        view! {<Header active=page.to_owned() slug=slug.to_owned() light=light/>}.to_html();
+    let main = if page == "resume" {
+        "resume-main"
+    } else {
+        "main"
+    };
+    let skip = if lang == "th" {
+        "ข้ามไปยังเนื้อหา"
+    } else {
+        "Skip to content"
+    };
+    format!(
+        r##"<!doctype html>
+<html lang="{lang}" data-theme="{theme}">
+<head>
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+{head}
+<link rel="stylesheet" href="static.css?v=rust1">
+</head>
+<body class="{class}">
+<a class="skip" href="#{main}">{skip}</a>
+{header}
+{body}
+</body></html>
+"##
+    )
+}
+
+type Params = HashMap<String, String>;
+async fn route(
+    Path(file): Path<String>,
+    Query(params): Query<Params>,
+) -> Result<Html<String>, StatusCode> {
+    let name = file.strip_suffix(".html").ok_or(StatusCode::NOT_FOUND)?;
+    let light = name.ends_with("-light");
+    let mut slug = name.strip_suffix("-light").unwrap_or(name);
+    if slug == "presentation-th" {
+        slug = "presentation";
+    }
+    if slug == "presentation" && params.get("deck").is_some_and(|s| s == "short") {
+        slug = "presentation-short";
+    }
+    if slug == "video" && params.get("cut").is_some_and(|s| s == "short") {
+        slug = "video-short";
+    }
+    if !pages().iter().any(|s| s == slug) {
+        return Err(StatusCode::NOT_FOUND);
+    }
+    Ok(Html(render(
+        slug,
+        light,
+        Some(params.get("q").map_or("", String::as_str)),
+    )))
+}
+fn outputs() -> Vec<(String, String)> {
+    let mut files = vec![];
+    for name in pages() {
+        for light in [false, true] {
+            files.push((filename(&name, light), render(&name, light, None)));
+        }
+    }
+    files.push((
+        "presentation-th.html".into(),
+        render("presentation", false, None),
+    ));
+    for stem in ["highlight-en", "experience-en"] {
+        let source = fs::read_to_string(format!("assets/video/{stem}.srt")).unwrap();
+        let mut vtt = String::from("WEBVTT\n\n");
+        for line in source.lines() {
+            if line.contains(" --> ") {
+                vtt.push_str(&line.replace(',', "."));
+            } else {
+                vtt.push_str(line);
+            }
+            vtt.push('\n');
+        }
+        files.push((format!("assets/video/{stem}.vtt"), vtt));
+    }
+    files
+}
+#[tokio::main]
+async fn main() -> std::io::Result<()> {
+    std::env::set_current_dir(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap(),
+    )?;
+    let command = std::env::args().nth(1).unwrap_or_else(|| "serve".into());
+    match command.as_str() {
+        "export" | "check" => {
+            for (path, html) in outputs() {
+                assert!(!html.to_lowercase().contains("<script"), "script in {path}");
+                if command == "check" {
+                    assert!(
+                        fs::read_to_string(&path)?.replace("\r\n", "\n") == html,
+                        "export required for {path}"
+                    );
+                } else {
+                    fs::write(path, html)?;
+                }
+            }
+        }
+        "serve" => {
+            let mut app = Router::new()
+                .route("/", get(|| async { Html(render("index", false, None)) }))
+                .route("/{file}", get(route))
+                .nest_service("/assets", ServeDir::new("assets"))
+                .nest_service("/courses", ServeDir::new("courses"));
+            for entry in fs::read_dir(".")? {
+                let path = entry?.path();
+                if path.extension().is_some_and(|e| e == "css") {
+                    app = app.route_service(
+                        &format!("/{}", path.file_name().unwrap().to_string_lossy()),
+                        ServeFile::new(path),
+                    );
+                }
+            }
+            let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;
+            println!("Open http://127.0.0.1:3000");
+            axum::serve(listener, app).await?;
+        }
+        _ => panic!("Use serve, export or check"),
+    }
+    Ok(())
+}

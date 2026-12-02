@@ -1,74 +1,81 @@
-# Wariddon Rattanamalee Portfolio
+# Wariddon Rattanamalee · Git Resume
 
-Personal software engineering portfolio published with GitHub Pages.
+[Portfolio](https://wariddon.github.io/) · [English resume](https://wariddon.github.io/resume.html) · [เรซูเม่ภาษาไทย](https://wariddon.github.io/resume-th.html) · [Workspace](https://wariddon.github.io/workspace.html)
 
-Live website: https://wariddon.github.io/
+## เว็บนี้ใช้ Rust อย่างไร
 
-## Run locally
+โค้ดแอปเขียนด้วย Rust ส่วนที่เบราว์เซอร์ได้รับคือ HTML, CSS, ภาพ, PDF, วิดีโอ และซับ WebVTT ทุกหน้ากำหนด `script-src 'none'` ไม่มี JavaScript, hydration หรือ Wasm ฝั่งผู้เข้าชม
 
-Serve this directory with a static HTTP server, then open its local address.
-No package installation or build step is required.
+- **Leptos** สร้าง HTML จาก component `Header` และฟอร์มค้นหา ผ่าน `view!` และ `.to_html()` ส่วนเนื้อหาอื่นใช้เทมเพลต HTML กับฟังก์ชัน Rust
+- **Axum** รับ HTTP request บนเครื่อง เช่น `GET /workspace.html?q=WebFlux` แล้วส่ง HTML ที่กรองแล้วกลับไป
+- **GitHub Pages** เสิร์ฟไฟล์ที่คำสั่ง `export` สร้างล่วงหน้า การค้นหาที่นี่ใช้หมวดกับ Find in page ของเบราว์เซอร์
 
-## Structure
+## เริ่มบน Windows
 
-- `index.html`: profile, personal projects, experience and contact
-- `styles.css`: responsive layout, typography and reduced motion support
-- `script.js`: accessible menu, project filters and email copy action
-- `resume.html`: responsive two-page resume reader, text version and PDF download
-- `presentation.html`, `presentation.js`: 25-slide interview presentation with
-  keyboard navigation, full-screen mode, thumbnails and direct slide links
-- `materials.css`: resume and presentation layouts
-- `assets/Wariddon_Rattanamalee_Resume.pdf`: downloadable resume
-- `assets/Wariddon_Rattanamalee_Presentation.pdf`: downloadable presentation
-- `assets/slides/`: rendered slides from the maintained presentation
-- `workspace.html`: Thai lesson library with category filters and search
-- `courses/`: runnable code for Workspace courses
-  - `go-shop`, `rust-shop`: storefront courses
-  - `agent-memory`: Rust + Tokio agents learning from shared ScyllaDB memory (`cargo test`)
-  - `llm-practice`: Go LLM API client, structured output, agent loop and guardrails (`go test ./...`)
+ติดตั้ง [Rust ผ่าน rustup](https://rustup.rs/) พร้อม C++ Build Tools ตามที่ตัวติดตั้งแนะนำ เปิด PowerShell ในโฟลเดอร์ repository แล้วรัน
 
-The experience section describes selected personal contributions at a high level.
-This repository contains no employer source code, internal endpoints, credentials,
-customer records or operational access.
+```powershell
+rustc --version
+cd web
+cargo run --locked -- serve
+```
 
-## Update
+เปิด [เว็บในเครื่อง](http://127.0.0.1:3000/) แล้วลอง [ค้น WebFlux](http://127.0.0.1:3000/workspace.html?q=WebFlux) กด Ctrl+C เพื่อหยุดเซิร์ฟเวอร์ การ build ครั้งแรกจะดาวน์โหลด dependencies ด้วย Cargo
 
-Edit the static files and push to the configured Pages branch. Replace the PDF
-in `assets` when the resume changes. The website uses relative asset paths.
+## ลองแก้ด้วยตัวเอง
 
-## Presentation controls
+1. เปิด `web/content/index.body` แล้วแก้ประโยคใน `<p class="intro">` รีเฟรชหน้าแรกบน Axum เพื่อดูผล
+2. เปิด `web/src/nav.rs` ลองเปลี่ยนป้าย `"Video"` เป็น `"Career film"` เก็บค่า `"video"` ตัวแรกไว้เพราะเป็นชื่อไฟล์
+3. หยุดแล้วรัน `cargo run --locked -- serve` อีกครั้ง ดูเมนูทุกหน้า ทั้งธีมสว่างและมืด
+4. เมื่อได้ข้อความที่ต้องการแล้ว ส่งออกและตรวจก่อนขึ้น Git
 
-Open `presentation.html`. Use Left/Right or Page Up/Page Down to navigate,
-Home/End for the first/last slide, and F for presentation mode. Escape exits.
-Presentation mode also requests native full screen when the browser permits it.
-The slide overview supports direct selection. Phones support horizontal swipes.
-Links such as `presentation.html#slide=8` open a specific slide.
+```powershell
+# รันใน web/
+cargo fmt --check
+cargo run --locked -- export
+cargo run --locked -- check
+cd ..
+git diff --stat
+git status --short
+```
+
+`export` เขียน HTML ที่ราก repository และไฟล์ซับใน `assets/video/` ส่วน `check` เปรียบเทียบกับผลที่ Rust สร้างใหม่ แก้ที่ต้นทางเสมอ เพราะการ export จะเขียนทับ HTML ปลายทาง ต้อง commit ทั้งต้นทางกับไฟล์ผลลัพธ์ที่เปลี่ยน แล้ว push ไปยังสาขาที่ GitHub Pages ใช้
+
+## อ่านโค้ดตามลำดับ
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `web/src/main.rs` | `main` เลือก serve/export/check, `route` รับ URL, `render` ประกอบหน้า, `outputs` สร้างไฟล์ |
+| `web/src/nav.rs` | ชื่อหน้า ป้ายเมนู และรูปทรงไอคอน |
+| `web/content/*.head`, `*.body` | metadata, เนื้อหา Portfolio, เรซูเม่สองภาษา และตัวอย่างงาน |
+| `web/src/library.rs`, `web/content/library.json` | หมวด บทเรียน ค้นหาฝั่ง Axum และลิงก์ดาวน์โหลดโค้ด |
+| `web/src/media.rs`, `web/src/data.rs` | สไลด์ วิดีโอ ช่วงเวลา บทถอดเสียง และหน้า Interview |
+| `static.css`, `site-shell.css` | ธีม เมนู เลย์เอาต์ และสถานะที่เลือกด้วย CSS |
+| `assets/`, `courses/` | PDF ภาพ วิดีโอ ซับ และตัวอย่างโปรแกรมที่แยกจากโค้ดเว็บ |
+
+ตัวอย่างจากแนวคิดของ `filename` ใน Rust
+
+```rust
+fn filename(slug: &str, light: bool) -> String {
+    let suffix = if light { "-light" } else { "" };
+    format!("{slug}{suffix}.html")
+}
+```
+
+`&str` คือข้อความที่ยืมมาอ่าน ส่วน `String` คือข้อความใหม่ที่ฟังก์ชันสร้างและส่งกลับ เช่น `filename("resume", true)` ได้ `resume-light.html` เมนูแต่ละหน้าจึงเลือกปลายทางที่ใช้ธีมเดียวกันได้
+
+## วิธีใช้บน GitHub Pages
+
+- เมนูเปิดเอกสารในแท็บเดิม หน้าเริ่มต้นเป็น Dark mode ส่วน Light mode ใช้ URL ที่ลงท้ายด้วย `-light.html` และตามไปกับลิงก์ในเว็บ บันทึก URL นี้ไว้เพื่อเปิดธีมสว่างครั้งต่อไป การสลับธีมเปิดหน้าใหม่และอาจรีเซ็ตตำแหน่ง
+- Workspace ใช้ [หมวด Go](https://wariddon.github.io/workspace.html#shelf-14) หรือเปิด [บท Rust](https://wariddon.github.io/workspace.html#rust-start) โดยตรง ค้นด้วย Ctrl+F / ⌘F หรือ Find in page บนมือถือ เลือก All lessons เพื่อค้นทุกหมวด
+- [ชุด 7 สไลด์](https://wariddon.github.io/presentation-short.html) และ [ชุด 25 สไลด์](https://wariddon.github.io/presentation.html#slide=8) ใช้ลูกศรบนหน้าเว็บ, All slides, Zoom และ Present กด F11 บนเดสก์ท็อปเพื่อเต็มจอ
+- [คลิป 45 วินาที](https://wariddon.github.io/video-short.html) และ [คลิปเต็ม](https://wariddon.github.io/video.html) ใช้ตัวเล่นกับเมนูซับของเบราว์เซอร์ เลือกช่วงแล้วแชร์ URL เช่น [SCB](https://wariddon.github.io/video-short-scb.html) การเลือกบทเปิดหน้าใหม่ที่เวลาเริ่มของบท
+- ใช้เส้นทางด้านบนแทนพารามิเตอร์เดิม เช่น `?cut=short`, `?deck=short`, `?shelf=14`, `?q=` และ `?t=` บนเว็บสาธารณะ
+
+## ตรวจหลังแก้
+
+ปิด JavaScript ในเบราว์เซอร์แล้วรีโหลด ตรวจเมนู ลิงก์ PDF ทั้งสองภาษา สไลด์ Zoom, ซับ และลิงก์บทเรียน ทดสอบฉบับ static ด้วย HTTP server ที่ราก repository เช่น `python -m http.server 8000 --bind 127.0.0.1` ถ้ามี Python ติดตั้งไว้
+
+[Leptos](https://docs.rs/leptos/) · [Axum](https://docs.rs/axum/) · [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [เครดิตเสียงและภาพ](assets/video/VOICE-CREDITS.md)
 
 © 2026 Wariddon Rattanamalee. All rights reserved.
-
-## Application views
-
-- `/?focus=backend` puts backend and cloud skills first.
-- `/?focus=fullstack` puts frontend and integration skills first.
-- `presentation.html?deck=short` opens the 7-slide, approximately 5-minute deck.
-- `presentation.html?deck=full` opens the full 25-slide interview presentation, including the appendix on SDLC, TDD and authentication.
-- Both presentation modes have their own PDF download. The short deck includes a portfolio QR on the contact slide.
-- `assets/social-preview.png` is the 1200 x 630 Open Graph and Twitter card.
-
-Project illustrations explain the workflows using original shapes and text.
-
-The interview view includes diagrams documented in `assets/project-previews/README.md`.
-
-## Career film
-
-The career videos use newly drawn title and workflow cards. Names appear as text. The English films have locally synthesized narration, synchronized captions and transcripts. [Narration credits](assets/video/VOICE-CREDITS.md).
-
-## Interview flow and video highlights
-
-- `video.html?cut=short&lang=en` opens a 45-second edit; `cut=full` keeps the 141.5-second story.
-- `t` is a start time in seconds, clamped to the loaded video's duration. Chapter links include `cut`, `lang` and `t`.
-- Related case links follow the active chapter. Read-along text supports either language, sentence seeking and optional following.
-- `interview.html` guides film → short slides → selected cases → resume. Presentation/resume frames load on demand.
-- Changing interview steps sends a same-origin `portfolio:pause` message to the film; embedded playback has no autoplay.
-- `embed=1` strips surrounding navigation for interview frames. Standalone routes keep their full controls.
-- Present mode supports native fullscreen when available and a CSS presentation layout as a fallback; Escape exits.

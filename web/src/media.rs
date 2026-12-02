@@ -1,0 +1,147 @@
+use crate::data::*;
+use html_escape::encode_text;
+
+pub fn slides(short: bool) -> String {
+    let (titles, dir, pdf) = if short {
+        (SHORT, "slides-short", "_Short")
+    } else {
+        (FULL, "slides", "")
+    };
+    let mut sections = String::new();
+    let mut overview = String::new();
+    for (i, title) in titles.iter().enumerate() {
+        let n = i + 1;
+        let src = format!("assets/{dir}/slide-{n:02}.png?v=20261202-auth");
+        let title = encode_text(title);
+        let prev = if i == 0 {
+            String::from("<span></span>")
+        } else {
+            format!(r##"<a href="#slide={i}" aria-label="Previous slide">←</a>"##)
+        };
+        let next = if n == titles.len() {
+            String::from("<span></span>")
+        } else {
+            format!(
+                r##"<a href="#slide={}" aria-label="Next slide">→</a>"##,
+                n + 1
+            )
+        };
+        sections.push_str(&format!(r##"
+<section id="slide={n}" class="sheet" aria-label="Slide {n}">
+<img class="art" loading="lazy" src="{src}" alt="{title}" width="1280" height="720">
+<div class="paging">{prev}<span>{n} / {total} · {title}</span><button popovertarget="large-{n}">Zoom</button>{next}</div>
+<div popover id="large-{n}" class="enlarged"><div class="paging"><strong>{title}</strong><button popovertarget="large-{n}" popovertargetaction="hide">Close</button></div>
+<div tabindex="0" class="zoom-viewport"><img loading="lazy" src="{src}" alt="{title}"></div></div></section>"##,total=titles.len()));
+        overview.push_str(&format!(r##"<a href="#slide={n}"><img loading="lazy" width="1280" height="720" src="{src}" alt="">{n}. {title}</a>"##));
+    }
+    let short_active = if short { "aria-current=page" } else { "" };
+    let full_active = if short { "" } else { "aria-current=page" };
+    format!(
+        r##"<main class="wrap native-deck" id="main"><div role="navigation" class="tools" aria-label="Slide decks">
+<h1>Interview presentation</h1><a {short_active} href="presentation-short.html">Short · 7</a>
+<a {full_active} href="presentation.html">Full · 25</a><a href="#overview">All slides</a>
+<a download href="assets/Wariddon_Rattanamalee_Presentation{pdf}.pdf">Download PDF</a>
+<label><input type="checkbox" id="present"> Present</label></div>
+<div class="sheets">{sections}</div><section id="overview"><h2>All slides</h2><div class="previews">{overview}</div></section></main>"##
+    )
+}
+
+pub fn chapters(short: bool) -> Vec<(f64, &'static Chapter)> {
+    if short {
+        [(0., 0), (7.6, 3), (18.6, 5), (31.7, 6), (40.9, 7)]
+            .into_iter()
+            .map(|(time, i)| (time, &CHAPTERS[i]))
+            .collect()
+    } else {
+        CHAPTERS.iter().map(|c| (c.start, c)).collect()
+    }
+}
+pub fn film_slug(short: bool) -> &'static str {
+    if short { "video-short" } else { "video" }
+}
+
+fn player(stem: &str, start: f64) -> String {
+    format!(
+        r#"<div class="native-player"><video id="experience-video" controls playsinline preload="metadata" poster="assets/video/poster.jpg">
+<source type="video/mp4" src="assets/video/{stem}.mp4?v=20261202-api#t={start}">
+<source type="video/webm" src="assets/video/{stem}.webm?v=20261202-api#t={start}">
+<track kind="captions" srclang="en" label="English" src="assets/video/{stem}.vtt" default>
+</video></div>"#
+    )
+}
+
+pub fn film(slug: &str) -> String {
+    let short = slug.starts_with("video-short");
+    let base = film_slug(short);
+    let (stem, cues, transcript) = if short {
+        ("highlight-en", SHORT_CUES, "highlight-transcript-en")
+    } else {
+        ("experience-en", FULL_CUES, "transcript-en")
+    };
+    let mut list = String::new();
+    let mut start = 0.;
+    let mut related = String::new();
+    for (time, c) in chapters(short) {
+        let path = if time == 0. {
+            base.to_owned()
+        } else {
+            format!("{base}-{}", c.key)
+        };
+        let active = if path == slug {
+            start = time;
+            related = format!(
+                "<h3>{}</h3><p>{} · {}</p>",
+                c.heading, c.company, c.description
+            );
+            for (url, label) in c.links {
+                related.push_str(&format!(r#"<a href="{url}">{label}</a> "#));
+            }
+            "aria-current=page"
+        } else {
+            ""
+        };
+        let seconds = time as u32;
+        list.push_str(&format!(
+            r#"<a {active} href="{path}.html"><time>{:02}:{:02}</time> {}</a>"#,
+            seconds / 60,
+            seconds % 60,
+            encode_text(c.title)
+        ));
+    }
+    let video = player(stem, start);
+    let mut text = String::new();
+    for &(time, _, line) in cues {
+        let seconds = time as u32;
+        text.push_str(&format!(
+            "<p><time>{:02}:{:02}</time> {}</p>",
+            seconds / 60,
+            seconds % 60,
+            encode_text(line)
+        ));
+    }
+    let short_active = if short { "aria-current=page" } else { "" };
+    let full_active = if short { "" } else { "aria-current=page" };
+    format!(
+        r#"<main id="main" class="wrap native-film"><div role="navigation" class="tools" aria-label="Video length"><h1>Video introduction</h1>
+<a {short_active} href="video-short.html">Highlights · 0:45</a><a {full_active} href="video.html">Full · 2:21</a><a href="interview.html">Interview</a></div>
+<div class="film-layout"><div>{video}<details><summary>English transcript</summary>{text}</details>
+<div role="navigation" class="tools" aria-label="Downloads"><a download href="assets/video/{stem}.mp4">Download MP4</a>
+<a download href="assets/video/{stem}.srt">Subtitles</a><a href="assets/video/{transcript}.txt">Transcript</a></div>
+<p>Synthetic English narration · <a href="https://github.com/Wariddon/Wariddon.github.io/blob/main/assets/video/VOICE-CREDITS.md">Credits</a></p></div>
+<aside><h2>Start at chapter</h2><div role="navigation" class="chapter-links">{list}</div>{related}</aside></div></main>"#
+    )
+}
+
+pub fn interview() -> String {
+    let video = player("highlight-en", 0.);
+    let cases = crate::content("interview", "body");
+    format!(
+        r##"<main id="main" class="wrap native-interview">
+<div role="navigation" class="tools"><h1>Interview</h1><a href="#film">Career film</a><a href="presentation-short.html">Presentation</a>
+<a href="#work">Project examples</a><a href="resume.html">Resume</a></div>
+<section id="film">{video}</section>
+<div role="navigation" class="tools" id="slides"><a href="presentation-short.html">Open the seven-slide presentation →</a></div>
+<section id="work"><h2>Project examples</h2>{cases}</section>
+<div role="navigation" class="tools" id="resume"><a href="resume.html">English resume</a><a href="resume-th.html">เรซูเม่ภาษาไทย</a><a href="index.html#contact">Contact</a></div></main>"##
+    )
+}

@@ -1,0 +1,64 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+html { --shell-height: 72px; scroll-behavior: auto; }
+body.presentation-page { background: var(--paper); color: var(--ink); }
+body .site-header a.appearance-toggle { display:flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; }
+.role-choice { border:0; display:flex; gap:20px; flex-wrap:wrap; padding-block:12px; }
+.role-choice legend { float:left; font-weight:600; }
+.role-choice label, .tools label { cursor:pointer; }
+input { accent-color:var(--teal); }
+body:has(#backend:checked) .toolkit > :nth-child(2) { order:1; }
+body:has(#fullstack:checked) .toolkit > :nth-child(2) { order:-1; }
+.tools, .paging { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; padding:12px 0; }
+.tools h1 { margin:0 auto 0 0; font:500 clamp(1.5rem,2.8vw,2.5rem)/1.15 Georgia,serif; }
+.tools a, .tools label, .paging a, .paging button, .chapter-links a, .shelf-list a {
+  display:inline-flex; align-items:center; padding:8px 12px; min-height:44px;
+  color:var(--ink); font:inherit; border:1px solid var(--line); border-radius:6px;
+  background:var(--surface); text-decoration:none;
+}
+:is(.tools,.paging,.chapter-links,.shelf-list) :is(a:hover,button:hover,[aria-current]) { color:var(--teal); background:var(--selected); border-color:var(--teal); }
+.sheet { display:none; scroll-margin-top:90px; }
+.sheet:target, .sheets:not(:has(.sheet:target)) .sheet:first-child { display:block; }
+.art { display:block; width:100%; height:max(220px,calc(100dvh - var(--shell-height) - 155px)); object-fit:contain; }
+.paging { justify-content:space-between; flex-wrap:nowrap; }
+.paging button { cursor:pointer; }
+.paging a { font-size:1.3rem; }
+.paging span { text-align:center; }
+.enlarged { margin:auto; width:96vw; height:94dvh; padding:0 12px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); }
+.enlarged:popover-open { display:grid; grid-template-rows:auto minmax(0,1fr); }
+.enlarged::backdrop { background:#000b; }
+.previews { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr)); gap:20px; }
+.previews img { display:block; width:100%; height:auto; }
+body:has(#present:checked) :is(.site-header,.tools h1,.tools a:not([href="#overview"])) { display:none; }
+body:has(#present:checked) .art { height:calc(100dvh - 146px); }
+.film-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:28px; }
+.native-player { container-type:inline-size; background:#000; }
+.native-player video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; }
+.native-interview .native-player { max-width:125vh; margin:auto; }
+.native-player #experience-video::cue { font-size:clamp(12px,1.55cqw,24px); }
+.native-film details { padding:14px 0; }
+.chapter-links { display:grid; gap:5px; margin:12px 0 22px; }
+.native-film time { color:var(--teal); margin-right:12px; font-family:monospace; }
+:is(.native-film,.native-interview,.native-deck) { padding-bottom:32px; }
+.library .shelf-list a { display:flex; justify-content:space-between; gap:8px; border:0; background:transparent; font-size:.9rem; }
+.lesson-group { padding-block:14px; }
+.lesson-group > h2 { margin:0; font-size:1.25rem; }
+.lesson-group > a { display:inline-block; padding:8px 0; }
+.results:has(.lesson-group:target) .lesson-group:not(:target) { display:none; }
+.library .answer:target { scroll-margin-top:90px; }
+.workspace-bar-inner p { margin:0; color:inherit; font-size:.9rem; }
+@media(max-width:1100px){html { --shell-height:120px; }}
+@media(max-width:760px){
+  .film-layout { display:block; }
+  .tools h1 { width:100%; }
+  .tools, .paging { font-size:.91rem; gap:6px; }
+  .art { height:auto; aspect-ratio:16/9; }
+  .library .shelf-list { max-height:185px; overflow:auto; }
+  .native-player video:not(:fullscreen) { height:calc(56.25cqw + 108px); object-position:center top; }
+  .sheet { scroll-margin-top:0; }
+}
+@media(max-width:700px){html { --shell-height:165px; }}
+@media(max-height:530px){html { --shell-height:0px; }}
+body .tools h1 { letter-spacing:-.025em; }
+.results:has(.lesson-group:target) .result-head { display:none; }

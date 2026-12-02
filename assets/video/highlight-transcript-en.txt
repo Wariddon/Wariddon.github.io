@@ -1,7 +1,7 @@
-I build banking APIs and tools for reviewing orders and payments.
+I build banking APIs and tools that help staff review orders and track payments.
 
-At SCB, I work as a full-stack developer. I build APIs with Java and Spring Boot.
+At SCB, I work as a full-stack developer. I build APIs with Java and Spring Boot and helped migrate SCB Connect.
 
-At InblackM, I build tools for managing orders. During a handover, the system updates the order and queue together.
+At InblackM, I build pricing and order management tools. Before a handover, the system checks who owns the order and updates the order and queue together.
 
-I use Claude and Codex to investigate issues and write tests. I review and test each change myself.
+I use Claude and Codex to investigate issues and draft tests. I review the code and run the tests myself. Thank you for your time.

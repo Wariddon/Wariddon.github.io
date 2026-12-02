@@ -1,37 +1,4 @@
 (window.portfolioSections ||= {})["index"] = function (listen) {
-  const filters = [...document.querySelectorAll('[data-filter]')];
-  const projects = [...document.querySelectorAll('[data-category]')];
-  const companySelect = document.querySelector('#company-filter');
-  const filterStatus = document.querySelector('#filter-status');
-  const empty = document.querySelector('#case-empty');
-  let activeCategory = 'all';
-  const companyValues = [...companySelect.options].map(option => option.value);
-  let activeCompany = new URL(location.href).searchParams.get('company');
-  if (!companyValues.includes(activeCompany)) activeCompany = 'all';
-  function filterWork(updateAddress = false) {
-    companySelect.value = activeCompany;
-    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === activeCategory)));
-    let visibleProjects = 0;
-    projects.forEach(project => {
-      const show = (activeCategory === 'all' || project.dataset.category === activeCategory) && (activeCompany === 'all' || project.dataset.company === activeCompany);
-      project.hidden = !show;
-      if (show) visibleProjects++;
-    });
-    filterStatus.textContent = `${visibleProjects} ${visibleProjects === 1 ? 'project' : 'projects'} shown.`;
-    empty.hidden = visibleProjects !== 0;
-    if (updateAddress) {
-      const url = new URL(location.href);
-      if (activeCompany === 'all') url.searchParams.delete('company'); else url.searchParams.set('company', activeCompany);
-      history.replaceState(history.state, '', url);
-    }
-  }
-  filters.forEach(button => button.addEventListener('click', () => { activeCategory = button.dataset.filter; filterWork(); }));
-  companySelect.addEventListener('change', () => { activeCompany = companySelect.value; filterWork(true); });
-  listen(window, 'popstate', () => {
-    const company = new URL(location.href).searchParams.get('company');
-    activeCompany = companyValues.includes(company) ? company : 'all'; filterWork();
-  });
-  filterWork();
   document.querySelector('#copy-email').addEventListener('click', async () => {
     const output = document.querySelector('#copy-status');
     try { await navigator.clipboard.writeText('wrd8856@hotmail.com'); output.textContent = 'Email copied'; }
@@ -39,20 +6,18 @@
   });
   document.querySelector('#year').textContent = String(new Date().getFullYear());
 
-  // Reorder existing, factual contributions for the role being discussed.
+  // Bring the skills most relevant to the selected role to the top.
   const roleButtons = [...document.querySelectorAll('[data-role-focus]')];
-  const projectList = document.querySelector('.projects');
   const toolkit = document.querySelector('.toolkit');
   const skillGroups = [...toolkit.children];
   const roleViews = {
-    all: { projects: [0,1,2,3,4,5,6,7,8], skills: [0,1,2,3], note: 'All projects and skills.' },
-    backend: { projects: [0,1,2,4,7,8,6,3,5], skills: [0,2,3,1], note: 'Java services, cloud integrations, and data work appear first.' },
-    fullstack: { projects: [2,3,5,6,4,8,0,1,7], skills: [1,0,2,3], note: 'Staff applications and their backend services appear first.' }
+    all: { skills: [0,1,2,3], note: 'All technical skills.' },
+    backend: { skills: [0,2,3,1], note: 'Backend and cloud skills appear first.' },
+    fullstack: { skills: [1,0,2,3], note: 'Frontend and integration skills appear first.' }
   };
   function applyRole(role, updateAddress = true) {
     const key = Object.hasOwn(roleViews, role) ? role : 'all';
     const view = roleViews[key];
-    view.projects.forEach(i => projectList.append(projects[i]));
     view.skills.forEach(i => toolkit.append(skillGroups[i]));
     roleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleFocus === key)));
     document.querySelector('#focus-note').textContent = view.note;
@@ -66,17 +31,27 @@
   listen(window, 'popstate', () => applyRole(new URL(location.href).searchParams.get('focus'), false));
   applyRole(new URL(location.href).searchParams.get('focus'), false);
 
-  function scrollToLinkedProject() {
-    const project = document.getElementById(location.hash.slice(1));
-    if (!projects.includes(project)) return;
-    if (project.hidden) {
-      activeCategory = 'all';
-      if (activeCompany !== 'all' && activeCompany !== project.dataset.company) activeCompany = project.dataset.company;
-      filterWork(true);
-    }
-    project.scrollIntoView();
+  // Keep previously shared portfolio links useful after removing the project summaries.
+  const experienceAnchors = {
+    work: 'experience',
+    'case-redis': 'experience-scb',
+    'case-reports': 'experience-scb',
+    'case-orders': 'experience-inblackm',
+    'case-sso': 'experience-inblackm',
+    'case-erp': 'experience-inblackm',
+    'case-assistant': 'experience-inblackm',
+    'case-tisco': 'experience-tisco',
+    'case-cat': 'experience-cat',
+    'case-insurance': 'experience-thai-insurance',
+  };
+  function resolveExperienceAnchor() {
+    const anchor = location.hash.slice(1);
+    if (!Object.hasOwn(experienceAnchors, anchor)) return;
+    const id = experienceAnchors[anchor];
+    const section = document.getElementById(id);
+    history.replaceState(history.state, '', '#' + id);
+    section?.scrollIntoView();
   }
-
-  listen(window, 'hashchange', scrollToLinkedProject);
-  scrollToLinkedProject();
+  listen(window, 'hashchange', resolveExperienceAnchor);
+  resolveExperienceAnchor();
 };

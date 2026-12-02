@@ -11,7 +11,7 @@ No package installation or build step is required.
 
 ## Structure
 
-- `index.html`: profile, selected project summaries, experience and contact
+- `index.html`: profile, personal projects, experience and contact
 - `styles.css`: responsive layout, typography and reduced motion support
 - `script.js`: accessible menu, project filters and email copy action
 - `resume.html`: responsive two-page resume reader, text version and PDF download
@@ -27,7 +27,7 @@ No package installation or build step is required.
   - `agent-memory`: Rust + Tokio agents learning from shared ScyllaDB memory (`cargo test`)
   - `llm-practice`: Go LLM API client, structured output, agent loop and guardrails (`go test ./...`)
 
-The project summaries describe selected personal contributions at a high level.
+The experience section describes selected personal contributions at a high level.
 This repository contains no employer source code, internal endpoints, credentials,
 customer records or operational access.
 
@@ -48,21 +48,14 @@ Links such as `presentation.html#slide=8` open a specific slide.
 
 ## Application views
 
-- `/?focus=backend` puts backend/cloud cases and backend skills first.
-- `/?focus=fullstack` puts application/integration cases and web skills first.
+- `/?focus=backend` puts backend and cloud skills first.
+- `/?focus=fullstack` puts frontend and integration skills first.
 - `presentation.html?deck=short` opens the 7-slide, approximately 5-minute deck.
 - `presentation.html?deck=full` opens the full 25-slide interview presentation, including the appendix on SDLC, TDD and authentication.
 - Both presentation modes have their own PDF download. The short deck includes a portfolio QR on the contact slide.
 - `assets/social-preview.png` is the 1200 x 630 Open Graph and Twitter card.
 
 Project illustrations explain the workflows using original shapes and text.
-
-## Selected engineering work
-
-The portfolio shows nine project summaries across five companies.
-Use the company selector or topic filters to narrow the list. Direct links
-such as `/?company=tisco#work` can be combined with `focus=backend`.
-Project anchors such as `/#case-reports` open the corresponding summary.
 
 The interview view includes diagrams documented in `assets/project-previews/README.md`.
 

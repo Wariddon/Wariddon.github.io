@@ -41,7 +41,7 @@
   .hero .eyebrow { margin-bottom: 18px; color: var(--teal); }
   .hero-actions { gap: 10px; margin-top: 22px; }
   .hero-actions .button { min-height: 44px; padding: 9px 16px; gap: 15px; border-radius: 8px; }
-  .primary, .primary:hover, .cv .download, .filters button[aria-pressed=true] { background: var(--action); color: var(--on-action); }
+  .primary, .primary:hover, .cv .download { background: var(--action); color: var(--on-action); }
   .secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
   .hero .current { background: var(--deep); color: var(--on-deep); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px,2.4vw,30px); }
   .hero .current .eyebrow { color: var(--accent); letter-spacing: .09em; }
@@ -49,7 +49,6 @@
   .hero .current-role > span, .hero .current-note p { color: var(--soft-deep); }
   .hero .current-company { font-size: 1.4rem; }
   .hero .current-note .asterisk { color: var(--accent); }
-  .company-select-label select { background: var(--surface); color: var(--ink); border-color: var(--line); }
   .skills-section { background: var(--light); }
   .contact-section, .career-film-play { background: var(--deep); color: var(--on-deep); }
   .contact-section .contact-links button { color: var(--on-deep); }

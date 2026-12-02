@@ -24,8 +24,7 @@
     background: var(--surface); color: var(--ink); border-color: var(--control-border);
   }
   .site-header .appearance-toggle:is(:hover,[aria-pressed=true]) { background: var(--light); }
-  .company-select-label select { background: var(--surface); }
-  :is(.company-select-label select, .film-controls select, .transcript-toolbar select,
+  :is(.film-controls select, .transcript-toolbar select,
       .chapter-share input, .hero-actions .secondary, .interview-loading button,
       .interview-navigation button:not(:last-child)) { border-color: var(--control-border); }
   .interview-steps button[aria-selected=true] > span { color: inherit; }

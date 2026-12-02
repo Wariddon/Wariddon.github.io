@@ -15,6 +15,8 @@
     "Software Testing",
     "Test-Driven Development (TDD)",
     "Application and Server Security",
+    "User Accounts and Authentication",
+    "JWT Access Tokens",
     "Docker & Kubernetes",
     "Architecture Styles",
     "Kotlin WebFlux with Mono",
@@ -38,7 +40,7 @@
     full: { titles: fullTitles, directory: 'slides', pdf: 'Wariddon_Rattanamalee_Presentation.pdf', originalArtwork: true },
     short: { titles: ["Wariddon Rattanamalee", "Where I\u2019ve worked", "My work at SCB", "Keeping Redis connections alive", "My work at InblackM", "How I use Claude and Codex", "Contact"], directory: 'slides-short', pdf: 'Wariddon_Rattanamalee_Presentation_Short.pdf', darkSlides: [0, 6] }
   };
-  const assetVersion = "20261202-interview-2026";
+  const assetVersion = "20261202-auth";
   let deckKey = new URL(location.href).searchParams.get('deck') === 'short' ? 'short' : 'full';
   let titles = decks[deckKey].titles;
   let current = 0;

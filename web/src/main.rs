@@ -27,14 +27,16 @@ fn filename(slug: &str, light: bool) -> String {
 #[component]
 fn Header(active: String, slug: String, light: bool) -> impl IntoView {
     let links=NAV.iter().map(|&(key,label,path)|{
-        view!{<a href=filename(key,light) aria-current=(key==active).then_some("page")>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d=path/></svg>{label}
+        let compact = match key { "presentation"=>"Slides", "index"=>"Home",  _=>label };
+        view!{<a aria-label=label href=filename(key,light) aria-current=(key==active).then_some("page")>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d=path/></svg><span class="wide-label">{label}</span><span class="small-label-nav">{compact}</span>
         </a>}
     }).collect_view();
     let theme = if light { "Dark mode" } else { "Light mode" };
     view! {<header class="document-header site-header" lang="en">
         <a class="brand" href=filename("index",light)><img src="assets/favicon.svg?v=wr2" width="36" height="36" alt=""/><span>"Wariddon"<span class="brand-dot">"."</span></span></a>
         <nav class="site-links" aria-label="Main navigation">{links}</nav>
+        <div class="profiles"><a href="https://github.com/Wariddon">"GitHub ↗"</a><a href="https://www.linkedin.com/in/rtnmlwrd/">"LinkedIn ↗"</a></div>
         <a class="appearance-toggle" href=filename(&slug,!light) aria-label=theme title=theme><span aria-hidden="true">"◐"</span><span>{theme}</span></a>
     </header>}
 }
@@ -97,7 +99,7 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
 <head>
 <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
 {head}
-<link rel="stylesheet" href="static.css?v=rust1">
+<link rel="stylesheet" href="static.css?v=studio">
 </head>
 <body class="{class}">
 <a class="skip" href="#{main}">{skip}</a>

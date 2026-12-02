@@ -71,7 +71,7 @@ fn static_search(library: &Library) -> String {
             let terms = field("data-terms=\"", '"');
             let code = format!("{letter}{:02}", j + 1);
             options.push_str(&format!(r#"<option value="{code} · {en} · {th} · {terms} [{code}]" label="{code} · {th} · {en}"></option>"#));
-            picker.push_str(&format!(r##"<a href="#{}" aria-label="{code} · {en} · {th}" title="{en} · {th}">{code}</a>"##, lesson.id));
+            picker.push_str(&format!(r##"<a href="#{}" aria-label="{code} · {en} · {th}" title="{en} · {th}"><b>{code}</b><span>{en}<small lang="th">{th}</small></span></a>"##, lesson.id));
         }
         picker.push_str("</div>");
     }
@@ -79,7 +79,7 @@ fn static_search(library: &Library) -> String {
         r#"<form class="lesson-lookup" role="search" method="dialog">
     <div class="lookup-input"><input type="search" list="lesson-index" placeholder="Search lessons · ค้นหาบทเรียน" aria-label="Search lessons in Thai or English" aria-describedby="lookup-help" autocomplete="off"><button type="reset">Clear</button></div>
     <datalist id="lesson-index">{options}</datalist>
-    <div class="lookup-results"><p id="lookup-help">Tap the letter, then the lesson code. <span lang="th">เช่น A01 แตะ A แล้วแตะ A01</span></p>
+    <div class="lookup-results"><p id="lookup-help">Choose the first letter of the suggested code, then the lesson. <span lang="th">เช่น Q08 เลือก Q แล้วแตะชื่อบท</span></p>
     <div class="code-picker" role="group" aria-label="Lesson codes">{picker}</div>
     <p lang="th">ถ้าไม่มีคำแนะนำ ลองใช้คำสั้นลง หรือเลือกหมวดด้านล่าง</p></div></form>"#
     )
@@ -135,6 +135,10 @@ pub fn render(query: Option<&str>) -> String {
     }
     format!(
         r##"<main id="main"><section class="workspace-bar"><div class="workspace-bar-inner"><h1 id="workspace-heading">Workspace</h1>{search}</div></section>
+    <div class="quick-lessons" aria-label="Lesson shortcuts">
+    <a href="workspace.html#interview-live">Live coding</a><a href="workspace.html#rust-first-program">Rust</a>
+    <a href="workspace.html#kotlin-webflux-mono">WebFlux</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
+    <a href="workspace.html#security-patch-rollout">Security patches</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare</a></div>
     <div class="catalog-layout" id="catalog"><aside class="shelves"><details open><summary>Categories</summary><div class="shelf-list"><a href="workspace.html">All lessons</a>{categories}</div></details></aside>
     {rail}<section class="results"><div class="result-head"><h2>Lessons</h2><span>{total} lessons</span></div>{groups}</section></div></main>"##
     )

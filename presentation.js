@@ -1,5 +1,5 @@
 (window.portfolioSections ||= {})["presentation"] = function (listen) {
-  const fullTitles = ["Wariddon Rattanamalee", "What I work on", "Where I\u2019ve worked", "My work at SCB", "Keeping Redis connections alive", "Sending monthly AML reports", "When a customer clears an address", "My work at InblackM", "Handing over an order", "One staff login for two apps", "Finding an order with the admin assistant", "How I use Claude and Codex", "TISCO Financial Group", "CAT Telecom", "Thai Insurance", "Education and training", "Contact"];
+  const fullTitles = ["Wariddon Rattanamalee", "What I work on", "Where I\u2019ve worked", "My work at SCB", "Keeping Redis connections alive", "Sending monthly AML reports", "When a customer clears an address", "My work at InblackM", "Handing over an order", "One staff login for two apps", "Finding an order with the admin assistant", "How I use Claude and Codex", "TISCO Financial Group", "CAT Telecom", "Thai Insurance", "Education and training", "Contact", "Technical skills", "Software Development Life Cycle (SDLC)", "Test-Driven Development (TDD)"];
   const image = document.querySelector('#slide-image');
   const ssoSlide = document.querySelector('#sso-slide');
   const position = document.querySelector('#slide-position');
@@ -19,9 +19,9 @@
   let titles = decks[deckKey].titles;
   let current = 0;
   let buttons = [];
-  const source = index => `assets/${decks[deckKey].directory}/slide-${String(index+1).padStart(2,'0')}.png?v=rights-20261126`;
-  // The cover and closing slide already have a dark background in the exported decks.
-  function usesDarkArtwork(index) { return index === 0 || index === titles.length - 1; }
+  const source = index => `assets/${decks[deckKey].directory}/slide-${String(index+1).padStart(2,'0')}.png?v=20261202-sdlc`;
+  // The cover and contact slide already have a dark background in both decks.
+  function usesDarkArtwork(index) { return index === 0 || titles[index] === "Contact"; }
 
   function buildOverview() {
     grid.replaceChildren();
@@ -34,8 +34,8 @@
       button.append(preview,caption); button.addEventListener('click',()=>{ show(index); overview.close(); }); grid.append(button); return button;
     });
     document.querySelectorAll('[data-deck]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.deck===deckKey)));
-    document.querySelector('#deck-download').href=`assets/${decks[deckKey].pdf}?v=copy-review`;
-    document.querySelector('#slide-error a').href=`assets/${decks[deckKey].pdf}?v=copy-review`;
+    document.querySelector('#deck-download').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc`;
+    document.querySelector('#slide-error a').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc`;
   }
   function chooseDeck(key) {
     if(!Object.hasOwn(decks,key)) return;

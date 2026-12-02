@@ -1,12 +1,11 @@
 (() => {
   const key = "wariddon-appearance";
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
   let preference;
   function read() {
     try { return localStorage.getItem(key); } catch { return null; }
   }
   function render() {
-    const dark = preference === "dark" || (preference !== "light" && system.matches);
+    const dark = preference !== "light";
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = dark ? "#0e0e0e" : "#173b38";
@@ -18,7 +17,6 @@
   }
   preference = read();
   render();
-  system.addEventListener("change", render);
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) {
       preference = read();

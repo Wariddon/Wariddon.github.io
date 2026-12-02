@@ -30,6 +30,18 @@
   const position = document.querySelector('#slide-position');
   const previous = document.querySelector('#previous-slide');
   const next = document.querySelector('#next-slide');
+  const zoom = document.querySelector('#slide-zoom');
+  const zoomButton = document.querySelector('#zoom-slide');
+  const viewport = zoom.querySelector('.zoom-viewport');
+  zoomButton.addEventListener('click', () => {
+    const enlarged = image.cloneNode();
+    enlarged.removeAttribute('id');
+    viewport.replaceChildren(enlarged);
+    zoom.querySelector('#zoom-title').textContent = image.alt;
+    zoom.showModal();
+    viewport.scrollTo(0, 0);
+    viewport.focus();
+  });
   const overview = document.querySelector('#slide-overview');
   const grid = document.querySelector('#thumbnail-grid');
   const shell = document.querySelector('#presentation-shell');
@@ -78,7 +90,9 @@
     error.hidden = true;
     image.alt = `Slide ${current+1}: ${titles[current]}`;
     applyArtworkTheme(image, current);
+    if (zoom.open) zoom.close();
     image.src = source(current);
+    zoomButton.disabled = !image.complete || !image.naturalWidth;
     position.replaceChildren(document.createTextNode(`${current+1} / ${titles.length}`)); const label = document.createElement('span'); label.textContent = titles[current]; position.append(label);
     previous.disabled = current === 0; next.disabled = current === titles.length-1;
     buttons.forEach((button,i)=>{ if(i===current)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current'); });
@@ -103,7 +117,7 @@
   exitPresentation.addEventListener('click',leavePresentation);
   listen(document, 'fullscreenchange',()=>{if(!document.fullscreenElement)presentationMode(false);});
   listen(document, 'keydown',event=>{
-    if(overview.open||event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select'))return;
+    if(zoom.open||overview.open||event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select'))return;
     if(['ArrowRight','PageDown'].includes(event.key)||(event.code==='Space'&&!event.target.closest('button,a'))){event.preventDefault();show(current+1);}
     else if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();show(current-1);}
     else if(event.key==='Home'){event.preventDefault();show(0);}
@@ -115,6 +129,6 @@
   document.querySelector('#slide-stage').addEventListener('pointerdown',event=>{if(event.pointerType==='touch')touch={x:event.clientX,y:event.clientY,id:event.pointerId};});
   listen(window, 'pointerup',event=>{if(!touch||touch.id!==event.pointerId)return;const dx=event.clientX-touch.x,dy=event.clientY-touch.y;touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)show(current+(dx<0?1:-1));});
   listen(window, 'pointercancel',()=>{touch=null;});
-  image.addEventListener('error',()=>{error.hidden=false;}); image.addEventListener('load',()=>{error.hidden=true;});
+  image.addEventListener('error',()=>{error.hidden=false; zoomButton.disabled=true;}); image.addEventListener('load',()=>{error.hidden=true; zoomButton.disabled=false;});
   listen(window, 'hashchange',fromAddress); buildOverview(); fromAddress();
 };

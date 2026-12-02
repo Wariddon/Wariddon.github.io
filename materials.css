@@ -17,3 +17,15 @@
 [data-theme="dark"] .presentation-page :is(.slide-stage img, .thumbnail-grid img)[data-original-artwork] {
   filter: none;
 }
+
+.slide-center { display:flex; justify-content:center; align-items:center; gap:12px; min-width:0; }
+.slide-center .slide-position { min-width:0; overflow-wrap:anywhere; }
+#zoom-slide { min-height:44px; padding:0 12px; border:1px solid currentColor; border-radius:6px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+#zoom-slide:disabled { opacity:.5; cursor:default; }
+#slide-zoom { width:96vw; height:94dvh; max-width:96vw; max-height:94dvh; margin:auto; padding:0; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); }
+#slide-zoom[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+#slide-zoom::backdrop { background:#000b; }
+#slide-zoom form { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; }
+.zoom-viewport { min-width:0; overflow:auto; overscroll-behavior:contain; }
+.zoom-viewport:focus-visible { outline:2px solid var(--teal); outline-offset:-2px; }
+.zoom-viewport img { display:block; width:max(1280px,145vw); max-width:none; height:auto; }

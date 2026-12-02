@@ -34,8 +34,8 @@
       button.append(preview,caption); button.addEventListener('click',()=>{ show(index); overview.close(); }); grid.append(button); return button;
     });
     document.querySelectorAll('[data-deck]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.deck===deckKey)));
-    document.querySelector('#deck-download').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc`;
-    document.querySelector('#slide-error a').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc`;
+    document.querySelector('#deck-download').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc-2`;
+    document.querySelector('#slide-error a').href=`assets/${decks[deckKey].pdf}?v=20261202-sdlc-2`;
   }
   function chooseDeck(key) {
     if(!Object.hasOwn(decks,key)) return;

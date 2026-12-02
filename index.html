@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="reading.css?v=forest">
   <link rel="stylesheet" href="portfolio-ui.css?v=black">
 <link rel="stylesheet" href="site-shell.css?v=4a752116">
+<link rel="stylesheet" href="knot.css?v=1">
 <link rel="stylesheet" href="static.css?v=studio">
 </head>
 <body class="">
@@ -38,7 +39,14 @@
         <p class="intro">I build banking APIs and full-stack tools for managing orders and payments.</p>
         <div class="hero-actions"><a class="button primary" href="resume.html">View resume <span aria-hidden="true">↗</span></a><a class="button secondary" href="video-short.html">Watch intro · 45s <span aria-hidden="true">▷</span></a></div>
       </div>
-      <img class="hero-knot" src="assets/knot.webp" alt="" fetchpriority="high">
+      <div class="hero-knot">
+        <input type="checkbox" aria-label="Pause animation" title="Pause or resume animation">
+        <div class="knot-motion" aria-hidden="true">
+          <img src="assets/knot.webp" alt="" fetchpriority="high">
+          <span class="knot-light"></span>
+        </div>
+        <span class="motion-icon" aria-hidden="true"></span>
+      </div>
       <aside class="current" aria-label="Current engineering roles">
         <p class="eyebrow">Current roles</p>
         <div class="current-role"><img src="assets/scb.png" alt="" width="48" height="48"><p class="current-company"><span>SCB</span> <time datetime="2024">Since 2024</time></p><p>Banking services and integrations</p><span>Software engineering, Full Stack Developer</span></div>

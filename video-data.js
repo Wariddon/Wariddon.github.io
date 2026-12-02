@@ -12,6 +12,6 @@ window.experienceVideoShortSegments = [
   { key: 'overview', start: 0, duration: 7.6, source: 0 },
   { key: 'scb', start: 7.6, duration: 11, source: 53.333333 },
   { key: 'inblackm', start: 18.6, duration: 13.1, source: 88.833333 },
-  { key: 'ai', start: 31.7, duration: 11.7, source: 106.5 },
-  { key: 'closing', start: 43.4, duration: 1.6, source: 139.9 }
+  { key: 'ai', start: 31.7, duration: 9.2, source: 106.5 },
+  { key: 'closing', start: 40.9, duration: 4.1, source: 135 }
 ];

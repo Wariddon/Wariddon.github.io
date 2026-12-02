@@ -40,7 +40,8 @@
     zoom.querySelector('#zoom-title').textContent = image.alt;
     zoom.showModal();
     viewport.scrollTo(0, 0);
-    viewport.focus();
+    viewport.focus({preventScroll: true});
+    window.frameElement?.scrollIntoView({block: 'start', behavior: 'instant'});
   });
   const overview = document.querySelector('#slide-overview');
   const grid = document.querySelector('#thumbnail-grid');

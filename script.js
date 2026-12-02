@@ -2,7 +2,8 @@
   const filters = [...document.querySelectorAll('[data-filter]')];
   const projects = [...document.querySelectorAll('[data-category]')];
   const companySelect = document.querySelector('#company-filter');
-  const featuredViews = [...document.querySelectorAll('[data-preview-company]')];
+  const filterStatus = document.querySelector('#filter-status');
+  const empty = document.querySelector('#case-empty');
   let activeCategory = 'all';
   const companyValues = [...companySelect.options].map(option => option.value);
   let activeCompany = new URL(location.href).searchParams.get('company');
@@ -10,21 +11,14 @@
   function filterWork(updateAddress = false) {
     companySelect.value = activeCompany;
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === activeCategory)));
-    let visibleCases = 0, visibleHighlights = 0;
+    let visibleProjects = 0;
     projects.forEach(project => {
       const show = (activeCategory === 'all' || project.dataset.category === activeCategory) && (activeCompany === 'all' || project.dataset.company === activeCompany);
       project.hidden = !show;
-      if (show) visibleCases++;
+      if (show) visibleProjects++;
     });
-    featuredViews.forEach(view => {
-      const show = activeCompany === 'all' || view.dataset.previewCompany === activeCompany;
-      view.hidden = !show;
-      if (show) visibleHighlights++;
-    });
-    const label = activeCompany === 'all' ? 'across 5 companies' : `for ${companySelect.selectedOptions[0].textContent}`;
-    document.querySelector('#company-status').textContent = `${visibleHighlights} ${visibleHighlights === 1 ? 'highlight' : 'highlights'} ${label}.`;
-    document.querySelector('#filter-status').textContent = `${visibleCases} case ${visibleCases === 1 ? 'study' : 'studies'} shown.`;
-    document.querySelector('#case-empty').hidden = visibleCases !== 0;
+    filterStatus.textContent = `${visibleProjects} ${visibleProjects === 1 ? 'project' : 'projects'} shown.`;
+    empty.hidden = visibleProjects !== 0;
     if (updateAddress) {
       const url = new URL(location.href);
       if (activeCompany === 'all') url.searchParams.delete('company'); else url.searchParams.set('company', activeCompany);
@@ -72,24 +66,17 @@
   listen(window, 'popstate', () => applyRole(new URL(location.href).searchParams.get('focus'), false));
   applyRole(new URL(location.href).searchParams.get('focus'), false);
 
-  function openLinkedCase(hash) {
-    const project = document.getElementById(hash.slice(1));
+  function scrollToLinkedProject() {
+    const project = document.getElementById(location.hash.slice(1));
     if (!projects.includes(project)) return;
     if (project.hidden) {
       activeCategory = 'all';
       if (activeCompany !== 'all' && activeCompany !== project.dataset.company) activeCompany = project.dataset.company;
       filterWork(true);
     }
-    project.querySelector('details').open = true;
-    return project;
+    project.scrollIntoView();
   }
 
-  document.querySelectorAll('.work-previews a[href^="#case-"]').forEach(link => {
-    link.addEventListener('click', () => openLinkedCase(link.hash));
-  });
-  function openCaseFromAddress() {
-    openLinkedCase(location.hash)?.scrollIntoView();
-  }
-  listen(window, 'hashchange', openCaseFromAddress);
-  openCaseFromAddress();
+  listen(window, 'hashchange', scrollToLinkedProject);
+  scrollToLinkedProject();
 };

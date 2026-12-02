@@ -11,7 +11,7 @@ No package installation or build step is required.
 
 ## Structure
 
-- `index.html`: profile, selected case studies, experience and contact
+- `index.html`: profile, selected project summaries, experience and contact
 - `styles.css`: responsive layout, typography and reduced motion support
 - `script.js`: accessible menu, project filters and email copy action
 - `resume.html`: responsive two-page resume reader, text version and PDF download
@@ -27,7 +27,7 @@ No package installation or build step is required.
   - `agent-memory`: Rust + Tokio agents learning from shared ScyllaDB memory (`cargo test`)
   - `llm-practice`: Go LLM API client, structured output, agent loop and guardrails (`go test ./...`)
 
-The case studies describe selected personal contributions at a high level.
+The project summaries describe selected personal contributions at a high level.
 This repository contains no employer source code, internal endpoints, credentials,
 customer records or operational access.
 
@@ -57,16 +57,14 @@ Links such as `presentation.html#slide=8` open a specific slide.
 
 Project illustrations explain the workflows using original shapes and text.
 
-## Company highlights
+## Selected engineering work
 
-The selected work section includes six visual highlights across five career contexts:
-SCB, InblackM, TISCO, CAT Telecom and Thai Insurance. SCB is the primary banking role.
-The company selector filters both highlights and case details. Direct links such
-as `/?company=tisco#work` can be shared and combined with `focus=backend` or
-`focus=fullstack`. There are nine case details in total.
+The portfolio shows nine project summaries across five companies.
+Use the company selector or topic filters to narrow the list. Direct links
+such as `/?company=tisco#work` can be combined with `focus=backend`.
+Project anchors such as `/#case-reports` open the corresponding summary.
 
-Artwork is documented in `assets/project-previews/README.md`.
-
+The interview view includes diagrams documented in `assets/project-previews/README.md`.
 
 ## Career film
 

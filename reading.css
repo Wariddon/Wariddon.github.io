@@ -7,7 +7,7 @@ body{--paper:#faf9f5;--ink:#192e27;--teal:#145f56;--line:#ced9d3}
 .hero .current{background:#e9f0e8;border:1px solid #c4d6c9;border-radius:16px;padding:clamp(20px,3vw,38px);color:#193d34;box-shadow:none}
 .hero .current :is(p,span){color:inherit}
 .hero .current .current-role,.hero .current .current-note{border-color:#bacdbf}
-.hero-actions{row-gap:12px}.work-previews figure{border-radius:12px;overflow:hidden}
+.hero-actions{row-gap:12px}
 .cv,.notebook{box-sizing:border-box}.cv{max-width:1070px}.cv .intro{max-width:none;color:var(--ink);background:#e8efe8;padding:clamp(22px,4vw,46px);border:0;border-left:4px solid #397160;border-radius:0 16px 16px 0}.cv nav{margin-top:24px}.cv article{padding-left:17px;border-left:2px solid #b8cdbd}.cv .role{margin-top:6px}.cv li{line-height:1.65;margin:7px 0}.cv .summary{max-width:65ch}
 .notebook{max-width:1120px;padding:clamp(22px,5vw,62px) clamp(20px,5vw,58px) 72px;margin:auto;color:var(--ink);font:16px/1.65 "DM Sans",Tahoma,sans-serif}
 .notebook h1{margin:0 0 16px}.notebook .lead{max-width:60ch;margin:0;color:#445c58}.notebook .book-head{border-bottom:1px solid var(--line);padding-bottom:30px}

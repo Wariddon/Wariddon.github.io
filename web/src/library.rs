@@ -40,14 +40,11 @@ fn downloads(html: &str) -> String {
     result
 }
 // A datalist can suggest text but cannot navigate. The matching links use
-// the same shelf letter and lesson number, with native radios to pick a shelf.
+// the same shelf letter and lesson number as the topic directory.
 fn static_search(library: &Library) -> String {
     let mut options = String::new();
-    let mut picker = String::new();
-    for (i, shelf) in library.shelves.iter().enumerate() {
+    for i in 0..library.shelves.len() {
         let letter = char::from(b'A' + u8::try_from(i).unwrap());
-        let shelf = html_escape::encode_double_quoted_attribute(shelf);
-        picker.push_str(&format!(r#"<label title="{shelf}"><input type="radio" name="group" aria-label="{letter} · {shelf}">{letter}</label><div class="code-links"><strong>{shelf}</strong>"#));
         for (j, lesson) in library
             .lessons
             .iter()
@@ -71,17 +68,13 @@ fn static_search(library: &Library) -> String {
             let terms = field("data-terms=\"", '"');
             let code = format!("{letter}{:02}", j + 1);
             options.push_str(&format!(r#"<option value="{code} · {en} · {th} · {terms} [{code}]" label="{code} · {th} · {en}"></option>"#));
-            picker.push_str(&format!(r##"<a href="#{}" aria-label="{code} · {en} · {th}" title="{en} · {th}"><b>{code}</b><span>{en}<small lang="th">{th}</small></span></a>"##, lesson.id));
         }
-        picker.push_str("</div>");
     }
     format!(
         r#"<form class="lesson-lookup" role="search" method="dialog">
     <div class="lookup-input"><input type="search" list="lesson-index" placeholder="Search lessons · ค้นหาบทเรียน" aria-label="Search lessons in Thai or English" aria-describedby="lookup-help" autocomplete="off"><button type="reset">Clear</button></div>
     <datalist id="lesson-index">{options}</datalist>
-    <div class="lookup-results"><p id="lookup-help">Choose the first letter of the suggested code, then the lesson. <span lang="th">เช่น Q08 เลือก Q แล้วแตะชื่อบท</span></p>
-    <div class="code-picker" role="group" aria-label="Lesson codes">{picker}</div>
-    <p lang="th">ถ้าไม่มีคำแนะนำ ลองใช้คำสั้นลง หรือเลือกหมวดด้านล่าง</p></div></form>"#
+    <div class="lookup-results"><p id="lookup-help">For Q08, choose topic Q, then lesson Q08. <span lang="th">เช่น Q08 เลือกหมวด Q แล้วเปิดบท Q08</span></p></div></form>"#
     )
 }
 
@@ -94,14 +87,20 @@ pub fn render(query: Option<&str>) -> String {
             <button type="submit">"Search"</button></form>}.to_html(),
         None=>static_search(library),
     };
-    let mut categories = String::new();
+    let mut categories = vec![String::new(); library.shelves.len()];
     let mut groups = String::new();
     let mut total = 0;
     for (i, title) in library.shelves.iter().enumerate() {
         let title = html_escape::encode_text(title);
         let mut count = 0;
         let mut lessons = String::new();
-        for lesson in library.lessons.iter().filter(|row| row.shelf == i) {
+        let letter = char::from(b'A' + u8::try_from(i).unwrap());
+        for (j, lesson) in library
+            .lessons
+            .iter()
+            .filter(|row| row.shelf == i)
+            .enumerate()
+        {
             if !needle.is_empty() {
                 let haystack = html_escape::decode_html_entities(&lesson.html).to_lowercase();
                 if !needle
@@ -112,7 +111,12 @@ pub fn render(query: Option<&str>) -> String {
                 }
             }
             assert!(lesson.html.contains(&format!("id=\"{}\"", lesson.id)));
-            lessons.push_str(&downloads(&lesson.html));
+
+            let summary = format!(
+                r#"<summary><b class="lesson-number"><span class="lookup-letter">{letter}</span>{:02}</b>"#,
+                j + 1
+            );
+            lessons.push_str(&downloads(&lesson.html).replacen("<summary>", &summary, 1));
             lessons.push('\n');
             count += 1;
         }
@@ -120,10 +124,33 @@ pub fn render(query: Option<&str>) -> String {
             continue;
         }
         total += count;
-        categories.push_str(&format!(
-            r##"<a href="#shelf-{i}">{title} <small>{count}</small></a>"##
-        ));
-        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><h2>{title}</h2><a href="#catalog">All categories ↑</a>{lessons}</section>"##));
+        categories[i] = format!(
+            r##"<a href="#shelf-{i}"><b class="lookup-letter">{letter}</b><span>{title}</span><small>{count}</small></a>"##
+        );
+        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><a href="#catalog">← Topics</a><h2>{title}</h2><small>{count}</small></header>{lessons}</section>"##));
+    }
+    let mut directory = String::new();
+    for (name, icon, indices) in [
+        (
+            "Courses & interview prep",
+            "graduation",
+            vec![17, 14, 15, 16, 18, 19, 20],
+        ),
+        ("Programming essentials", "platform", (0..7).collect()),
+        (
+            "Systems & delivery",
+            "server",
+            (7..14).chain(21..categories.len()).collect(),
+        ),
+    ] {
+        let links: String = indices
+            .into_iter()
+            .filter_map(|i| categories.get(i))
+            .map(String::as_str)
+            .collect();
+        if !links.is_empty() {
+            directory.push_str(&format!(r#"<section id="topics-{icon}"><h2><svg aria-hidden="true" width="23" height="23"><use href="assets/work-icons.svg#{icon}"></use></svg>{name}</h2>{links}</section>"#));
+        }
     }
     let mut rail = library.rail.clone();
     if !needle.is_empty() {
@@ -133,13 +160,23 @@ pub fn render(query: Option<&str>) -> String {
     if total == 0 {
         groups.push_str("<p>No matching lessons. Try a shorter search.</p>");
     }
+    let mode = if needle.is_empty() {
+        "browse"
+    } else {
+        "search-results"
+    };
     format!(
-        r##"<main id="main"><section class="workspace-bar"><div class="workspace-bar-inner"><h1 id="workspace-heading">Workspace</h1>{search}</div></section>
-    <div class="quick-lessons" aria-label="Lesson shortcuts">
+        r##"<main id="main" class="{mode}"><div id="catalog"><section class="workspace-bar"><div class="workspace-bar-inner"><h1 id="workspace-heading">Workspace</h1>{search}</div></section>
+    <div class="topic-title"><h2>Topics</h2><a href="#all">All {total} lessons →</a></div>
+    <div role="navigation" class="topic-jumps" aria-label="Jump to topic group">
+    <a href="#topics-graduation">Courses <b class="lookup-letter">O–U</b></a>
+    <a href="#topics-platform">Essentials <b class="lookup-letter">A–G</b></a>
+    <a href="#topics-server">Systems <b class="lookup-letter">H–N</b></a></div>
+    <div class="topic-grid">{directory}</div>
+    <h2 class="direct-title">Quick access</h2><div class="quick-lessons" aria-label="Lesson shortcuts">
     <a href="workspace.html#interview-live">Live coding</a><a href="workspace.html#rust-first-program">Rust</a>
     <a href="workspace.html#kotlin-webflux-mono">WebFlux</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
     <a href="workspace.html#security-patch-rollout">Security patches</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare</a></div>
-    <div class="catalog-layout" id="catalog"><aside class="shelves"><details open><summary>Categories</summary><div class="shelf-list"><a href="workspace.html">All lessons</a>{categories}</div></details></aside>
-    {rail}<section class="results"><div class="result-head"><h2>Lessons</h2><span>{total} lessons</span></div>{groups}</section></div></main>"##
+    {rail}</div><div class="results" id="all">{groups}</div></main>"##
     )
 }

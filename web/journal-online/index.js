@@ -12,6 +12,35 @@ function page(body, theme, status = 200) {
   return new Response(`<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Work journal</title><style>
   *{box-sizing:border-box}html{color-scheme:dark;--bg:#0e0e0e;--ink:#f2f2f2;--muted:#babfbc;--line:#424943;--accent:#9be1be;--on:#112a24}html[data-theme=light]{color-scheme:light;--bg:#f4f8f5;--ink:#192e27;--muted:#476055;--line:#a7b8ad;--accent:#135c4c;--on:#fff}
   body{margin:0;padding:8px 4px 20px;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}h2{font-size:1.25rem;margin:0 0 12px}p{margin:6px 0 12px}.note,time{color:var(--muted)}label{display:grid;gap:4px}input,textarea,select,button{font:inherit;border-radius:7px;padding:9px 11px;min-height:44px}input,textarea,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:100%;min-width:0}textarea{resize:vertical}button{border:0;background:var(--accent);color:var(--on);cursor:pointer;font-weight:600}.quiet{background:transparent;color:var(--ink);border:1px solid var(--line)}.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.editor,.unlock{display:grid;gap:12px;align-content:start}.unlock{max-width:320px}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,48px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}ul{list-style:none;padding:0}li{border-top:1px solid var(--line);padding:12px 0}li p{white-space:pre-wrap;overflow-wrap:anywhere}.msg{font-weight:600}@media(max-width:720px){.columns{display:block}section+section{margin-top:26px}}
+  body:has(.pin-screen){padding:0}
+  .pin-screen{min-height:min(100svh,650px);display:grid;place-items:center;padding:24px 8px}
+  .pin-card{--surface:#181b19;--panel:#101612;--stroke:#39423c;--field:#101211;--error:#ffb8ac;width:min(100%,760px);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);border:1px solid var(--stroke);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 16px 48px #0002}
+  [data-theme=light] .pin-card{--surface:#fff;--panel:#e3eee7;--stroke:#b8cabe;--field:#f9fcfa;--error:#943326}
+  .book-panel{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#81b39a22,transparent 68%),var(--panel);padding:32px;border-inline-end:1px solid var(--stroke)}
+  .pin-book{position:relative;width:158px;aspect-ratio:.76;border-radius:5px 13px 12px 4px;border:1px solid #528770;background:linear-gradient(90deg,#234438 0 5%,#3f6d59 6%,#234639 8%,#315744 12%,#254335 82%,#203d30);transform:rotate(-7deg);box-shadow:1px 2px #acbbab,2px 4px #738778,3px 6px #bcc8bb,4px 8px #274b3a,5px 17px 18px #071c1238}
+  .pin-book:after{content:"";position:absolute;inset:0 14px 0 auto;width:8px;background:repeating-linear-gradient(0deg,#19362a 0 2px,#244333 2px 3px);box-shadow:1px 0 2px #082416}
+  .book-mark{position:absolute;left:23%;top:21%;width:46%;fill:#c0f1d2}
+  .book-owner{position:absolute;left:18%;bottom:14%;font:600 13px/1.35 system-ui;color:#e1efde;letter-spacing:.015em}
+  .pin-form{display:grid;align-content:center;gap:18px;padding:clamp(24px,4vw,48px);min-width:0}
+  .pin-form h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:650;letter-spacing:-.045em;margin:0 0 4px;line-height:1.12}
+  .pin-form label{font-size:.94rem;font-weight:600;margin-bottom:6px}
+  .pin-form input{background:var(--field);border:1px solid var(--stroke);height:54px;padding:8px 14px;font:600 22px/1.4 ui-monospace,monospace;letter-spacing:.4em}
+  .pin-form input::placeholder{color:var(--muted);opacity:.65}
+  .pin-form :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .pin-form input[aria-invalid=true]{border-color:var(--error)}
+  .pin-form .pin-message{margin:8px 0 0;color:var(--error);font-size:.94rem}
+  .pin-form button{min-height:48px;display:flex;justify-content:center;align-items:center;gap:9px}
+  .pin-form button:hover{filter:brightness(.95)}
+  @media(max-width:570px){
+    .pin-screen{min-height:auto;padding:12px 2px}
+    .pin-card{max-width:390px;grid-template-columns:1fr}
+    .book-panel{padding:18px;border-inline-end:0;border-bottom:1px solid var(--stroke)}
+    .pin-book{width:58px;border-radius:3px 5px 5px 2px;box-shadow:1px 1px #acbbab,2px 3px #738778,4px 8px 9px #071c1238}
+    .pin-book:after{right:5px;width:3px}
+    .book-mark{top:32%}.book-owner{display:none}
+    .pin-form{padding:22px;gap:16px}
+  }
+  @media(max-height:420px) and (max-width:570px){.book-panel{display:none}}
   </style></head><body>${body}</body></html>`, {status, headers:{
     "content-type":"text/html; charset=utf-8","cache-control":"no-store","referrer-policy":"same-origin",
     "content-security-policy":`default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'self' ${PORTFOLIO}`,
@@ -19,8 +48,20 @@ function page(body, theme, status = 200) {
   }});
 }
 const hidden = (name,value) => `<input type="hidden" name="${name}" value="${esc(value)}">`;
-function gate(theme, message="",status=200) {
-  return page(`<form method="post" action="/unlock" class="unlock">${hidden("theme",theme)}<label>PIN<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" required></label>${message?`<p role="alert">${esc(message)}</p>`:""}<div><button>Unlock journal</button></div></form>`,theme,status);
+function gate(theme, message = "", status = 200) {
+  const pinError = status === 401 && message.startsWith("Incorrect PIN");
+  const feedback = message ? `<p id="pin-message" class="pin-message" role="alert">${esc(message)}</p>` : "";
+  return page(`<main class="pin-screen"><div class="pin-card">
+    <div class="book-panel" aria-hidden="true"><div class="pin-book">
+      <svg class="book-mark" viewBox="4 15 56 34" focusable="false"><path d="M5 16h7l2.8 20 6.7-12h3l4 12L35 16h7L31 48h-5l-4.3-12.5L15 48h-5z"/><path d="M42 16h4c7.6 0 12 3.9 12 10.3 0 5.2-3.4 9-9.1 10.1L58 48h-8.6L39.3 34.6l1.6-4.6H46c3.1 0 5-1.3 5-4s-1.9-4-5-4h-6.1z"/></svg>
+      <span class="book-owner">Wariddon<br>Rattanamalee</span>
+    </div></div>
+    <form method="post" action="/unlock" class="pin-form" aria-labelledby="pin-title">
+      ${hidden("theme",theme)}<h2 id="pin-title">Work journal</h2>
+      <div><label for="journal-pin">8-digit PIN</label>
+      <input id="journal-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{8}" minlength="8" maxlength="8" required placeholder="────────" ${pinError?'aria-invalid="true"':''} ${message?'aria-describedby="pin-message"':''}>${feedback}</div>
+      <button type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Unlock journal</button>
+    </form></div></main>`, theme, status);
 }
 async function verify(pin, verifier) {
   const [salt, hash] = verifier.split(".");

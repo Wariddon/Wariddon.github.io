@@ -41,6 +41,39 @@ function page(body, theme, status = 200) {
     .pin-form{padding:22px;gap:16px}
   }
   @media(max-height:420px) and (max-width:570px){.book-panel{display:none}}
+  .monthly-log{--shade:color-mix(in srgb,var(--ink) 5%,var(--bg));--rule:color-mix(in srgb,var(--line) 78%,var(--bg));padding:4px}
+  .journal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:0 0 12px;margin-bottom:16px}
+  .journal-bar h1{margin:0;font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.2}
+  .journal-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:start;margin-bottom:16px}
+  .month-picker{grid-column:1;grid-row:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .month-picker label{min-width:0}.month-picker input{max-width:100%}
+  .entry-creator{grid-column:1/-1;grid-row:1;pointer-events:none;min-width:0}
+  .entry-creator summary,.entry-creator form{pointer-events:auto}
+  .entry-creator summary{display:flex;justify-content:center;align-items:center;gap:.45em;list-style:none;width:max-content;margin-left:auto;border-radius:7px;min-height:44px;padding:8px 14px;color:var(--on);background:var(--accent);cursor:pointer;font-weight:650}
+  .entry-creator summary::-webkit-details-marker{display:none}
+  .entry-creator summary::before{content:"+";font-size:1.18em}.entry-creator[open] summary::before{content:"−"}
+  .entry-creator .editor{margin-top:14px;background:var(--shade);padding:16px;border-radius:8px;grid-template-columns:minmax(0,2.2fr) minmax(100px,.7fr) minmax(140px,1fr);align-items:start}
+  .entry-creator textarea{min-height:75px}.entry-creator .note{font-size:.85rem;line-height:1.4}.entry-creator .save{grid-column:1/-1}
+  .log-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1rem}
+  .log-table .date-col{width:7rem}.log-table .status-col{width:6rem}.log-table .actions-col{width:5rem}
+  .log-table th,.log-table td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--rule)}
+  .log-table th{background:var(--shade);font-size:.86rem;color:var(--muted);font-weight:600;border-block:1px solid var(--rule)}
+  .log-table td{vertical-align:middle}.log-table .work{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+  .log-table time,.entry-status{white-space:nowrap}.log-table time{font-variant-numeric:tabular-nums}
+  .entry-status{display:inline-flex;align-items:center;gap:6px;font-size:.9rem}.entry-status::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor}.entry-status.done{color:var(--accent)}.entry-status.done::before{background:currentColor}
+  .log-table .actions{text-align:right}.more{line-height:1;letter-spacing:.08em;min-width:44px}
+  .entry-menu{text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(340px,90vw);box-shadow:0 8px 36px #0004}
+  .entry-menu::backdrop{background:#0006}.entry-menu strong,.entry-menu .menu-work{display:block}.menu-work{overflow-wrap:anywhere;margin:6px 0 14px}
+  .entry-menu .row{margin-top:10px}.empty-row{color:var(--muted)}.monthly-log :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  @media(max-width:640px){
+    .monthly-log{padding:2px}.month-picker{gap:6px}.month-picker input{max-width:10.4rem}
+    .entry-creator .editor{grid-template-columns:1fr 1fr}.entry-creator .work-input{grid-column:1/-1}
+    .log-table th,.log-table td{padding:8px 4px}.log-table .date-col{width:3.3rem}.log-table .status-col{width:3.8rem}.log-table .actions-col{width:3.1rem}.entry-status{font-size:.83rem;gap:4px}.log-table time{font-size:.86rem}.log-table th{font-size:.8rem}
+  }
+  @media(max-width:440px){
+    .journal-tools{display:flex;flex-direction:column;gap:9px}.entry-creator{width:100%}.entry-creator summary{margin-left:0}.entry-creator .editor{grid-template-columns:1fr}
+  }
   </style></head><body>${body}</body></html>`, {status, headers:{
     "content-type":"text/html; charset=utf-8","cache-control":"no-store","referrer-policy":"same-origin",
     "content-security-policy":`default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'self' ${PORTFOLIO}`,
@@ -91,9 +124,42 @@ async function journal(env,token,theme,month,message="") {
   const {results}=await env.DB.prepare("SELECT id,work_date,done,body FROM entries WHERE work_date>=? AND work_date<=? ORDER BY work_date DESC,created DESC,id").bind(month+"-01",month+"-31").all();
   const auth=hidden("token",token)+hidden("theme",theme)+hidden("month",month);
   const op=(url,extra,button)=>`<form method="post" action="${url}">${auth}${extra}<button class="quiet">${button}</button></form>`;
-  const key=await cryptKey(env);
-  const items=await Promise.all(results.map(async r=>`<li><time>${esc(r.work_date)}</time> · ${r.done?"Done":"To do"}<p>${esc(await decrypt(r,key))}</p><div class="row">${r.done?"":op("/done",hidden("id",r.id),"Mark done today")}${op("/confirm-remove",hidden("id",r.id),"Remove")}</div></li>`));
-  return page(`<header><strong>Work journal</strong>${op("/lock","","Lock journal")}</header>${message?`<p class="msg" role="status">${esc(message)}</p>`:""}<div class="columns"><section><h2>Log work</h2><form method="post" action="/save" class="editor">${auth}${hidden("id",uid())}<label>Work<textarea required maxlength="4000" name="work" rows="3"></textarea></label><label>Status<select name="status"><option value="done">Done</option><option value="todo">To do</option></select></label><label>Work date<input type="date" name="date"></label><small class="note">Leave blank for today (UTC+7), or choose an earlier date.</small><div><button>Save entry</button></div></form></section><section><h2>Monthly log</h2><form method="post" action="/view" class="row">${hidden("token",token)}${hidden("theme",theme)}<label>Month<input type="month" name="month" required value="${month}"></label><button>View month</button></form><ul>${items.join("")||"<li>No entries this month.</li>"}</ul></section></div>`,theme);
+  const key = await cryptKey(env);
+  const dateFormat = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});
+  const rows = await Promise.all(results.map(async entry => {
+    const work = await decrypt(entry, key);
+    const date = esc(entry.work_date);
+    const shortDate = dateFormat.format(new Date(entry.work_date + "T12:00:00Z"));
+    const menu = "manage-" + esc(entry.id);
+    const selected = hidden("id", entry.id);
+    const actions = entry.done ? "" : op("/done", selected, "Mark done today");
+    return `<tr><td><time datetime="${date}" title="${date}">${shortDate}</time></td>
+      <td class="work">${esc(work)}</td>
+      <td><span class="entry-status ${entry.done ? "done" : ""}">${entry.done ? "Done" : "To do"}</span></td>
+      <td class="actions"><button class="quiet more" type="button" popovertarget="${menu}" aria-label="Manage entry for ${date}" title="Manage entry">•••</button>
+        <div class="entry-menu" id="${menu}" popover><strong>Manage entry</strong><p class="menu-work">${esc(work.slice(0,120))}${work.length>120?"…":""}</p>
+        <time datetime="${date}">${date}</time><div class="row">${actions}${op("/confirm-remove",selected,"Remove")}
+        <button class="quiet" type="button" popovertarget="${menu}" popovertargetaction="hide">Close</button></div></div>
+      </td></tr>`;
+  }));
+  return page(`<main class="monthly-log"><div class="journal-bar"><h1>Monthly log</h1>${op("/lock","","Lock journal")}</div>
+    ${message ? `<p class="msg" role="status">${esc(message)}</p>` : ""}
+    <div class="journal-tools"><form method="post" action="/view" class="month-picker">
+      ${hidden("token",token)}${hidden("theme",theme)}
+      <label><span class="sr-only">Month</span><input type="month" name="month" required value="${month}"></label><button class="quiet">View month</button>
+    </form>
+    <details class="entry-creator"><summary>Add entry</summary>
+      <form method="post" action="/save" class="editor">${auth}${hidden("id",uid())}
+        <label class="work-input">Work<textarea required maxlength="4000" name="work" rows="2"></textarea></label>
+        <label>Status<select name="status"><option value="done">Done</option><option value="todo">To do</option></select></label>
+        <label>Work date<input type="date" name="date"><small class="note">Leave blank for today (UTC+7).</small></label>
+        <div class="save"><button>Save entry</button></div></form>
+    </details></div>
+    <table class="log-table"><caption class="sr-only">Work entries for ${month}</caption>
+      <colgroup><col class="date-col"><col><col class="status-col"><col class="actions-col"></colgroup>
+      <thead><tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Status</th><th scope="col" class="actions">Actions</th></tr></thead>
+      <tbody>${rows.join("") || '<tr><td colspan="4" class="empty-row">No entries this month.</td></tr>'}</tbody>
+    </table></main>`,theme);
 }
 async function handle(req,env) {
   const url=new URL(req.url);

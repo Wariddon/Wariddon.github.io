@@ -66,15 +66,7 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
         _ => ("", content(base, "body")),
     };
     if light && page == "todo" {
-        body = body.replace(
-            "http://127.0.0.1:39143/",
-            "http://127.0.0.1:39143/?theme=light",
-        );
-    } else if page == "todo" {
-        body = body.replace(
-            "http://127.0.0.1:39143/",
-            "http://127.0.0.1:39143/?theme=dark",
-        );
+        body = body.replace("?theme=dark", "?theme=light");
     }
     if light {
         body = body.replace(

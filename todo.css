@@ -22,3 +22,7 @@ html[data-theme=light] body.private-journal { --bg:#f7faf8; --ink:#16271e; --mut
 .journal .log li { border-top:1px solid var(--line); padding:12px 0; }
 .journal .log p { white-space:pre-wrap; overflow-wrap:anywhere; margin:5px 0; }
 @media(max-width:700px){ .journal .columns { grid-template-columns:1fr; gap:8px; } }
+
+.online-journal { padding:clamp(16px,2.5vw,40px); }
+.online-journal iframe { display:block; width:100%; height:78vh; height:78svh; min-height:460px; border:0; }
+.online-journal a.note { display:inline-block; padding:8px 0; }

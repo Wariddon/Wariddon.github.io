@@ -1,6 +1,5 @@
-<main id="main" class="journal">
+<main id="main" class="journal online-journal">
 <h1>To-do List</h1>
-<p>Keep a monthly record of your work on your computer.</p>
-<a class="journal-button" href="http://127.0.0.1:39143/">Open private journal</a>
-<p class="note">Open this tab on the computer running your journal, then enter your PIN.</p>
+<iframe title="Private monthly work journal" name="work-journal" src="https://wariddon-work-journal.reaperdestoyer2.chatgpt.site/?theme=dark" referrerpolicy="strict-origin"></iframe>
+<a class="note" href="https://wariddon-work-journal.reaperdestoyer2.chatgpt.site/?theme=dark">Open journal in a full window</a>
 </main>

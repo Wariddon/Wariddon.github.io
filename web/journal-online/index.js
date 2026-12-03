@@ -74,6 +74,14 @@ function page(body, theme, status = 200) {
   @media(max-width:440px){
     .journal-tools{display:flex;flex-direction:column;gap:9px}.entry-creator{width:100%}.entry-creator summary{margin-left:0}.entry-creator .editor{grid-template-columns:1fr}
   }
+  .monthly-log input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
+  .monthly-log .check-cell{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}
+  .monthly-log .repeat-option{display:flex;align-items:center;gap:10px;min-height:44px;grid-column:1/-1;cursor:pointer}
+  .monthly-log .cycle-note{display:block;font-size:.8rem;line-height:1.4;color:var(--muted);margin-top:4px}
+  .check-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px}
+  @supports selector(:has(*)){
+    .monthly-log:not(:has(.check-cell input[checked]:not(:checked),.check-cell input:not([checked]):checked)) .check-actions{display:none}
+  }
   </style></head><body>${body}</body></html>`, {status, headers:{
     "content-type":"text/html; charset=utf-8","cache-control":"no-store","referrer-policy":"same-origin",
     "content-security-policy":`default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'self' ${PORTFOLIO}`,
@@ -119,9 +127,46 @@ async function allowance(db,bucket,limit,now) {
   const result=await db.prepare("INSERT INTO attempts VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=CASE WHEN until_time<=? THEN 1 ELSE count+1 END, until_time=CASE WHEN until_time<=? THEN excluded.until_time ELSE until_time END WHERE until_time<=? OR count<? RETURNING count").bind(bucket,now+300,now,now,now,limit).first();
   return !!result;
 }
+const monthPattern = /^\d{4}-(0[1-9]|1[012])$/;
+const idPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+// The original entry owns the encrypted text. Later months only need overrides.
+const visibleEntries = `
+SELECT e.id, e.body, e.created, r.entry_id AS recurring,
+       CASE WHEN r.entry_id IS NULL THEN e.work_date
+            ELSE ?1 || '-' || min(substr(e.work_date,9,2), strftime('%d',date(?1 || '-01','+1 month','-1 day'))) END AS work_date,
+       coalesce(s.done, CASE WHEN substr(e.work_date,1,7)=?1 THEN e.done ELSE 0 END) AS done
+FROM entries e
+LEFT JOIN monthly_series r ON r.entry_id=e.id
+LEFT JOIN monthly_states s ON s.entry_id=e.id AND s.month=?1
+WHERE coalesce(s.skipped,0)=0 AND (
+  (r.entry_id IS NULL AND e.work_date BETWEEN ?1 || '-01' AND ?1 || '-31')
+  OR (r.start_month<=?1 AND (r.end_month IS NULL OR ?1<=r.end_month))
+)`;
+
+async function saveChecks(db, form, month) {
+  const previous = new Set(form.getAll("previous"));
+  const checked = new Set(form.getAll("checked"));
+  const changed = [...new Set([...previous,...checked])]
+    .filter(id => previous.has(id) !== checked.has(id) && idPattern.test(id))
+    .map(id => ({id, done:Number(checked.has(id))}));
+  if (!changed.length) return;
+  const patch = JSON.stringify(changed);
+  const changes = `WITH changes AS (
+    SELECT json_extract(value,'$.id') AS id, json_extract(value,'$.done') AS done FROM json_each(?2)
+  ), visible AS (${visibleEntries}) `;
+  await db.batch([
+    db.prepare(changes + `UPDATE entries SET done=changes.done FROM changes
+      JOIN visible ON visible.id=changes.id WHERE entries.id=changes.id AND visible.recurring IS NULL`).bind(month,patch),
+    db.prepare(changes + `INSERT INTO monthly_states(entry_id,month,done)
+      SELECT changes.id,?1,changes.done FROM changes JOIN visible ON visible.id=changes.id
+      WHERE visible.recurring IS NOT NULL
+      ON CONFLICT(entry_id,month) DO UPDATE SET done=excluded.done`).bind(month,patch)
+  ]);
+}
+
 async function journal(env,token,theme,month,message="") {
-  if(!/^\d{4}-(0[1-9]|1[012])$/.test(month)) month=today().slice(0,7);
-  const {results}=await env.DB.prepare("SELECT id,work_date,done,body FROM entries WHERE work_date>=? AND work_date<=? ORDER BY work_date DESC,created DESC,id").bind(month+"-01",month+"-31").all();
+  if(!monthPattern.test(month)) month=today().slice(0,7);
+  const {results}=await env.DB.prepare(visibleEntries + " ORDER BY work_date DESC,created DESC,id").bind(month).all();
   const auth=hidden("token",token)+hidden("theme",theme)+hidden("month",month);
   const op=(url,extra,button)=>`<form method="post" action="${url}">${auth}${extra}<button class="quiet">${button}</button></form>`;
   const key = await cryptKey(env);
@@ -132,10 +177,14 @@ async function journal(env,token,theme,month,message="") {
     const shortDate = dateFormat.format(new Date(entry.work_date + "T12:00:00Z"));
     const menu = "manage-" + esc(entry.id);
     const selected = hidden("id", entry.id);
-    const actions = entry.done ? "" : op("/done", selected, "Mark done today");
+    const actions = entry.recurring
+      ? op("/stop-repeat", selected, "Stop after this month")
+      : op("/repeat", selected, "Repeat monthly") + (entry.done ? "" : op("/done", selected, "Mark done today"));
+    const checkboxName = esc("Done, " + entry.work_date + ", " + work.slice(0,100));
     return `<tr><td><time datetime="${date}" title="${date}">${shortDate}</time></td>
-      <td class="work">${esc(work)}</td>
-      <td><span class="entry-status ${entry.done ? "done" : ""}">${entry.done ? "Done" : "To do"}</span></td>
+      <td class="work">${esc(work)}${entry.recurring ? '<small class="cycle-note">Monthly</small>' : ""}</td>
+      <td><label class="check-cell"><input type="checkbox" form="checks" name="checked" value="${esc(entry.id)}" aria-label="${checkboxName}" ${entry.done ? "checked" : ""}></label>
+        ${entry.done ? `<input type="hidden" form="checks" name="previous" value="${esc(entry.id)}">` : ""}</td>
       <td class="actions"><button class="quiet more" type="button" popovertarget="${menu}" aria-label="Manage entry for ${date}" title="Manage entry">•••</button>
         <div class="entry-menu" id="${menu}" popover><strong>Manage entry</strong><p class="menu-work">${esc(work.slice(0,120))}${work.length>120?"…":""}</p>
         <time datetime="${date}">${date}</time><div class="row">${actions}${op("/confirm-remove",selected,"Remove")}
@@ -153,19 +202,21 @@ async function journal(env,token,theme,month,message="") {
         <label class="work-input">Work<textarea required maxlength="4000" name="work" rows="2"></textarea></label>
         <label>Status<select name="status"><option value="done">Done</option><option value="todo">To do</option></select></label>
         <label>Work date<input type="date" name="date"><small class="note">Leave blank for today (UTC+7).</small></label>
+        <label class="repeat-option"><input type="checkbox" name="repeat" value="monthly">Repeat monthly</label>
         <div class="save"><button>Save entry</button></div></form>
     </details></div>
     <table class="log-table"><caption class="sr-only">Work entries for ${month}</caption>
       <colgroup><col class="date-col"><col><col class="status-col"><col class="actions-col"></colgroup>
-      <thead><tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Status</th><th scope="col" class="actions">Actions</th></tr></thead>
+      <thead><tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Done</th><th scope="col" class="actions">Actions</th></tr></thead>
       <tbody>${rows.join("") || '<tr><td colspan="4" class="empty-row">No entries this month.</td></tr>'}</tbody>
-    </table></main>`,theme);
+    </table><form method="post" id="checks" action="/checks">${auth}
+      <div class="check-actions"><span>Unsaved changes</span><button>Save changes</button></div></form></main>`,theme);
 }
 async function handle(req,env) {
   const url=new URL(req.url);
   let theme=url.searchParams.get("theme")==="light"?"light":"dark";
   if(req.method==="GET") return url.pathname==="/"?gate(theme):page("Not found.",theme,404);
-  if(req.method!=="POST" || !["/unlock","/lock","/save","/view","/done","/confirm-remove","/remove"].includes(url.pathname)) return page("Not found.",theme,404);
+  if(req.method!=="POST" || !["/unlock","/lock","/save","/view","/done","/repeat","/stop-repeat","/checks","/confirm-remove","/remove"].includes(url.pathname)) return page("Not found.",theme,404);
   if(!req.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded") || Number(req.headers.get("content-length")||0)>65536) return page("Invalid form.",theme,400);
   const source = req.headers.get("origin");
   if(source && source!==url.origin && source!==PORTFOLIO) return page("Invalid form origin.",theme,403);
@@ -190,22 +241,50 @@ async function handle(req,env) {
   if(url.pathname==="/lock"){await db.prepare("DELETE FROM sessions WHERE digest=?").bind(hashed).run(); return gate(theme);}
   const id=f.get("id")||"",month=f.get("month")||today().slice(0,7);
   if(url.pathname==="/view")return journal(env,token,theme,month);
-  if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id))return journal(env,token,theme,month,"Invalid entry.");
+  if(!monthPattern.test(month)) return journal(env,token,theme,today().slice(0,7),"Choose a valid month.");
+  if(url.pathname==="/checks"){
+    await saveChecks(db,f,month);
+    return journal(env,token,theme,month,"Checklist saved.");
+  }
+  if(!idPattern.test(id)) return journal(env,token,theme,month,"Invalid entry.");
   if(url.pathname==="/save"){
     const work=(f.get("work")||"").trim(),date=f.get("date")||today(),status=f.get("status");
     if(!work||work.length>4000||!validDate(date)||!["todo","done"].includes(status))return journal(env,token,theme,month,"Check the description, date and status.");
-    await db.prepare("INSERT INTO entries VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(id,date,Number(status==="done"),await encrypt(work,await cryptKey(env),id),Date.now()).run();
+    const inserts=[db.prepare("INSERT INTO entries VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING")
+      .bind(id,date,Number(status==="done"),await encrypt(work,await cryptKey(env),id),Date.now())];
+    if(f.get("repeat")==="monthly") inserts.push(db.prepare(
+      "INSERT OR IGNORE INTO monthly_series(entry_id,start_month) SELECT id,substr(work_date,1,7) FROM entries WHERE id=?"
+    ).bind(id));
+    await db.batch(inserts);
     return journal(env,token,theme,date.slice(0,7),"Entry saved.");
   }
+  const entry=await db.prepare("SELECT * FROM (" + visibleEntries + ") WHERE id=?2").bind(month,id).first();
+  if(!entry) return journal(env,token,theme,month,"This entry is no longer in this month.");
+  if(url.pathname==="/repeat"){
+    await db.prepare("INSERT OR IGNORE INTO monthly_series(entry_id,start_month) VALUES (?,?)").bind(id,month).run();
+    return journal(env,token,theme,month,"Entry will repeat monthly.");
+  }
+  if(url.pathname==="/stop-repeat"){
+    await db.prepare("UPDATE monthly_series SET end_month=? WHERE entry_id=? AND (end_month IS NULL OR end_month>?)").bind(month,id,month).run();
+    return journal(env,token,theme,month,"Monthly repeats end after this month.");
+  }
   if(url.pathname==="/done"){
-    await db.prepare("UPDATE entries SET done=1,work_date=? WHERE id=? AND done=0").bind(today(),id).run();
+    if(entry.recurring) return journal(env,token,theme,month,"Tick the checkbox and save this month’s checklist.");
+    await db.prepare("UPDATE entries SET done=1,work_date=? WHERE id=? AND done=0 AND NOT EXISTS(SELECT 1 FROM monthly_series WHERE entry_id=entries.id)").bind(today(),id).run();
     return journal(env,token,theme,today().slice(0,7),"Marked done.");
   }
   if(url.pathname==="/confirm-remove"){
     const auth=hidden("token",token)+hidden("month",month)+hidden("theme",theme);
-    return page(`<h2>Remove this entry?</h2><div class="row"><form method="post" action="/remove">${auth}${hidden("id",id)}<button>Confirm removal</button></form><form method="post" action="/view">${auth}<button class="quiet">Cancel</button></form></div>`,theme);
+    return page(`<h2>${entry.recurring ? "Remove from this month?" : "Remove this entry?"}</h2><div class="row"><form method="post" action="/remove">${auth}${hidden("id",id)}<button>Confirm removal</button></form><form method="post" action="/view">${auth}<button class="quiet">Cancel</button></form></div>`,theme);
   }
-  await db.prepare("DELETE FROM entries WHERE id=?").bind(id).run();
+  if(entry.recurring){
+    await db.batch([
+      db.prepare("INSERT INTO monthly_states(entry_id,month,skipped) VALUES (?,?,1) ON CONFLICT(entry_id,month) DO UPDATE SET skipped=1").bind(id,month),
+      db.prepare("DELETE FROM entries WHERE id=? AND EXISTS(SELECT 1 FROM monthly_series WHERE entry_id=entries.id AND start_month=? AND end_month=?)").bind(id,month,month)
+    ]);
+  }else{
+    await db.prepare("DELETE FROM entries WHERE id=? AND NOT EXISTS(SELECT 1 FROM monthly_series WHERE entry_id=entries.id)").bind(id).run();
+  }
   return journal(env,token,theme,month,"Entry removed.");
 }
 export default {async fetch(req,env){try{return await handle(req,env);}catch{return page("Journal temporarily unavailable. Please try again.", "dark",503);}}};

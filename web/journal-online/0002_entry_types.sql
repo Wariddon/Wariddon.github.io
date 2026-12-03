@@ -1,0 +1,4 @@
+CREATE TABLE entry_types (
+  entry_id TEXT PRIMARY KEY REFERENCES entries(id) ON DELETE CASCADE,
+  type TEXT NOT NULL
+);

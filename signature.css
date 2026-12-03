@@ -31,3 +31,8 @@ body .hero.wrap .intro { max-width:54ch; }
   .wr-trace { stroke-width:.8; }
 }
 @media print { .wr-mark {display:none;} }
+
+.install-guide { margin-block: 10px 0; max-width: 54ch; }
+.install-guide summary { cursor: pointer; width: fit-content; padding-block: 6px; color: var(--teal); font-weight: 600; }
+.install-guide p { margin: 6px 0; color: var(--ink); font-size: .94rem; line-height: 1.5; }
+@media (display-mode: standalone), print { .install-guide { display: none; } }

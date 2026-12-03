@@ -7,6 +7,11 @@
 
         <p class="intro">I develop banking APIs with Java and Spring Boot. I also lead a team building order and payment systems and maintain the Linux servers they run on.</p>
         <div class="hero-actions"><a class="button primary" href="resume.html">View resume <span aria-hidden="true">↗</span></a><a class="button secondary" href="video-short.html">Watch intro · 45s <span aria-hidden="true">▷</span></a></div>
+        <details class="install-guide" id="install"><summary>Install app</summary>
+          <p><strong>iPhone or iPad</strong> · In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown.</p>
+          <p><strong>Android</strong> · In Chrome, open the menu and choose Install app or Add to Home screen.</p>
+          <p><strong>Computer</strong> · In Chrome or Edge, choose the install icon in the address bar.</p>
+        </details>
       </div>
       <svg class="wr-mark" viewBox="-4 7 74 54" aria-hidden="true" focusable="false">
         <defs>

@@ -2,6 +2,10 @@
 
 [Portfolio](https://wariddon.github.io/) · [English resume](https://wariddon.github.io/resume.html) · [เรซูเม่ภาษาไทย](https://wariddon.github.io/resume-th.html) · [Workspace](https://wariddon.github.io/workspace.html)
 
+## ติดตั้งบนหน้าจอหลัก
+
+เปิด [วิธีติดตั้ง](https://wariddon.github.io/index.html#install) ใน Chrome บน Android หรือ Safari บน iPhone แล้วเลือกติดตั้งผ่านเมนูของเบราว์เซอร์ แอปเปิดที่หน้า Portfolio และใช้ไอคอน WR ทุกหน้าอ้างถึง `assets/pwa/app.webmanifest` เดียวกัน เว็บใช้การเชื่อมต่ออินเทอร์เน็ตเมื่อเปิดหน้าและซิงก์รายการ To-do
+
 ## เว็บนี้ใช้ Rust อย่างไร
 
 โค้ดแอปเขียนด้วย Rust ส่วนที่เบราว์เซอร์ได้รับคือ HTML, CSS, ภาพ, PDF, วิดีโอ และซับ WebVTT ทุกหน้ากำหนด `script-src 'none'` ไม่มี JavaScript, hydration หรือ Wasm ฝั่งผู้เข้าชม

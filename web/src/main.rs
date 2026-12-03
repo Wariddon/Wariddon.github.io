@@ -103,6 +103,11 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
 <head>
 <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
 {head}
+<link rel="manifest" href="/assets/pwa/app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/pwa/wr-apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Wariddon">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="static.css?v=journal">
 </head>
 <body class="{class}">

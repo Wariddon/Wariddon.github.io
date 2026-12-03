@@ -1,4 +1,5 @@
 mod data;
+mod journal;
 mod library;
 mod media;
 mod nav;
@@ -27,7 +28,7 @@ fn filename(slug: &str, light: bool) -> String {
 #[component]
 fn Header(active: String, slug: String, light: bool) -> impl IntoView {
     let links=NAV.iter().map(|&(key,label,path)|{
-        let compact = match key { "presentation"=>"Slides", "index"=>"Home",  _=>label };
+        let compact = match key { "presentation"=>"Slides", "index"=>"Home", "todo"=>"To-do", "workspace"=>"Library",  _=>label };
         view!{<a aria-label=label href=filename(key,light) aria-current=(key==active).then_some("page")>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d=path/></svg><span class="wide-label">{label}</span><span class="small-label-nav">{compact}</span>
         </a>}
@@ -64,6 +65,17 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
         "resume" => ("document-page", content(base, "body")),
         _ => ("", content(base, "body")),
     };
+    if light && page == "todo" {
+        body = body.replace(
+            "http://127.0.0.1:39143/",
+            "http://127.0.0.1:39143/?theme=light",
+        );
+    } else if page == "todo" {
+        body = body.replace(
+            "http://127.0.0.1:39143/",
+            "http://127.0.0.1:39143/?theme=dark",
+        );
+    }
     if light {
         body = body.replace(
             "action=\"workspace.html\"",
@@ -99,7 +111,7 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
 <head>
 <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
 {head}
-<link rel="stylesheet" href="static.css?v=studio">
+<link rel="stylesheet" href="static.css?v=journal">
 </head>
 <body class="{class}">
 <a class="skip" href="#{main}">{skip}</a>
@@ -164,12 +176,17 @@ fn outputs() -> Vec<(String, String)> {
 }
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
+    let command = std::env::args().nth(1).unwrap_or_else(|| "serve".into());
+    match command.as_str() {
+        "journal" => return journal::serve().await,
+        "journal-init" => return journal::initialize(),
+        _ => {}
+    }
     std::env::set_current_dir(
         std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
             .unwrap(),
     )?;
-    let command = std::env::args().nth(1).unwrap_or_else(|| "serve".into());
     match command.as_str() {
         "export" | "check" => {
             for (path, html) in outputs() {

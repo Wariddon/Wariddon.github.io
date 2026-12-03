@@ -85,3 +85,14 @@ fn filename(slug: &str, light: bool) -> String {
 [Leptos](https://docs.rs/leptos/) · [Axum](https://docs.rs/axum/) · [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [เครดิตเสียงและภาพ](assets/video/VOICE-CREDITS.md)
 
 © 2026 Wariddon Rattanamalee. All rights reserved.
+
+
+### To-do List
+
+เปิดเมนู **To-do List** บนคอมที่ติดตั้งสมุดบันทึก กด **Open private journal** แล้วใส่ PIN
+เลือก Done หรือ To do ก่อนกด Save entry ถ้าเว้นวันที่ว่าง ระบบใช้วันที่ในเครื่องขณะบันทึก
+เลือกเดือนย้อนหลังจาก Monthly log เมื่อกด Mark done today งานจะย้ายไปอยู่ในเดือนที่ทำเสร็จ
+
+GitHub Pages แสดงทางเข้า ส่วน Rust รับฟอร์มที่ `127.0.0.1:39143` บนเครื่องนั้น ไฟล์บันทึกเข้ารหัสอยู่ที่
+`%LOCALAPPDATA%\Wariddon\ToDo\journal.v1` สามารถสำรองไฟล์นี้และเก็บ PIN ไว้แยกกัน
+คำสั่ง `portfolio journal-init` รับ PIN ผ่าน stdin เมื่อตั้งสมุดครั้งแรก ส่วน `portfolio journal` เปิดสมุดที่ตั้งไว้

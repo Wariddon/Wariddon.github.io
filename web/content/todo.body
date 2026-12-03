@@ -1,0 +1,6 @@
+<main id="main" class="journal">
+<h1>To-do List</h1>
+<p>Keep a monthly record of your work on your computer.</p>
+<a class="journal-button" href="http://127.0.0.1:39143/">Open private journal</a>
+<p class="note">Open this tab on the computer running your journal, then enter your PIN.</p>
+</main>

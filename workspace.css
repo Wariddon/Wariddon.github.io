@@ -1,6 +1,7 @@
-/* Workspace: topics block (left), lessons (centre), shortcuts block (right).
+/* Workspace: lessons on the left, one side panel on the right holding the
+   topics, featured lessons and field notes.
    Loaded after library.css and overrides its older catalogue layout.
-   Side widths come from --ws-left / --ws-right (assets/workspace-layout.js). */
+   Panel width comes from --ws-right (assets/workspace-layout.js). */
 @media screen {
   body.library { --ws-radius: 8px; }
   .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
@@ -8,16 +9,14 @@
   /* Grid */
   body.library #main.ws-layout {
     display:grid; align-items:start; justify-content:center;
-    grid-template-columns:var(--ws-left,240px) minmax(0,920px) var(--ws-right,240px);
-    grid-template-areas:"left head right" "left center right";
+    grid-template-columns:minmax(0,980px) var(--ws-right,280px);
+    grid-template-areas:"head right" "center right";
     grid-template-rows:auto 1fr;
-    column-gap:20px;
+    column-gap:24px;
     padding:16px var(--gutter) 40px;
   }
-  html[data-ws-left=collapsed] body.library #main.ws-layout { --ws-left:14px; }
   html[data-ws-right=collapsed] body.library #main.ws-layout { --ws-right:14px; }
   .ws-head { grid-area:head; min-width:0; }
-  body.library .ws-left { grid-area:left; }
   body.library #all.ws-center { grid-area:center; min-width:0; }
   body.library .ws-right { grid-area:right; }
   .ws-block {
@@ -25,7 +24,6 @@
     display:flex;
   }
   .ws-scroll { flex:1; min-width:0; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain; display:grid; gap:10px; align-content:start; }
-  html[data-ws-left=collapsed] .ws-left .ws-scroll,
   html[data-ws-right=collapsed] .ws-right .ws-scroll { display:none; }
 
   /* Resize handle on the inner edge of each side block */
@@ -36,12 +34,11 @@
   .ws-resizer span { width:4px; height:40px; border-radius:4px; background:var(--line); transition:background .15s, height .15s; }
   .ws-resizer:is(:hover,:focus-visible) span, html.ws-resizing .ws-resizer span { background:var(--teal); height:64px; }
   .ws-resizer:focus-visible { outline:2px solid var(--teal); outline-offset:-2px; border-radius:4px; }
-  html[data-ws-left=collapsed] .ws-left .ws-resizer,
   html[data-ws-right=collapsed] .ws-right .ws-resizer { width:14px; height:calc(100dvh - 24px); cursor:pointer; }
   html.ws-resizing, html.ws-resizing * { cursor:col-resize !important; user-select:none; }
 
   /* Side blocks */
-  .ws-scroll > *, .ws-topics { background:var(--surface); border:1px solid var(--line); border-radius:var(--ws-radius); }
+  .ws-scroll > * { background:var(--surface); border:1px solid var(--line); border-radius:var(--ws-radius); }
   .ws-topics { padding:4px 0 8px; }
   .ws-topics > summary {
     list-style:none; cursor:pointer; padding:8px 12px 4px; color:var(--muted);
@@ -131,38 +128,25 @@
   #all [hidden] { display:none !important; }
 }
 
-/* Medium: topics on the left, shortcuts move above the lessons. */
-@media screen and (max-width:1359px) {
-  body.library #main.ws-layout {
-    grid-template-columns:var(--ws-left,230px) minmax(0,1fr);
-    grid-template-areas:"left head" "left right" "left center";
-    grid-template-rows:auto auto 1fr;
-  }
-  body.library .ws-right { position:static; max-height:none; margin-bottom:8px; }
-  .ws-right .ws-resizer { display:none; }
-  html[data-ws-right=collapsed] .ws-right .ws-scroll { display:grid; }
-  .ws-right .ws-scroll { overflow:visible; grid-template-columns:1fr 1fr; align-items:start; }
-  #main[data-mode=search] .ws-right { display:none; }
-}
-
-/* Narrow: one column. Topics become a panel above the lessons. */
+/* Narrow: one column. Topics become a folded panel above the lessons;
+   featured lessons and field notes are desktop-only. */
 @media screen and (max-width:999px) {
   body.library #main.ws-layout {
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"head" "left" "right" "center";
+    grid-template-areas:"head" "right" "center";
     grid-template-rows:auto;
     padding-top:12px;
   }
   .ws-block { position:static; max-height:none; }
   .ws-resizer { display:none; }
-  html[data-ws-left=collapsed] .ws-left .ws-scroll { display:grid; }
-  .ws-left .ws-scroll { overflow:visible; }
-  body.library .ws-left { margin-bottom:8px; }
+  html[data-ws-right=collapsed] .ws-right .ws-scroll { display:grid; }
+  .ws-right .ws-scroll { overflow:visible; }
+  body.library .ws-right { margin-bottom:8px; }
+  .ws-right :is(.featured,.reader-rail) { display:none; }
   .ws-topics > summary { font-size:.82rem; padding-block:8px; }
   .ws-topics > summary::after { content:"＋"; float:right; }
   .ws-topics[open] > summary::after { content:"−"; }
-  body.library .ws-right { display:none; } /* shortcuts are desktop-only */
-  #main[data-mode=search] .ws-left { display:none; }
+  #main[data-mode=search] .ws-right { display:none; }
 }
 @media screen and (min-width:1000px) {
   .ws-topics > summary { pointer-events:none; }

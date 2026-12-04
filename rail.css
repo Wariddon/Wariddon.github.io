@@ -1,29 +1,51 @@
-/* Collapsible desktop side menu. Checked = collapsed to icons. */
+/* Desktop side menu: drag its right edge to resize, or collapse it to icons.
+   The width comes from --rail-width (assets/rail.js); checked = collapsed. */
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .rail-toggle-input { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
-.rail-toggle { display:none; }
+body .site-header .rail-toggle, body .site-header .rail-resizer { display:none; }
+.rail-actions { display:contents; }
 
 @media screen and (min-width:1000px) {
-  html { transition:none; }
-  body, body .site-header { transition:padding-left .18s ease, width .18s ease; }
+  html { --rail:var(--rail-width, clamp(200px,14vw,232px)); }
+  body.library .document-header.site-header, body .site-header {
+    padding:20px 12px 16px; gap:14px; overflow-x:hidden; overflow-y:auto;
+  }
+  body .site-header .brand { margin:0 0 10px 6px; white-space:nowrap; }
+  body .site-header nav.site-links { gap:2px; }
+  body .site-header nav.site-links a { padding:9px 10px; white-space:nowrap; min-width:0; }
+  body .site-header nav.site-links .wide-label { overflow:hidden; text-overflow:ellipsis; }
+  body .site-header .profiles { gap:6px 14px; flex-wrap:wrap; padding:0 6px; white-space:nowrap; }
+
+  /* Theme and collapse side by side at the bottom */
+  .rail-actions { display:flex; gap:6px; align-items:stretch; }
+  body .site-header .rail-actions .appearance-toggle { flex:1; min-width:0; white-space:nowrap; overflow:hidden; gap:8px; }
   body .site-header .rail-toggle {
-    display:flex; align-items:center; gap:10px; min-height:40px; padding:8px 12px; margin:0;
-    border:1px solid var(--line); border-radius:6px; cursor:pointer;
-    color:var(--muted); font-size:.86rem; font-weight:560; user-select:none;
+    display:grid; place-items:center; flex:none; width:44px; min-height:44px; margin:0; padding:0;
+    border:1px solid var(--line); border-radius:6px; cursor:pointer; color:var(--muted);
   }
   body .site-header .rail-toggle:hover { color:var(--ink); background:var(--light); }
   .site-header:has(.rail-toggle-input:focus-visible) .rail-toggle { outline:2px solid var(--teal); outline-offset:2px; }
-  .rail-toggle svg { flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s ease; }
+  .rail-toggle svg { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s ease; }
+
+  /* Drag handle on the menu's right edge */
+  body .site-header .rail-resizer {
+    display:block; position:fixed; top:0; bottom:0; left:calc(var(--rail) - 4px); z-index:20;
+    width:8px; margin:0; padding:0; border:0; background:transparent; cursor:col-resize; touch-action:none;
+  }
+  .rail-resizer:is(:hover,:focus-visible), html.rail-resizing .rail-resizer { background:linear-gradient(90deg,transparent 3px,var(--teal) 3px,var(--teal) 5px,transparent 5px); outline:0; }
+  html.rail-resizing, html.rail-resizing * { cursor:col-resize !important; user-select:none; }
+  html:not(.rail-resizing) body, html:not(.rail-resizing) body .site-header { transition:padding-left .18s ease, width .18s ease; }
 
   /* Collapsed */
-  html:has(#rail-toggle:checked), html[data-rail=collapsed] { --rail:76px; }
-  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header { padding-inline:12px; }
-  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header :is(.brand > span,.wide-label,.profiles,.rail-collapse-label,.appearance-toggle > span:last-child) { display:none; }
-  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header .brand { margin:0 0 20px; align-self:center; }
-  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header nav.site-links a { justify-content:center; padding:11px 0; }
-  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header :is(.rail-toggle,.appearance-toggle) { justify-content:center; padding-inline:0; margin-top:auto; }
-  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header .appearance-toggle { margin-top:0; }
+  html:has(#rail-toggle:checked), html[data-rail=collapsed] { --rail:72px; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header { padding-inline:10px; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header :is(.brand > span,.wide-label,.profiles,.appearance-toggle > span:last-child) { display:none; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header .brand { margin:0 0 10px; align-self:center; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header nav.site-links a { justify-content:center; padding:10px 0; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) .rail-actions { flex-direction:column; margin-top:auto; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header .rail-toggle { width:auto; }
   :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) .rail-toggle svg { transform:rotate(180deg); }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) .rail-resizer { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   body, body .site-header, .rail-toggle svg { transition:none !important; }

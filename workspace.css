@@ -208,3 +208,12 @@ html[data-theme=dark] .lesson-figure {
 details[data-shelf="21"] .lesson-table td:first-child { white-space:normal; }
 details[data-shelf="21"] .lesson-table :is(td,th) { min-width:7.5em; }
 details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
+/* "เพิ่มล่าสุด" block under search, ใหม่ badge in the topic list, reading order under a topic title. */
+.ws-recent { margin-top:14px; padding:12px 14px; border:1px solid var(--line,#d5ded8); border-radius:8px; background:var(--surface,#fff); }
+.ws-recent h2 { margin:0 0 6px; font-size:.95rem; }
+.ws-recent ol { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.ws-recent a { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; padding:6px 8px; border-radius:6px; color:var(--teal,#09674e); font-weight:600; text-decoration:none; }
+.ws-recent a:hover, .ws-recent a:focus-visible { background:var(--light,#edf3ef); }
+.ws-recent small { color:var(--muted,#505d57); font-weight:400; }
+.ws-new { display:inline-block; margin-left:6px; padding:0 7px; border-radius:999px; background:var(--teal,#09674e); color:var(--on-action,#fff); font-size:.7rem; font-weight:700; line-height:1.6; vertical-align:1px; }
+.topic-order { margin:6px 0 4px; font-size:.9rem; color:var(--muted,#505d57); }

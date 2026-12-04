@@ -134,9 +134,40 @@
   .ws-topics > summary { font-size:.85rem; padding-block:10px; }
   .ws-topics > summary::after { content:"＋"; float:right; }
   .ws-topics[open] > summary::after { content:"−"; }
-  .ws-right { grid-template-columns:1fr; }
+  body.library .ws-right { display:none; } /* shortcuts are desktop-only */
   #main[data-mode=search] .ws-left { display:none; }
 }
 @media screen and (min-width:1000px) {
   .ws-topics > summary { pointer-events:none; }
 }
+
+/* Lesson diagrams: inline SVG that follows the page theme. */
+.lesson-figure { margin:20px 0; padding:12px 10px 8px; border:1px solid var(--line,#d5ded8); border-radius:8px; background:var(--surface,#fff);
+  --dg-n-bg:#f1efe8; --dg-n-st:#9c9a92; --dg-n-tx:#2c2c2a;
+  --dg-a-bg:#e1f5ee; --dg-a-st:#0f6e56; --dg-a-tx:#085041; --dg-a-sub:#0f6e56;
+  --dg-b-bg:#faece7; --dg-b-st:#993c1d; --dg-b-tx:#712b13; --dg-b-sub:#993c1d;
+  --dg-line:#5f5e5a; --dg-muted:#5f5e5a; --dg-hot:#ba7517; }
+html[data-theme=dark] .lesson-figure {
+  --dg-n-bg:#232627; --dg-n-st:#5f6566; --dg-n-tx:#eceeec;
+  --dg-a-bg:#0d3a2f; --dg-a-st:#5dcaa5; --dg-a-tx:#d4f5e8; --dg-a-sub:#9fe1cb;
+  --dg-b-bg:#47200f; --dg-b-st:#f0997b; --dg-b-tx:#fbe1d6; --dg-b-sub:#f5c4b3;
+  --dg-line:#a9b0ad; --dg-muted:#b1bab6; --dg-hot:#ef9f27; }
+.lesson-figure .fig-scroll { overflow-x:auto; }
+@media screen and (min-width:700px) { .answer .lesson-figure { margin-inline:-20px; } }
+.lesson-figure svg { display:block; width:100%; min-width:540px; height:auto; font-family:inherit; }
+.lesson-figure figcaption { margin-top:8px; font-size:.88rem; color:var(--muted,#505d57); line-height:1.6; }
+.lesson-figure .n { fill:var(--dg-n-bg); stroke:var(--dg-n-st); stroke-width:.8; }
+.lesson-figure .a { fill:var(--dg-a-bg); stroke:var(--dg-a-st); stroke-width:.8; }
+.lesson-figure .b { fill:var(--dg-b-bg); stroke:var(--dg-b-st); stroke-width:.8; }
+.lesson-figure .frame { fill:none; stroke:var(--dg-n-st); stroke-width:.8; stroke-dasharray:5 4; }
+.lesson-figure text { font-size:14px; fill:var(--dg-n-tx); }
+.lesson-figure .th { font-weight:600; }
+.lesson-figure .ts { font-size:12px; fill:var(--dg-muted); }
+.lesson-figure .ta { fill:var(--dg-a-tx); } .lesson-figure .tas { fill:var(--dg-a-sub); font-size:12px; }
+.lesson-figure .tb { fill:var(--dg-b-tx); } .lesson-figure .tbs { fill:var(--dg-b-sub); font-size:12px; }
+.lesson-figure .arr { stroke:var(--dg-line); stroke-width:1.4; fill:none; }
+.lesson-figure .arr-b { stroke:var(--dg-b-st); stroke-width:1.4; fill:none; stroke-dasharray:5 4; }
+.lesson-figure .thin { stroke:var(--dg-line); stroke-width:.7; fill:none; }
+.lesson-figure .hot { stroke:var(--dg-hot); fill:none; stroke-linecap:round; }
+.lesson-figure .head { fill:none; stroke:var(--dg-line); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+.lesson-figure .head-b { fill:none; stroke:var(--dg-b-st); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }

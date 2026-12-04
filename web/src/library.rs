@@ -173,13 +173,13 @@ pub fn render(query: Option<&str>) -> String {
         (
             "Courses & interview prep",
             "graduation",
-            vec![17, 14, 15, 16, 18, 19, 20],
+            vec![17, 14, 15, 16, 21, 18, 19, 20],
         ),
         ("Programming essentials", "platform", (0..7).collect()),
         (
             "Systems & delivery",
             "server",
-            (7..14).chain(21..categories.len()).collect(),
+            (7..14).chain(22..categories.len()).collect(),
         ),
     ] {
         let links: String = indices

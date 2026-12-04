@@ -97,11 +97,17 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
     } else {
         "Skip to content"
     };
+    // Only Workspace runs code: its search is Rust compiled to WebAssembly.
+    let scripts = if page == "workspace" {
+        "'self' 'wasm-unsafe-eval'"
+    } else {
+        "'none'"
+    };
     format!(
         r##"<!doctype html>
 <html lang="{lang}" data-theme="{theme}">
 <head>
-<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src {scripts}; object-src 'none'; base-uri 'none'">
 {head}
 <link rel="manifest" href="/assets/pwa/app.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/pwa/wr-apple-180.png">
@@ -169,7 +175,33 @@ fn outputs() -> Vec<(String, String)> {
         }
         files.push((format!("assets/video/{stem}.vtt"), vtt));
     }
+    files.push(("assets/search/index.txt".into(), library::search_index()));
     files
+}
+
+/// Compile `web/search` (Rust) to WebAssembly for the Workspace search box.
+fn build_search() -> std::io::Result<()> {
+    let manifest = "web/search/Cargo.toml";
+    let status = std::process::Command::new(env!("CARGO"))
+        .args([
+            "build",
+            "--locked",
+            "--release",
+            "--target",
+            "wasm32-unknown-unknown",
+        ])
+        .args(["--manifest-path", manifest])
+        .status()?;
+    assert!(
+        status.success(),
+        "wasm build failed: rustup target add wasm32-unknown-unknown"
+    );
+    fs::create_dir_all("assets/search")?;
+    fs::copy(
+        "web/search/target/wasm32-unknown-unknown/release/workspace_search.wasm",
+        "assets/search/search.wasm",
+    )?;
+    Ok(())
 }
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
@@ -186,8 +218,16 @@ async fn main() -> std::io::Result<()> {
     )?;
     match command.as_str() {
         "export" | "check" => {
+            if command == "export" {
+                build_search()?;
+                fs::create_dir_all("assets/search")?;
+            }
             for (path, html) in outputs() {
-                assert!(!html.to_lowercase().contains("<script"), "script in {path}");
+                let scripted = html.to_lowercase().contains("<script");
+                assert!(
+                    !scripted || path.starts_with("workspace"),
+                    "script in {path}"
+                );
                 if command == "check" {
                     assert!(
                         fs::read_to_string(&path)?.replace("\r\n", "\n") == html,

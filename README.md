@@ -8,11 +8,12 @@
 
 ## เว็บนี้ใช้ Rust อย่างไร
 
-โค้ดแอปเขียนด้วย Rust ส่วนที่เบราว์เซอร์ได้รับคือ HTML, CSS, ภาพ, PDF, วิดีโอ และซับ WebVTT ทุกหน้ากำหนด `script-src 'none'` ไม่มี JavaScript, hydration หรือ Wasm ฝั่งผู้เข้าชม
+โค้ดแอปเขียนด้วย Rust ส่วนที่เบราว์เซอร์ได้รับคือ HTML, CSS, ภาพ, PDF, วิดีโอ และซับ WebVTT ทุกหน้ากำหนด `script-src 'none'` ยกเว้น Workspace ที่รันช่องค้นหาซึ่งเขียนด้วย Rust แล้วคอมไพล์เป็น WebAssembly
 
 - **Leptos** สร้าง HTML จาก component `Header` และฟอร์มค้นหา ผ่าน `view!` และ `.to_html()` ส่วนเนื้อหาอื่นใช้เทมเพลต HTML กับฟังก์ชัน Rust
 - **Axum** รับ HTTP request บนเครื่อง เช่น `GET /workspace.html?q=WebFlux` แล้วส่ง HTML ที่กรองแล้วกลับไป
-- **GitHub Pages** เสิร์ฟไฟล์ที่คำสั่ง `export` สร้างล่วงหน้า Rust สร้างดัชนีชื่อบทสองภาษาและคำสำคัญให้เบราว์เซอร์แนะนำผ่าน HTML `datalist` โดยเก็บคำค้นไว้ในเครื่อง
+- **WebAssembly** `web/search` คือ crate Rust ที่ค้นหาบทเรียนในเบราว์เซอร์ `export` คอมไพล์เป็น `assets/search/search.wasm` และสร้างดัชนี `assets/search/index.txt`
+- **GitHub Pages** เสิร์ฟไฟล์ที่คำสั่ง `export` สร้างล่วงหน้า
 
 ## เริ่มบน Windows
 
@@ -71,20 +72,26 @@ fn filename(slug: &str, light: bool) -> String {
 ## วิธีใช้บน GitHub Pages
 
 - เมนูเปิดเอกสารในแท็บเดิม หน้าเริ่มต้นเป็น Dark mode ส่วน Light mode ใช้ URL ที่ลงท้ายด้วย `-light.html` และตามไปกับลิงก์ในเว็บ บันทึก URL นี้ไว้เพื่อเปิดธีมสว่างครั้งต่อไป การสลับธีมเปิดหน้าใหม่และอาจรีเซ็ตตำแหน่ง
-- Workspace ใช้ [หมวด Go](https://wariddon.github.io/workspace.html#shelf-14) หรือเปิด [บท Rust](https://wariddon.github.io/workspace.html#rust-start) โดยตรง พิมพ์ชื่อหรือคำสำคัญ เช่น `แพตช์` หรือ `flatMap` แล้วดูรหัสในรายการแนะนำ ตัวอย่างบท Kotlin WebFlux แสดง `Q08` ให้เลือกหมวดที่มีตัวอักษร `Q` ใน Topics แล้วเลือกบท `Q08` เพื่อเปิดบท กด Clear เพื่อเริ่มใหม่
+- Workspace ใช้ [หมวด Go](https://wariddon.github.io/workspace.html#shelf-14) หรือเปิด [บท Rust](https://wariddon.github.io/workspace.html#rust-start) โดยตรง พิมพ์ชื่อหรือคำสำคัญ เช่น `แพตช์` หรือ `flatMap` ในช่องค้นหาเพื่อกรองบทเรียนทันที
 - [ชุด 7 สไลด์](https://wariddon.github.io/presentation-short.html) และ [ชุด 26 สไลด์](https://wariddon.github.io/presentation.html#slide=7) ใช้ลูกศรบนหน้าเว็บ, All slides, Zoom และ Present กด F11 บนเดสก์ท็อปเพื่อเต็มจอ
 - [คลิป 45 วินาที](https://wariddon.github.io/video-short.html) และ [คลิปเต็ม](https://wariddon.github.io/video.html) ใช้ตัวเล่นกับเมนูซับของเบราว์เซอร์ เลือกช่วงแล้วแชร์ URL เช่น [SCB](https://wariddon.github.io/video-short-scb.html) การเลือกบทเปิดหน้าใหม่ที่เวลาเริ่มของบท
 - ใช้เส้นทางด้านบนแทนพารามิเตอร์เดิม เช่น `?cut=short`, `?deck=short`, `?shelf=14`, `?q=` และ `?t=` บนเว็บสาธารณะ
 
-## ดัชนีค้นหาบน GitHub Pages
+## ค้นหาบน GitHub Pages
 
-`static_search` ใน `web/src/library.rs` อ่านชื่อไทยและอังกฤษจาก summary และคำสำคัญจาก `data-terms` ของแต่ละบทใน `web/content/library.json` ตอน export แล้วสร้างรายการแนะนำกับลิงก์รหัสบทใน HTML ทั้งสองธีม รหัสมาจากลำดับหมวดและลำดับบท ใช้ลิงก์ในบทเมื่อแชร์ เพราะรหัสอาจเปลี่ยนถ้าจัดลำดับใหม่
+พิมพ์ในช่องค้นหาของ Workspace แล้วรายการจะกรองทันที ค้นได้ทั้งชื่อบทภาษาอังกฤษ ภาษาไทย คำสำคัญ และเนื้อหาในบท เช่น `Kafka`, `WebFlux` หรือ `แพตช์` ทุกคำที่พิมพ์ต้องอยู่ในบทเดียวกัน URL จะเก็บคำค้นเป็น `?q=` จึงแชร์ผลค้นหาได้ ลบข้อความเพื่อกลับไปหน้าหมวด
 
-เบราว์เซอร์เป็นผู้กรองรายการแนะนำ วิธีจับคำและจำนวนรายการที่แสดงอาจต่างกัน ถ้ารายการไม่ขึ้น ให้เลือก Categories ด้านล่าง ส่วนการค้นในเนื้อหาทั้งบททำได้บน Axum
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `web/search/src/lib.rs` | ตรรกะค้นหาและจัดอันดับ (Rust → `wasm32-unknown-unknown`) |
+| `web/src/library.rs` → `search_index` | สร้าง `assets/search/index.txt` จาก `library.json` ตอน export |
+| `assets/search/search.js` | ตัวเชื่อมสั้น ๆ ที่โหลด Wasm แล้วซ่อนหรือแสดงบท |
+
+ครั้งแรกให้ติดตั้ง target ด้วย `rustup target add wasm32-unknown-unknown` ทดสอบตรรกะค้นหาด้วย `cargo test --manifest-path web/search/Cargo.toml`
 
 ## ตรวจหลังแก้
 
-ปิด JavaScript ในเบราว์เซอร์แล้วรีโหลด ตรวจเมนู ลิงก์ PDF ทั้งสองภาษา สไลด์ Zoom, ซับ และลิงก์บทเรียน ทดสอบฉบับ static ด้วย HTTP server ที่ราก repository เช่น `python -m http.server 8000 --bind 127.0.0.1` ถ้ามี Python ติดตั้งไว้
+ตรวจเมนู ลิงก์ PDF ทั้งสองภาษา สไลด์ Zoom, ซับ และลิงก์บทเรียน ทดสอบฉบับ static ด้วย HTTP server ที่ราก repository เช่น `python -m http.server 8000 --bind 127.0.0.1` ถ้ามี Python ติดตั้งไว้
 
 [Leptos](https://docs.rs/leptos/) · [Axum](https://docs.rs/axum/) · [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [เครดิตเสียงและภาพ](assets/video/VOICE-CREDITS.md)
 

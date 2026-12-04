@@ -39,95 +39,129 @@ fn downloads(html: &str) -> String {
     result.push_str(rest);
     result
 }
-// A datalist can suggest text but cannot navigate. The matching links use
-// the same shelf letter and lesson number as the topic directory.
-fn static_search(library: &Library) -> String {
-    let mut options = String::new();
-    for i in 0..library.shelves.len() {
-        let letter = char::from(b'A' + u8::try_from(i).unwrap());
-        for (j, lesson) in library
-            .lessons
-            .iter()
-            .filter(|row| row.shelf == i)
-            .enumerate()
-        {
-            let field = |begin: &str, end: char| {
-                let raw = lesson
-                    .html
-                    .split_once(begin)
-                    .unwrap()
-                    .1
-                    .split_once(end)
-                    .unwrap()
-                    .0;
-                let decoded = html_escape::decode_html_entities(raw);
-                html_escape::encode_double_quoted_attribute(&decoded).into_owned()
-            };
-            let en = field(r#"<strong lang="en">"#, '<');
-            let th = field(r#"<span class="lesson-subtitle" lang="th">"#, '<');
-            let terms = field("data-terms=\"", '"');
-            let code = format!("{letter}{:02}", j + 1);
-            options.push_str(&format!(r#"<option value="{code} · {en} · {th} · {terms} [{code}]" label="{code} · {th} · {en}"></option>"#));
+
+/// Text between `begin` and the next `end`, with HTML entities decoded.
+fn field(html: &str, begin: &str, end: char) -> String {
+    let raw = html
+        .split_once(begin)
+        .map_or("", |(_, rest)| rest.split_once(end).map_or("", |x| x.0));
+    html_escape::decode_html_entities(raw).into_owned()
+}
+
+/// Visible text of an HTML fragment on one lowercase line.
+fn plain(html: &str) -> String {
+    let mut text = String::with_capacity(html.len());
+    let mut in_tag = false;
+    for c in html.chars() {
+        match c {
+            '<' => {
+                in_tag = true;
+                text.push(' ');
+            }
+            '>' if in_tag => in_tag = false,
+            _ if !in_tag => text.push(c),
+            _ => {}
         }
     }
-    format!(
-        r#"<form class="lesson-lookup" role="search" method="dialog">
-    <div class="lookup-input"><input type="search" list="lesson-index" placeholder="Search lessons · ค้นหาบทเรียน" aria-label="Search lessons in Thai or English" aria-describedby="lookup-help" autocomplete="off"><button type="reset">Clear</button></div>
-    <datalist id="lesson-index">{options}</datalist>
-    <div class="lookup-results"><p id="lookup-help">For Q08, choose topic Q, then lesson Q08. <span lang="th">เช่น Q08 เลือกหมวด Q แล้วเปิดบท Q08</span></p></div></form>"#
-    )
+    let decoded = html_escape::decode_html_entities(&text);
+    decoded
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
+}
+
+/// Lessons in page order: topic by topic, then lesson order inside a topic.
+fn ordered(library: &Library) -> impl Iterator<Item = (usize, usize, &Lesson)> {
+    (0..library.shelves.len()).flat_map(move |i| {
+        library
+            .lessons
+            .iter()
+            .filter(move |row| row.shelf == i)
+            .enumerate()
+            .map(move |(j, lesson)| (i, j, lesson))
+    })
+}
+
+/// `assets/search/index.txt`, read by the Rust/Wasm search in the browser.
+/// One line per lesson: `id \t title, topic and keywords \t lesson text`.
+pub fn search_index() -> String {
+    let library = &*LIBRARY;
+    let mut index = String::new();
+    for (i, _, lesson) in ordered(library) {
+        let en = field(&lesson.html, r#"<strong lang="en">"#, '<');
+        let th = field(
+            &lesson.html,
+            r#"<span class="lesson-subtitle" lang="th">"#,
+            '<',
+        );
+        let terms = field(&lesson.html, "data-terms=\"", '"');
+        let head = format!("{en} {th} {terms} {}", library.shelves[i]);
+        let head = head.split_whitespace().collect::<Vec<_>>().join(" ");
+        index.push_str(&format!(
+            "{}\t{}\t{}\n",
+            lesson.id,
+            head.to_lowercase(),
+            plain(&lesson.html)
+        ));
+    }
+    index
+}
+
+fn search_form(query: &str, total: usize) -> String {
+    let placeholder = format!("Search {total} lessons by title, keyword or technology");
+    view! {
+        <form class="lesson-search" role="search" method="get" action="workspace.html">
+            <label class="visually-hidden" for="lesson-search">"Search lessons"</label>
+            <div class="lesson-search-field">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M15.3 15.3 20 20"/></svg>
+                <input id="lesson-search" type="search" name="q" value=query.to_string() placeholder=placeholder
+                    autocomplete="off" spellcheck="false" aria-describedby="search-status"/>
+                <button type="submit">"Search"</button>
+            </div>
+            <p id="search-status" class="search-status" role="status" aria-live="polite">
+                "Search in English or Thai, for example "<kbd>"Kafka"</kbd>", "<kbd>"WebFlux"</kbd>" or "<kbd>"แพตช์"</kbd>"."
+            </p>
+        </form>
+    }
+    .to_html()
 }
 
 pub fn render(query: Option<&str>) -> String {
     let library = &*LIBRARY;
     let needle = query.unwrap_or("").trim().to_lowercase();
-    let search=match query {
-        Some(q)=>view!{<form class="workspace-search" method="get" action="workspace.html">
-            <input type="search" name="q" value=q.to_string() aria-label="Search lessons" placeholder="Search lessons"/>
-            <button type="submit">"Search"</button></form>}.to_html(),
-        None=>static_search(library),
-    };
+    let search = search_form(query.unwrap_or(""), library.lessons.len());
     let mut categories = vec![String::new(); library.shelves.len()];
     let mut groups = String::new();
+    let mut lessons = vec![String::new(); library.shelves.len()];
+    let mut counts = vec![0; library.shelves.len()];
+    for (i, j, lesson) in ordered(library) {
+        if !needle.is_empty() {
+            let haystack = html_escape::decode_html_entities(&lesson.html).to_lowercase();
+            if !needle
+                .split_whitespace()
+                .all(|term| haystack.contains(term))
+            {
+                continue;
+            }
+        }
+        assert!(lesson.html.contains(&format!("id=\"{}\"", lesson.id)));
+        let summary = format!(r#"<summary><b class="lesson-number">{:02}</b>"#, j + 1);
+        lessons[i].push_str(&downloads(&lesson.html).replacen("<summary>", &summary, 1));
+        lessons[i].push('\n');
+        counts[i] += 1;
+    }
     let mut total = 0;
     for (i, title) in library.shelves.iter().enumerate() {
-        let title = html_escape::encode_text(title);
-        let mut count = 0;
-        let mut lessons = String::new();
-        let letter = char::from(b'A' + u8::try_from(i).unwrap());
-        for (j, lesson) in library
-            .lessons
-            .iter()
-            .filter(|row| row.shelf == i)
-            .enumerate()
-        {
-            if !needle.is_empty() {
-                let haystack = html_escape::decode_html_entities(&lesson.html).to_lowercase();
-                if !needle
-                    .split_whitespace()
-                    .all(|term| haystack.contains(term))
-                {
-                    continue;
-                }
-            }
-            assert!(lesson.html.contains(&format!("id=\"{}\"", lesson.id)));
-
-            let summary = format!(
-                r#"<summary><b class="lesson-number"><span class="lookup-letter">{letter}</span>{:02}</b>"#,
-                j + 1
-            );
-            lessons.push_str(&downloads(&lesson.html).replacen("<summary>", &summary, 1));
-            lessons.push('\n');
-            count += 1;
-        }
+        let count = counts[i];
         if count == 0 {
             continue;
         }
+        let title = html_escape::encode_text(title);
         total += count;
-        categories[i] = format!(
-            r##"<a href="#shelf-{i}"><b class="lookup-letter">{letter}</b><span>{title}</span><small>{count}</small></a>"##
-        );
-        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><a href="#catalog">← Topics</a><h2>{title}</h2><small>{count}</small></header>{lessons}</section>"##));
+        categories[i] =
+            format!(r##"<a href="#shelf-{i}"><span>{title}</span><small>{count}</small></a>"##);
+        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><a href="#catalog">← All topics</a><h2>{title}</h2><small data-total="{count}">{count}</small></header>{}</section>"##, lessons[i]));
     }
     let mut directory = String::new();
     for (name, icon, indices) in [
@@ -149,7 +183,7 @@ pub fn render(query: Option<&str>) -> String {
             .map(String::as_str)
             .collect();
         if !links.is_empty() {
-            directory.push_str(&format!(r#"<section id="topics-{icon}"><h2><svg aria-hidden="true" width="23" height="23"><use href="assets/work-icons.svg#{icon}"></use></svg>{name}</h2>{links}</section>"#));
+            directory.push_str(&format!(r#"<section id="topics-{icon}"><h2><svg aria-hidden="true" width="20" height="20"><use href="assets/work-icons.svg#{icon}"></use></svg>{name}</h2>{links}</section>"#));
         }
     }
     let mut rail = library.rail.clone();
@@ -157,26 +191,32 @@ pub fn render(query: Option<&str>) -> String {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
         rail = rail.replace("href=\"#", "href=\"workspace.html#");
     }
+    groups.push_str(r#"<p class="no-results" id="no-results" hidden>No lessons match this search. Try fewer or shorter words, or browse the topics.</p>"#);
     if total == 0 {
-        groups.push_str("<p>No matching lessons. Try a shorter search.</p>");
+        groups = groups.replace(" hidden>", ">");
     }
     let mode = if needle.is_empty() {
         "browse"
     } else {
         "search-results"
     };
+    let topics = categories.iter().filter(|c| !c.is_empty()).count();
     format!(
-        r##"<main id="main" class="{mode}"><div id="catalog"><section class="workspace-bar"><div class="workspace-bar-inner"><h1 id="workspace-heading">Workspace</h1>{search}</div></section>
-    <div class="topic-title"><h2>Topics</h2><a href="#all">All {total} lessons →</a></div>
+        r##"<main id="main" class="{mode}"><div id="catalog"><section class="workspace-bar"><div class="workspace-bar-inner">
+    <div class="workspace-title"><p class="workspace-eyebrow">Engineering notes</p><h1 id="workspace-heading">Workspace</h1>
+    <p class="workspace-summary">{total} lessons across {topics} topics on programming, systems, delivery and interview preparation. Lesson titles are in English; lesson content is in Thai.</p></div>
+    {search}</div></section>
+    <div class="topic-title"><h2>Browse by topic</h2><a href="#all">View all {total} lessons →</a></div>
     <div role="navigation" class="topic-jumps" aria-label="Jump to topic group">
-    <a href="#topics-graduation">Courses <b class="lookup-letter">O–U</b></a>
-    <a href="#topics-platform">Essentials <b class="lookup-letter">A–G</b></a>
-    <a href="#topics-server">Systems <b class="lookup-letter">H–N</b></a></div>
+    <a href="#topics-graduation">Courses</a>
+    <a href="#topics-platform">Essentials</a>
+    <a href="#topics-server">Systems</a></div>
     <div class="topic-grid">{directory}</div>
-    <h2 class="direct-title">Quick access</h2><div class="quick-lessons" aria-label="Lesson shortcuts">
-    <a href="workspace.html#interview-live">Live coding</a><a href="workspace.html#rust-first-program">Rust</a>
-    <a href="workspace.html#kotlin-webflux-mono">WebFlux</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
-    <a href="workspace.html#security-patch-rollout">Security patches</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare</a></div>
-    {rail}</div><div class="results" id="all">{groups}</div></main>"##
+    <div class="workspace-extras"><section class="featured" aria-labelledby="featured-heading"><h2 class="direct-title" id="featured-heading">Featured lessons</h2><div class="quick-lessons">
+    <a href="workspace.html#interview-live">Live coding interview</a><a href="workspace.html#rust-first-program">Rust: first program</a>
+    <a href="workspace.html#kotlin-webflux-mono">Kotlin WebFlux: Mono</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
+    <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a></div></section>
+    {rail}</div></div><div class="results" id="all">{groups}</div></main>
+<script type="module" src="assets/search/search.js"></script>"##
     )
 }

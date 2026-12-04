@@ -1,7 +1,6 @@
 pub const FULL: &[&str] = &[
     "Wariddon Rattanamalee",
-    "Professional Profile",
-    "Technical Skills",
+    "Professional Profile and Technical Skills",
     "Professional Experience",
     "Thai Insurance PCL",
     "CAT Telecom",

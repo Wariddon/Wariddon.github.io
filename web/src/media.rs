@@ -11,10 +11,10 @@ pub fn slides(short: bool) -> String {
     let mut overview = String::new();
     for (i, title) in titles.iter().enumerate() {
         let n = i + 1;
-        let revision = if !short && matches!(n, 11 | 25..=27) {
-            "ai26"
-        } else {
+        let revision = if short {
             "20261202-auth"
+        } else {
+            "20261204-26"
         };
         let src = format!("assets/{dir}/slide-{n:02}.png?v={revision}");
         let title = encode_text(title);
@@ -40,13 +40,19 @@ pub fn slides(short: bool) -> String {
         overview.push_str(&format!(r##"<a href="#slide={n}"><img loading="lazy" width="1280" height="720" src="{src}" alt="">{n}. {title}</a>"##));
     }
     let short_active = if short { "aria-current=page" } else { "" };
+    let powerpoint = if short {
+        ""
+    } else {
+        r#"<a download href="assets/Wariddon_Rattanamalee_Presentation.pptx">Download PowerPoint</a>"#
+    };
+    let pdf_revision = if short { "" } else { "?v=20261204-26" };
     let full_count = FULL.len();
     let full_active = if short { "" } else { "aria-current=page" };
     format!(
         r##"<main class="wrap native-deck" id="main"><div role="navigation" class="tools" aria-label="Slide decks">
 <h1>Interview presentation</h1><a {short_active} href="presentation-short.html">Short · 7</a>
 <a {full_active} href="presentation.html">Full · {full_count}</a><a href="#overview">All slides</a>
-<a download href="assets/Wariddon_Rattanamalee_Presentation{pdf}.pdf">Download PDF</a>
+<a download href="assets/Wariddon_Rattanamalee_Presentation{pdf}.pdf{pdf_revision}">Download PDF</a>{powerpoint}
 <label><input type="checkbox" id="present"> Present</label></div>
 <div class="sheets">{sections}</div><section id="overview"><h2>All slides</h2><div class="previews">{overview}</div></section></main>"##
     )

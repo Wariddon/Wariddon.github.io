@@ -72,7 +72,7 @@ fn filename(slug: &str, light: bool) -> String {
 
 - เมนูเปิดเอกสารในแท็บเดิม หน้าเริ่มต้นเป็น Dark mode ส่วน Light mode ใช้ URL ที่ลงท้ายด้วย `-light.html` และตามไปกับลิงก์ในเว็บ บันทึก URL นี้ไว้เพื่อเปิดธีมสว่างครั้งต่อไป การสลับธีมเปิดหน้าใหม่และอาจรีเซ็ตตำแหน่ง
 - Workspace ใช้ [หมวด Go](https://wariddon.github.io/workspace.html#shelf-14) หรือเปิด [บท Rust](https://wariddon.github.io/workspace.html#rust-start) โดยตรง พิมพ์ชื่อหรือคำสำคัญ เช่น `แพตช์` หรือ `flatMap` แล้วดูรหัสในรายการแนะนำ ตัวอย่างบท Kotlin WebFlux แสดง `Q08` ให้เลือกหมวดที่มีตัวอักษร `Q` ใน Topics แล้วเลือกบท `Q08` เพื่อเปิดบท กด Clear เพื่อเริ่มใหม่
-- [ชุด 7 สไลด์](https://wariddon.github.io/presentation-short.html) และ [ชุด 27 สไลด์](https://wariddon.github.io/presentation.html#slide=8) ใช้ลูกศรบนหน้าเว็บ, All slides, Zoom และ Present กด F11 บนเดสก์ท็อปเพื่อเต็มจอ
+- [ชุด 7 สไลด์](https://wariddon.github.io/presentation-short.html) และ [ชุด 26 สไลด์](https://wariddon.github.io/presentation.html#slide=7) ใช้ลูกศรบนหน้าเว็บ, All slides, Zoom และ Present กด F11 บนเดสก์ท็อปเพื่อเต็มจอ
 - [คลิป 45 วินาที](https://wariddon.github.io/video-short.html) และ [คลิปเต็ม](https://wariddon.github.io/video.html) ใช้ตัวเล่นกับเมนูซับของเบราว์เซอร์ เลือกช่วงแล้วแชร์ URL เช่น [SCB](https://wariddon.github.io/video-short-scb.html) การเลือกบทเปิดหน้าใหม่ที่เวลาเริ่มของบท
 - ใช้เส้นทางด้านบนแทนพารามิเตอร์เดิม เช่น `?cut=short`, `?deck=short`, `?shelf=14`, `?q=` และ `?t=` บนเว็บสาธารณะ
 

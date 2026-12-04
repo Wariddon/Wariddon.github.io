@@ -226,7 +226,8 @@ pub fn render(query: Option<&str>) -> String {
     <section class="featured" aria-labelledby="featured-heading"><h2 id="featured-heading">Featured lessons</h2><nav class="ws-featured">
     <a href="workspace.html#interview-live">Live coding interview</a><a href="workspace.html#rust-first-program">Rust: first program</a>
     <a href="workspace.html#kotlin-webflux-mono">Kotlin WebFlux: Mono</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
-    <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a></nav></section>
+    <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a>
+    <a href="workspace.html#jvm-inside">JVM internals &amp; GC</a><a href="workspace.html#jvm-interview-summary">JVM interview cheat sheet</a></nav></section>
     {rail}
   </aside>
 </main>

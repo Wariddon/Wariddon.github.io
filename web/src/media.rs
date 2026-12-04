@@ -11,11 +11,7 @@ pub fn slides(short: bool) -> String {
     let mut overview = String::new();
     for (i, title) in titles.iter().enumerate() {
         let n = i + 1;
-        let revision = if short {
-            "20261202-auth"
-        } else {
-            "20261204-26"
-        };
+        let revision = if short { "20261202-auth" } else { "940784c484" };
         let src = format!("assets/{dir}/slide-{n:02}.png?v={revision}");
         let title = encode_text(title);
         let prev = if i == 0 {
@@ -43,9 +39,9 @@ pub fn slides(short: bool) -> String {
     let powerpoint = if short {
         ""
     } else {
-        r#"<a download href="assets/Wariddon_Rattanamalee_Presentation.pptx">Download PowerPoint</a>"#
+        r#"<a download href="assets/Wariddon_Rattanamalee_Presentation.pptx?v=9f3db3c9aa">Download PowerPoint</a>"#
     };
-    let pdf_revision = if short { "" } else { "?v=20261204-26" };
+    let pdf_revision = if short { "" } else { "?v=940784c484" };
     let full_count = FULL.len();
     let full_active = if short { "" } else { "aria-current=page" };
     format!(

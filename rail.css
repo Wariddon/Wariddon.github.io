@@ -1,0 +1,30 @@
+/* Collapsible desktop side menu. Checked = collapsed to icons. */
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.rail-toggle-input { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+.rail-toggle { display:none; }
+
+@media screen and (min-width:1000px) {
+  html { transition:none; }
+  body, body .site-header { transition:padding-left .18s ease, width .18s ease; }
+  body .site-header .rail-toggle {
+    display:flex; align-items:center; gap:10px; min-height:40px; padding:8px 12px; margin:0;
+    border:1px solid var(--line); border-radius:6px; cursor:pointer;
+    color:var(--muted); font-size:.86rem; font-weight:560; user-select:none;
+  }
+  body .site-header .rail-toggle:hover { color:var(--ink); background:var(--light); }
+  .site-header:has(.rail-toggle-input:focus-visible) .rail-toggle { outline:2px solid var(--teal); outline-offset:2px; }
+  .rail-toggle svg { flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s ease; }
+
+  /* Collapsed */
+  html:has(#rail-toggle:checked), html[data-rail=collapsed] { --rail:76px; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header { padding-inline:12px; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header :is(.brand > span,.wide-label,.profiles,.rail-collapse-label,.appearance-toggle > span:last-child) { display:none; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header .brand { margin:0 0 20px; align-self:center; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header nav.site-links a { justify-content:center; padding:11px 0; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header :is(.rail-toggle,.appearance-toggle) { justify-content:center; padding-inline:0; margin-top:auto; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) body .site-header .appearance-toggle { margin-top:0; }
+  :is(html:has(#rail-toggle:checked), html[data-rail=collapsed]) .rail-toggle svg { transform:rotate(180deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  body, body .site-header, .rail-toggle svg { transition:none !important; }
+}

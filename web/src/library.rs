@@ -215,21 +215,21 @@ pub fn render(query: Option<&str>) -> String {
     <p class="workspace-summary">{total} lessons across {topics} topics on programming, systems, delivery and interview preparation. Lesson titles are in English; lesson content is in Thai.</p>
     {search}
   </header>
-  <aside class="ws-block ws-left" aria-label="Topics">
+  <aside class="ws-block ws-left" aria-label="Topics"><div class="ws-scroll">
     <details class="ws-topics" open><summary>Topics</summary>
       <a class="ws-all" href="#all"><span>All lessons</span><small>{total}</small></a>
       {directory}
-    </details>
+    </details></div><button type="button" class="ws-resizer" data-side="left" aria-label="Resize or collapse topics" title="Drag to resize · click to collapse or expand"><span aria-hidden="true"></span></button>
   </aside>
   <div class="results ws-center" id="all">{groups}</div>
-  <aside class="ws-block ws-right" aria-label="Shortcuts">
+  <aside class="ws-block ws-right" aria-label="Shortcuts"><button type="button" class="ws-resizer" data-side="right" aria-label="Resize or collapse shortcuts" title="Drag to resize · click to collapse or expand"><span aria-hidden="true"></span></button><div class="ws-scroll">
     <section class="featured" aria-labelledby="featured-heading"><h2 id="featured-heading">Featured lessons</h2><nav class="ws-featured">
     <a href="workspace.html#interview-live">Live coding interview</a><a href="workspace.html#rust-first-program">Rust: first program</a>
     <a href="workspace.html#kotlin-webflux-mono">Kotlin WebFlux: Mono</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
     <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a>
     <a href="workspace.html#jvm-inside">JVM internals &amp; GC</a><a href="workspace.html#jvm-interview-summary">JVM interview cheat sheet</a></nav></section>
     {rail}
-  </aside>
+  </div></aside>
 </main>
 <script type="module" src="assets/search/search.js?v=3"></script>"##
     )

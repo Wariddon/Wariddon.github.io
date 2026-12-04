@@ -233,9 +233,12 @@ async fn main() -> std::io::Result<()> {
                 fs::create_dir_all("assets/search")?;
             }
             for (path, html) in outputs() {
-                // Only the two known same-origin scripts may appear.
+                // Only the known same-origin scripts may appear.
                 let lower = html.to_lowercase();
                 let allowed = lower.matches("<script src=\"assets/rail.js").count()
+                    + lower
+                        .matches("<script src=\"assets/workspace-layout.js")
+                        .count()
                     + lower
                         .matches("<script type=\"module\" src=\"assets/search/search.js")
                         .count();

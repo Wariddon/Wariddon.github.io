@@ -198,3 +198,13 @@ html[data-theme=dark] .lesson-figure {
 .lesson-figure .hot { stroke:var(--dg-hot); fill:none; stroke-linecap:round; }
 .lesson-figure .head { fill:none; stroke:var(--dg-line); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
 .lesson-figure .head-b { fill:none; stroke:var(--dg-b-st); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+/* Phones: long inline code wraps, figures use the full width and say they scroll. */
+.answer :is(p,li) code { overflow-wrap:anywhere; }
+@media screen and (max-width:699px) {
+  .answer .lesson-figure { margin-inline:-24px; border-inline:0; border-radius:0; padding-inline:6px; }
+  .lesson-figure figcaption::before { content:"ปัดซ้าย–ขวาเพื่อดูรูปทั้งหมด · "; color:var(--teal,#09674e); font-weight:600; }
+}
+/* JVM topic tables: wrap the first column so answers keep a readable width. */
+details[data-shelf="21"] .lesson-table td:first-child { white-space:normal; }
+details[data-shelf="21"] .lesson-table :is(td,th) { min-width:7.5em; }
+details[data-shelf="21"] .answer > details.solution { margin:8px 0; }

@@ -39,8 +39,7 @@ function ready() {
 }
 
 function browse() {
-  main.classList.add("browse");
-  main.classList.remove("search-results");
+  main.dataset.mode = "browse";
   document.querySelectorAll("#all details.entry[hidden]").forEach((el) => (el.hidden = false));
   groups.forEach((g) => {
     g.hidden = false;
@@ -65,8 +64,7 @@ async function show(query) {
   const { rust, pass, lessons } = search;
   const count = rust.search(...pass(q));
   const hits = new Set(new Uint32Array(rust.memory.buffer, rust.results(), count));
-  main.classList.remove("browse");
-  main.classList.add("search-results");
+  main.dataset.mode = "search";
   lessons.forEach((el, i) => el && (el.hidden = !hits.has(i)));
   groups.forEach((g) => {
     const visible = g.querySelectorAll(":scope > details.entry:not([hidden])").length;
@@ -99,6 +97,10 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   update();
 });
+
+// On phones the topic list starts folded so lessons are visible first.
+const topics = document.querySelector(".ws-topics");
+if (topics && matchMedia("(max-width: 999px)").matches) topics.open = false;
 
 const initial = new URLSearchParams(location.search).get("q");
 if (initial) input.value = initial;

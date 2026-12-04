@@ -152,6 +152,7 @@ pub fn render(query: Option<&str>) -> String {
         counts[i] += 1;
     }
     let mut total = 0;
+    let mut active = String::new();
     for (i, title) in library.shelves.iter().enumerate() {
         let count = counts[i];
         if count == 0 {
@@ -161,7 +162,11 @@ pub fn render(query: Option<&str>) -> String {
         total += count;
         categories[i] =
             format!(r##"<a href="#shelf-{i}"><span>{title}</span><small>{count}</small></a>"##);
-        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><a href="#catalog">← All topics</a><h2>{title}</h2><small data-total="{count}">{count}</small></header>{}</section>"##, lessons[i]));
+        // Highlight the open topic in the left block (CSS only).
+        active.push_str(&format!(
+            r##"#main:has(#shelf-{i}:target,#shelf-{i} :target) .ws-topics a[href="#shelf-{i}"],"##
+        ));
+        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="show-all" href="#all">Show all topics</a></header>{}</section>"##, lessons[i]));
     }
     let mut directory = String::new();
     for (name, icon, indices) in [
@@ -183,10 +188,10 @@ pub fn render(query: Option<&str>) -> String {
             .map(String::as_str)
             .collect();
         if !links.is_empty() {
-            directory.push_str(&format!(r#"<section id="topics-{icon}"><h2><svg aria-hidden="true" width="20" height="20"><use href="assets/work-icons.svg#{icon}"></use></svg>{name}</h2>{links}</section>"#));
+            directory.push_str(&format!(r#"<section id="topics-{icon}"><h3><svg aria-hidden="true" width="18" height="18"><use href="assets/work-icons.svg#{icon}"></use></svg>{name}</h3>{links}</section>"#));
         }
     }
-    let mut rail = library.rail.clone();
+    let mut rail = library.rail.replacen("<details>", "<details open>", 1);
     if !needle.is_empty() {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
         rail = rail.replace("href=\"#", "href=\"workspace.html#");
@@ -198,25 +203,33 @@ pub fn render(query: Option<&str>) -> String {
     let mode = if needle.is_empty() {
         "browse"
     } else {
-        "search-results"
+        "search"
     };
     let topics = categories.iter().filter(|c| !c.is_empty()).count();
+    let active = active.trim_end_matches(',');
     format!(
-        r##"<main id="main" class="{mode}"><div id="catalog"><section class="workspace-bar"><div class="workspace-bar-inner">
-    <div class="workspace-title"><p class="workspace-eyebrow">Engineering notes</p><h1 id="workspace-heading">Workspace</h1>
-    <p class="workspace-summary">{total} lessons across {topics} topics on programming, systems, delivery and interview preparation. Lesson titles are in English; lesson content is in Thai.</p></div>
-    {search}</div></section>
-    <div class="topic-title"><h2>Browse by topic</h2><a href="#all">View all {total} lessons →</a></div>
-    <div role="navigation" class="topic-jumps" aria-label="Jump to topic group">
-    <a href="#topics-graduation">Courses</a>
-    <a href="#topics-platform">Essentials</a>
-    <a href="#topics-server">Systems</a></div>
-    <div class="topic-grid">{directory}</div>
-    <div class="workspace-extras"><section class="featured" aria-labelledby="featured-heading"><h2 class="direct-title" id="featured-heading">Featured lessons</h2><div class="quick-lessons">
+        r##"<style>{active}{{background:var(--light);color:var(--teal);font-weight:600;box-shadow:inset 3px 0 var(--teal)}}</style>
+<main id="main" class="ws-layout" data-mode="{mode}">
+  <header class="ws-head">
+    <p class="workspace-eyebrow">Engineering notes</p><h1 id="workspace-heading">Workspace</h1>
+    <p class="workspace-summary">{total} lessons across {topics} topics on programming, systems, delivery and interview preparation. Lesson titles are in English; lesson content is in Thai.</p>
+    {search}
+  </header>
+  <aside class="ws-block ws-left" aria-label="Topics">
+    <details class="ws-topics" open><summary>Topics</summary>
+      <a class="ws-all" href="#all"><span>All lessons</span><small>{total}</small></a>
+      {directory}
+    </details>
+  </aside>
+  <div class="results ws-center" id="all">{groups}</div>
+  <aside class="ws-block ws-right" aria-label="Shortcuts">
+    <section class="featured" aria-labelledby="featured-heading"><h2 id="featured-heading">Featured lessons</h2><nav class="ws-featured">
     <a href="workspace.html#interview-live">Live coding interview</a><a href="workspace.html#rust-first-program">Rust: first program</a>
     <a href="workspace.html#kotlin-webflux-mono">Kotlin WebFlux: Mono</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
-    <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a></div></section>
-    {rail}</div></div><div class="results" id="all">{groups}</div></main>
-<script type="module" src="assets/search/search.js?v=2"></script>"##
+    <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a></nav></section>
+    {rail}
+  </aside>
+</main>
+<script type="module" src="assets/search/search.js?v=3"></script>"##
     )
 }

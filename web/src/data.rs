@@ -224,7 +224,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "SCB",
         company: "SCB · Current primary role",
         heading: "Banking services and integrations",
-        description: "Software engineering, Full Stack Developer. I build banking APIs and helped migrate SCB Connect.",
+        description: "Full Stack Developer. I build banking APIs and helped migrate SCB Connect.",
         links: &[("index.html#experience-scb", "SCB experience")],
     },
     Chapter {

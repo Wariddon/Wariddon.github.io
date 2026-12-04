@@ -13,7 +13,7 @@ struct Library {
     shelves: Vec<String>,
     lessons: Vec<Lesson>,
     rail: String,
-    /// Newest topics first: shown as "เพิ่มล่าสุด" and marked ใหม่ in the topic list.
+    /// Newest topics first: shown as "Recently added" and marked New in the topic list.
     #[serde(default)]
     recent: Vec<Recent>,
 }
@@ -24,21 +24,10 @@ struct Recent {
     date: String,
 }
 
-/// `2026-12-04` → `4 ธ.ค. 2026`.
-fn thai_date(iso: &str) -> String {
+/// `2026-12-04` → `4 Dec 2026`.
+fn short_date(iso: &str) -> String {
     const MONTHS: [&str; 12] = [
-        "ม.ค.",
-        "ก.พ.",
-        "มี.ค.",
-        "เม.ย.",
-        "พ.ค.",
-        "มิ.ย.",
-        "ก.ค.",
-        "ส.ค.",
-        "ก.ย.",
-        "ต.ค.",
-        "พ.ย.",
-        "ธ.ค.",
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
     ];
     let mut parts = iso.split('-').map(|p| p.parse::<usize>().unwrap_or(0));
     let (y, m, d) = (
@@ -155,7 +144,7 @@ fn search_form(query: &str, total: usize) -> String {
                 <button type="submit">"Search"</button>
             </div>
             <p id="search-status" class="search-status" role="status" aria-live="polite">
-                "Search in English or Thai, for example "<kbd>"Kafka"</kbd>", "<kbd>"WebFlux"</kbd>" or "<kbd>"แพตช์"</kbd>"."
+                "Search in English or Thai, for example "<kbd>"Kafka"</kbd>", "<kbd>"WebFlux"</kbd>" or "<kbd lang="th">"แพตช์"</kbd>"."
             </p>
         </form>
     }
@@ -197,7 +186,7 @@ pub fn render(query: Option<&str>) -> String {
         total += count;
         let recent = library.recent.iter().position(|r| r.shelf == i);
         let badge = if recent == Some(0) {
-            r#" <b class="ws-new">ใหม่</b>"#
+            r#" <b class="ws-new">New</b>"#
         } else {
             ""
         };
@@ -206,8 +195,8 @@ pub fn render(query: Option<&str>) -> String {
         );
         let order = match recent {
             Some(r) => format!(
-                r#"<p class="topic-order">อ่านตามลำดับ บทที่ 1 → {count} · เพิ่มเมื่อ {}</p>"#,
-                thai_date(&library.recent[r].date)
+                r#"<p class="topic-order">Read lessons 1 → {count} in order · Added {}</p>"#,
+                short_date(&library.recent[r].date)
             ),
             None => String::new(),
         };
@@ -263,12 +252,12 @@ pub fn render(query: Option<&str>) -> String {
             .map(|r| {
                 let title = html_escape::encode_text(&library.shelves[r.shelf]);
                 let n = library.lessons.iter().filter(|l| l.shelf == r.shelf).count();
-                let date = thai_date(&r.date);
-                format!(r##"<li><a href="#shelf-{}"><span>{title}</span><small>{date} · {n} บท</small></a></li>"##, r.shelf)
+                let date = short_date(&r.date);
+                format!(r##"<li><a href="#shelf-{}"><span>{title}</span><small>{date} · {n} lessons</small></a></li>"##, r.shelf)
             })
             .collect();
         recent = format!(
-            r#"<section class="ws-recent" aria-labelledby="recent-heading"><h2 id="recent-heading">เพิ่มล่าสุด</h2><ol>{items}</ol></section>"#
+            r#"<section class="ws-recent" aria-labelledby="recent-heading"><h2 id="recent-heading">Recently added</h2><ol>{items}</ol></section>"#
         );
     }
     let active = active.trim_end_matches(',');

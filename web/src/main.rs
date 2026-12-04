@@ -28,9 +28,8 @@ fn filename(slug: &str, light: bool) -> String {
 #[component]
 fn Header(active: String, slug: String, light: bool) -> impl IntoView {
     let links=NAV.iter().map(|&(key,label,path)|{
-        let compact = match key { "presentation"=>"Slides", "index"=>"Home", "todo"=>"To-do", "workspace"=>"Library",  _=>label };
         view!{<a aria-label=label title=label href=filename(key,light) aria-current=(key==active).then_some("page")>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d=path/></svg><span class="wide-label">{label}</span><span class="small-label-nav">{compact}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d=path/></svg><span class="wide-label">{label}</span><span class="small-label-nav">{label}</span>
         </a>}
     }).collect_view();
     let theme = if light { "Dark mode" } else { "Light mode" };
@@ -53,7 +52,7 @@ fn Header(active: String, slug: String, light: bool) -> impl IntoView {
 
 fn pages() -> Vec<String> {
     let mut names: Vec<_> = NAV.iter().map(|x| x.0.to_string()).collect();
-    names.extend(["resume-th", "presentation-short", "video-short"].map(String::from));
+    names.extend(["resume-th", "presentation-short", "video-short", "todo"].map(String::from));
     for short in [false, true] {
         for (_, c) in media::chapters(short).into_iter().skip(1) {
             names.push(format!("{}-{}", media::film_slug(short), c.key));
@@ -91,6 +90,12 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
     }
     let theme = if light { "light" } else { "dark" };
     let mut head = content(base, "head");
+    // Sub-pages share their section's head; give each its own tab title.
+    if let Some(sub) = media::subtitle(slug) {
+        let (before, after) = head.split_once("<title>").unwrap();
+        let (_, rest) = after.split_once(" | ").unwrap();
+        head = format!("{before}<title>{sub} | {rest}");
+    }
     if !light {
         head = head.replace("content=\"#173b38\"", "content=\"#0e0e0e\"");
     }
@@ -124,8 +129,8 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
 <meta name="apple-mobile-web-app-title" content="Wariddon">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="static.css?v=journal">
-<link rel="stylesheet" href="rail.css?v=2">
+<link rel="stylesheet" href="static.css?v=nav6">
+<link rel="stylesheet" href="rail.css?v=3">
 <script src="assets/rail.js?v=2"></script>
 </head>
 <body class="{class}">
@@ -170,9 +175,17 @@ fn outputs() -> Vec<(String, String)> {
             files.push((filename(&name, light), render(&name, light, None)));
         }
     }
+    // Old link kept working: the deck is English only, so send it on.
     files.push((
         "presentation-th.html".into(),
-        render("presentation", false, None),
+        String::from(
+            r#"<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Slides | Wariddon Rattanamalee</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://wariddon.github.io/presentation.html">
+<meta http-equiv="refresh" content="0; url=presentation.html"></head>
+<body><p><a href="presentation.html">Open the slides</a></p></body></html>
+"#,
+        ),
     ));
     for stem in ["highlight-en", "experience-en"] {
         let source = fs::read_to_string(format!("assets/video/{stem}.srt")).unwrap();

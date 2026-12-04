@@ -26,3 +26,9 @@ html[data-theme=light] body.private-journal { --bg:#f7faf8; --ink:#16271e; --mut
 .online-journal { padding:clamp(16px,2.5vw,40px); }
 .online-journal iframe { display:block; width:100%; height:78vh; height:78svh; min-height:460px; border:0; }
 .online-journal a.note { display:inline-block; padding:8px 0; }
+
+/* Title and full-window link on one row; frame sized to its content. */
+.online-journal .journal-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.online-journal .journal-head h1 { margin:0; }
+.online-journal .journal-head a.note { padding:8px 0; color:var(--teal); }
+.online-journal iframe { height:min(640px,78svh); min-height:420px; border:1px solid var(--line); border-radius:12px; }

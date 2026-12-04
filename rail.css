@@ -50,3 +50,16 @@ body .site-header .rail-toggle, body .site-header .rail-resizer { display:none; 
 @media (prefers-reduced-motion:reduce) {
   body, body .site-header, .rail-toggle svg { transition:none !important; }
 }
+
+/* Phones and tablets: comfortable tap targets for small links. */
+@media screen and (max-width:999px) {
+  body .section-links a, .role-choice label, .career-film-bottom .text-link, .document-footer a, .film-more a,
+  .contact-links a, .site-footer a, a[href="#top"] {
+    display:inline-flex; align-items:center; min-height:40px;
+  }
+  body .section-links a { padding-inline:6px; }
+  .role-choice label { padding-inline:8px; }
+  .cv #projects h3 a { display:inline-block; padding-block:8px; }
+  .wide-only { display:none; }
+}
+.film-more { margin:14px 0 0; }

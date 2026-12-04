@@ -217,6 +217,6 @@ pub fn render(query: Option<&str>) -> String {
     <a href="workspace.html#kotlin-webflux-mono">Kotlin WebFlux: Mono</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
     <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a></div></section>
     {rail}</div></div><div class="results" id="all">{groups}</div></main>
-<script type="module" src="assets/search/search.js"></script>"##
+<script type="module" src="assets/search/search.js?v=2"></script>"##
     )
 }

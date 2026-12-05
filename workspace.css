@@ -180,7 +180,7 @@ html[data-theme=dark] .lesson-figure {
 .lesson-figure .arr { stroke:var(--dg-line); stroke-width:1.4; fill:none; }
 .lesson-figure .arr-b { stroke:var(--dg-b-st); stroke-width:1.4; fill:none; stroke-dasharray:5 4; }
 .lesson-figure .thin { stroke:var(--dg-line); stroke-width:.7; fill:none; }
-.lesson-figure .hot { stroke:var(--dg-hot); fill:none; stroke-linecap:round; }
+
 .lesson-figure .head { fill:none; stroke:var(--dg-line); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
 .lesson-figure .head-b { fill:none; stroke:var(--dg-b-st); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
 /* Phones: long inline code wraps, figures use the full width and say they scroll. */

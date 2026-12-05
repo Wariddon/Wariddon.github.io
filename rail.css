@@ -53,8 +53,7 @@ body .site-header .rail-toggle, body .site-header .rail-resizer { display:none; 
 
 /* Phones and tablets: comfortable tap targets for small links. */
 @media screen and (max-width:999px) {
-  body .section-links a, .role-choice label, .career-film-bottom .text-link, .document-footer a, .film-more a,
-  .contact-links a, .site-footer a, a[href="#top"] {
+  body .section-links a, .role-choice label, .career-film-bottom .text-link, .document-footer a, .film-more a, .contact-links a, a[href="#top"] {
     display:inline-flex; align-items:center; min-height:40px;
   }
   body .section-links a { padding-inline:6px; }

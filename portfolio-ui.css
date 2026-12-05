@@ -15,12 +15,12 @@
     --action: #9be1be; --on-action: #112a24;
     --deep: #131313; --on-deep: #f2f2f2; --soft-deep: #c6c6c6;
   }
-  .header, .document-header {
+  .document-header {
     max-width: none; min-height: 64px; height: auto; padding: 10px max(20px, calc((100vw - 1192px)/2));
     gap: 14px; background: var(--surface); border-bottom: 1px solid var(--line);
   }
-  .header .brand, .document-header .brand { margin-right: auto; }
-  .monogram { border-radius: 10px; background: var(--action); color: var(--on-action); }
+  .document-header .brand { margin-right: auto; }
+  
   .appearance-toggle {
     order: 3; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     flex: none; padding: 6px 11px; min-height: 38px; background: var(--surface); color: var(--ink);
@@ -28,10 +28,10 @@
   }
   .appearance-toggle[hidden] { display: none; }
   .appearance-toggle:hover, .appearance-toggle[aria-pressed=true] { background: var(--light); border-color: var(--teal); }
-  .theme-symbol { display: block; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg,currentColor 50%,transparent 50%); }
-  .header #navigation { gap: 14px; }
-  .header .nav-presentation { background: transparent; color: var(--ink); border-color: var(--line); }
-  .header .nav-resume:not(.nav-presentation), .document-tabs a[aria-current] { background: var(--action); border-color: var(--action); color: var(--on-action); }
+  
+  
+  
+  
   .hero.wrap { align-items: center; grid-template-columns: minmax(0,1.5fr) minmax(280px,.85fr); padding-block: clamp(32px,5vw,72px); }
   .hero #hero-title, .cv h1 {
     color: var(--ink); font: 750 clamp(2.85rem,6vw,5.7rem)/1.03 Manrope,"DM Sans",Tahoma,sans-serif;
@@ -46,12 +46,12 @@
   .hero .current { background: var(--deep); color: var(--on-deep); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px,2.4vw,30px); }
   .hero .current .eyebrow { color: var(--accent); letter-spacing: .09em; }
   .hero .current-role { padding-bottom: 14px; margin-bottom: 14px; border-color: #59726a; }
-  .hero .current-role > span, .hero .current-note p { color: var(--soft-deep); }
+  .hero .current-role > span { color: var(--soft-deep); }
   .hero .current-company { font-size: 1.4rem; }
-  .hero .current-note .asterisk { color: var(--accent); }
+  
   .skills-section { background: var(--light); }
   .contact-section, .career-film-play { background: var(--deep); color: var(--on-deep); }
-  .contact-section .contact-links button { color: var(--on-deep); }
+  
   ::selection { background: #bcebd7; color: #16362d; }
   .job, .role-label, .education { border-color: var(--line); }
   .cv :focus-visible { outline-color: var(--teal); }
@@ -62,7 +62,7 @@
   .cv .intro { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 14px; color: var(--ink); padding: clamp(22px,3.5vw,44px); }
   .cv h1 { font-size: clamp(2.35rem,5.4vw,4.6rem); }
   html[lang=th] .cv h1 { letter-spacing: -.035em; line-height: 1.25; }
-  .cv .intro > strong, .cv .role, .cv a { color: var(--teal); }
+  .cv .role, .cv a { color: var(--teal); }
   .cv .intro .summary { max-width: 65ch; font-size: 1.07rem; }
   .cv .contacts { gap: 8px 16px; }
   .cv a.download { background: var(--action); color: var(--on-action); }
@@ -84,13 +84,13 @@
   .cv li::marker { color: var(--teal); }
   .document-footer { color: var(--teal); }
   @media (min-width: 761px) {
-    .document-header .document-tabs { order: 2; }
+    
   }
   @media (max-width: 760px) {
-    .header, .document-header { padding: 8px 16px; gap: 8px; }
+    .document-header { padding: 8px 16px; gap: 8px; }
     .document-header { flex-wrap: wrap; }
-    .document-header .document-tabs { width: 100%; order: 4; gap: 2px; }
-    .document-tabs a { font-size: .78rem; padding: 6px 8px; }
+    
+    
     .hero.wrap { grid-template-columns: minmax(0,1fr); gap: 22px; }
     .hero #hero-title { font-size: clamp(2.65rem,10.7vw,4.4rem); }
     .cv-layout { display: block; }
@@ -108,7 +108,7 @@
   .cv li { break-inside: avoid; }
 }
 @media screen {
-  .skip, .focus-buttons button[aria-pressed="true"] { background: var(--action); color: var(--on-action); }
+  .skip { background: var(--action); color: var(--on-action); }
   .document-page .document-header { background: var(--surface); }
   .appearance-toggle:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 }

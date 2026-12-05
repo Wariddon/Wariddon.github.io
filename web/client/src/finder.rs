@@ -22,6 +22,9 @@ const PAGE_SIZE: usize = 20;
 
 struct Lesson {
     el: HtmlElement,
+    /// The lesson's anchor id and English title, for the side panel.
+    id: String,
+    title: String,
     /// `shelf-N` of the topic section the lesson sits in.
     topic: String,
     area: String,
@@ -53,6 +56,12 @@ struct Catalog {
     no_results: Option<HtmlElement>,
     pager: HtmlElement,
     filters: Vec<Element>,
+    /// Side panel: `(shelf-N, link)` per topic, plus the "All lessons" link.
+    topic_links: Vec<(String, Element)>,
+    all_link: Option<Element>,
+    onpage: Option<HtmlElement>,
+    /// Links in "On this page", with the lesson each one points to.
+    onpage_links: RefCell<Vec<(usize, Element)>>,
     hint: String,
     index: RefCell<Option<Rc<Index>>>,
     view: RefCell<View>,
@@ -75,6 +84,101 @@ impl Catalog {
             && (v.area.is_empty() || l.area == v.area)
             && (v.tech.is_empty() || l.tags.contains(&v.tech))
             && (v.topic.is_empty() || l.topic == v.topic)
+    }
+
+    /// Side panel topics: counts follow the search and filters (not the
+    /// chosen topic), empty topics fade, and the chosen one is marked.
+    fn render_topics(&self) {
+        let v = self.view.borrow();
+        let unscoped = View {
+            topic: String::new(),
+            query: String::new(),
+            hits: v.hits.clone(),
+            area: v.area.clone(),
+            tech: v.tech.clone(),
+            sort: String::new(),
+            page: 0,
+        };
+        let mut per_topic: HashMap<&str, usize> = HashMap::new();
+        let mut total = 0;
+        for (i, lesson) in self.lessons.iter().enumerate() {
+            if self.matches(i, &unscoped) {
+                *per_topic.entry(lesson.topic.as_str()).or_default() += 1;
+                total += 1;
+            }
+        }
+        let mark = |link: &Element, count: usize, current: bool| {
+            if let Some(small) = link.query_selector("small").ok().flatten() {
+                small.set_text_content(Some(&count.to_string()));
+            }
+            let _ = link.class_list().toggle_with_force("is-empty", count == 0);
+            if current {
+                let _ = link.set_attribute("aria-current", "true");
+            } else {
+                let _ = link.remove_attribute("aria-current");
+            }
+        };
+        for (topic, link) in &self.topic_links {
+            let n = per_topic.get(topic.as_str()).copied().unwrap_or(0);
+            mark(link, n, *topic == v.topic);
+        }
+        if let Some(all) = &self.all_link {
+            mark(all, total, v.topic.is_empty());
+        }
+    }
+
+    /// Side panel "On this page": the lessons shown in the centre, in order.
+    fn render_onpage(&self, page: &[usize]) {
+        let Some(section) = &self.onpage else { return };
+        let Some(list) = section.query_selector("ol").ok().flatten() else {
+            return;
+        };
+        list.set_inner_html("");
+        let document = crate::dom::document();
+        let mut links = Vec::new();
+        for &i in page {
+            let lesson = &self.lessons[i];
+            let (Ok(item), Ok(link), Ok(seq)) = (
+                document.create_element("li"),
+                document.create_element("a"),
+                document.create_element("span"),
+            ) else {
+                continue;
+            };
+            let _ = link.set_attribute("href", &format!("#{}", lesson.id));
+            seq.set_class_name("onpage-seq");
+            seq.set_text_content(Some(&format!("#{}", lesson.seq)));
+            let _ = link.append_child(&seq);
+            let _ = link.append_with_str_1(&lesson.title);
+            let _ = item.append_child(&link);
+            let _ = list.append_child(&item);
+            links.push((i, link));
+        }
+        section.set_hidden(links.is_empty());
+        *self.onpage_links.borrow_mut() = links;
+        self.track_reading();
+    }
+
+    /// Mark the "On this page" link of the lesson at the top of the screen.
+    fn track_reading(&self) {
+        let links = self.onpage_links.borrow();
+        let mut current = None;
+        for (i, link) in links.iter() {
+            let top = self.lessons[*i].el.get_bounding_client_rect().top();
+            if top <= 140.0 || current.is_none() {
+                current = Some(link);
+            }
+            if top > 140.0 {
+                break;
+            }
+        }
+        for (_, link) in links.iter() {
+            if Some(link) == current {
+                let _ = link.set_attribute("aria-current", "true");
+            } else {
+                let _ = link.remove_attribute("aria-current");
+            }
+        }
     }
 
     fn matched(&self) -> Vec<usize> {
@@ -133,6 +237,9 @@ impl Catalog {
         if let Some(n) = &self.no_results {
             n.set_hidden(!matched.is_empty());
         }
+        let page_list: Vec<usize> = matched.iter().skip(page * PAGE_SIZE).take(PAGE_SIZE).copied().collect();
+        self.render_onpage(&page_list);
+        self.render_topics();
         self.render_status(matched.len());
         self.render_filters();
         self.render_pager(page, pages, matched.len());
@@ -386,7 +493,15 @@ fn collect_lessons() -> (Vec<Lesson>, HashMap<String, usize>) {
             .get_attribute("data-seq")
             .and_then(|s| s.parse().ok())
             .unwrap_or(0);
+        let title = el
+            .query_selector(":scope > summary strong")
+            .ok()
+            .flatten()
+            .and_then(|t| t.text_content())
+            .unwrap_or_default();
         lessons.push(Lesson {
+            id: id.clone(),
+            title,
             seq,
             area: el.get_attribute("data-area").unwrap_or_default(),
             el,
@@ -434,6 +549,13 @@ pub fn init() {
         hint: status.inner_html(),
         no_results: by_id("no-results").and_then(|e| e.dyn_into().ok()),
         filters: query_all("#ws-filters button"),
+        topic_links: query_all(".ws-topics section a[href^='#shelf-']")
+            .into_iter()
+            .map(|a| (a.get_attribute("href").unwrap_or_default().trim_start_matches('#').to_owned(), a))
+            .collect(),
+        all_link: query(".ws-topics .ws-all"),
+        onpage: by_id("ws-onpage").and_then(|e| e.dyn_into().ok()),
+        onpage_links: RefCell::new(Vec::new()),
         index: RefCell::new(None),
         view: RefCell::new(view),
         input: input.clone(),
@@ -513,6 +635,10 @@ pub fn init() {
     {
         let c = catalog.clone();
         on(&window(), "hashchange", move |_| c.follow_hash());
+    }
+    {
+        let c = catalog.clone();
+        on(&window(), "scroll", move |_| c.track_reading());
     }
 
     let first = input.value();

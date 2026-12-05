@@ -20,7 +20,7 @@
   body.library #all.ws-center { grid-area:center; min-width:0; }
   body.library .ws-right { grid-area:right; }
   .ws-block {
-    position:sticky; top:12px; max-height:calc(100dvh - 24px); min-width:0;
+    position:sticky; top:12px; max-height:calc(100dvh - 48px); min-width:0;
     display:flex;
   }
   .ws-scroll { flex:1; min-width:0; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain; display:grid; gap:10px; align-content:start; }
@@ -245,4 +245,26 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
   .ws-filter-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
   .ws-filter-row button { flex:none; }
   .ws-filter-label { min-width:auto; flex:none; }
+}
+
+/* Side panel follows the centre: live topic counts, chosen topic, and the
+   lessons on the current page. */
+@media screen {
+  /* Keep the page at least one screen tall so the sticky panel always fits. */
+  body.library #main.ws-layout { min-height:100dvh; }
+  .ws-topics a.is-empty { opacity:.4; }
+  .ws-topics a[aria-current=true] { background:var(--light); color:var(--teal); font-weight:600; box-shadow:inset 3px 0 var(--teal); }
+  .ws-onpage { padding:10px 0 8px; }
+  .ws-onpage[hidden] { display:none !important; }
+  .ws-onpage h2 { margin:0 12px 4px; color:var(--muted); font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .ws-onpage ol { list-style:none; margin:0; padding:0; }
+  .ws-onpage a { display:flex; gap:8px; align-items:baseline; padding:4px 12px; color:var(--muted); font-size:.84rem; line-height:1.35; text-decoration:none; }
+  .ws-onpage a:hover { color:var(--ink); background:var(--light); }
+  .ws-onpage a[aria-current=true] { color:var(--teal); background:var(--light); box-shadow:inset 3px 0 var(--teal); }
+  .onpage-seq { flex:none; min-width:3.2ch; color:var(--muted); font-size:.72rem; font-variant-numeric:tabular-nums; }
+}
+/* "On this page" only helps beside the list; below 1360px the panel sits
+   above the lessons, where 20 extra links would push them down. */
+@media screen and (max-width:1359px) {
+  body.library .ws-right .ws-onpage { display:none !important; }
 }

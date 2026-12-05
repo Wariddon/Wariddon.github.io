@@ -12,7 +12,6 @@ struct Lesson {
 struct Library {
     shelves: Vec<String>,
     lessons: Vec<Lesson>,
-    rail: String,
     /// Newest topics first: shown as "Recently added" and marked New in the topic list.
     #[serde(default)]
     recent: Vec<Recent>,
@@ -349,10 +348,8 @@ pub fn render(query: Option<&str>) -> String {
             directory.push_str(&format!(r#"<section id="topics-{icon}"><h3><svg aria-hidden="true" width="18" height="18"><use href="assets/work-icons.svg#{icon}"></use></svg>{name}</h3>{links}</section>"#));
         }
     }
-    let mut rail = library.rail.replacen("<details>", "<details open>", 1);
     if !needle.is_empty() {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
-        rail = rail.replace("href=\"#", "href=\"workspace.html#");
     }
     groups.push_str(r#"<p class="no-results" id="no-results" hidden>No lessons match this search or filter. Try fewer words, or choose All.</p>"#);
     groups.push_str(r#"<div class="ws-pager" id="ws-pager" role="navigation" aria-label="Lesson pages" hidden></div>"#);
@@ -394,17 +391,12 @@ pub fn render(query: Option<&str>) -> String {
     {recent}
   </header>
   <div class="results ws-center" id="all">{groups}</div>
-  <aside class="ws-block ws-right" aria-label="Topics and shortcuts"><button type="button" class="ws-resizer" data-side="right" aria-label="Resize or collapse the side panel" title="Drag to resize · click to collapse or expand"><span aria-hidden="true"></span></button><div class="ws-scroll">
+  <aside class="ws-block ws-right" aria-label="Topics and lessons on this page"><button type="button" class="ws-resizer" data-side="right" aria-label="Resize or collapse the side panel" title="Drag to resize · click to collapse or expand"><span aria-hidden="true"></span></button><div class="ws-scroll">
     <details class="ws-topics" open><summary>Topics</summary>
       <a class="ws-all" href="#all"><span>All lessons</span><small>{total}</small></a>
       {directory}
     </details>
-    <section class="featured" aria-labelledby="featured-heading"><h2 id="featured-heading">Featured lessons</h2><nav class="ws-featured">
-    <a href="workspace.html#interview-live">Live coding interview</a><a href="workspace.html#rust-first-program">Rust: first program</a>
-    <a href="workspace.html#kotlin-webflux-mono">Kotlin WebFlux: Mono</a><a href="workspace.html#llm-rag">LLM &amp; RAG</a>
-    <a href="workspace.html#security-patch-rollout">Security patch rollout</a><a href="workspace.html#cloudflare-mail-evidence">Cloudflare mail routing</a>
-    <a href="workspace.html#jvm-inside">JVM internals &amp; GC</a><a href="workspace.html#jvm-interview-summary">JVM interview cheat sheet</a></nav></section>
-    {rail}
+    <section class="ws-onpage" id="ws-onpage" aria-labelledby="onpage-heading" hidden><h2 id="onpage-heading">On this page</h2><ol></ol></section>
   </div></aside>
 </main>
 "##

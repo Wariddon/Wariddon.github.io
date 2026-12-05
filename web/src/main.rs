@@ -52,7 +52,16 @@ fn Header(active: String, slug: String, light: bool) -> impl IntoView {
 
 fn pages() -> Vec<String> {
     let mut names: Vec<_> = NAV.iter().map(|x| x.0.to_string()).collect();
-    names.extend(["resume-th", "presentation-short", "video-short", "todo"].map(String::from));
+    names.extend(
+        [
+            "resume-th",
+            "presentation-short",
+            "video-short",
+            "todo",
+            "interview",
+        ]
+        .map(String::from),
+    );
     for short in [false, true] {
         for (_, c) in media::chapters(short).into_iter().skip(1) {
             names.push(format!("{}-{}", media::film_slug(short), c.key));
@@ -129,7 +138,7 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
 <meta name="apple-mobile-web-app-title" content="Wariddon">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="static.css?v=nav6">
+<link rel="stylesheet" href="static.css?v=nav5">
 <link rel="stylesheet" href="rail.css?v=3">
 <script src="assets/rail.js?v=2"></script>
 </head>

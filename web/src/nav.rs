@@ -1,6 +1,7 @@
 // Main navigation: (page slug, label, icon path). The private work journal
-// (todo.html) is still published but is not listed here.
-pub const NAV: [(&str, &str, &str); 6] = [
+// (todo.html) and the interview hub (interview.html) are still published but
+// are not listed here; Slides covers the interview material.
+pub const NAV: [(&str, &str, &str); 5] = [
     ("index", "Portfolio", "M3 4h18v16H3z M3 10h18 M10 10v10"),
     ("resume", "Resume", "M5 3h10l4 4v14H5z M9 11h6 M9 15h6"),
     (
@@ -14,5 +15,4 @@ pub const NAV: [(&str, &str, &str); 6] = [
         "Workspace",
         "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
     ),
-    ("interview", "Interview", "M3 4h18v13H10l-5 4v-4H3z M8 10h8"),
 ];

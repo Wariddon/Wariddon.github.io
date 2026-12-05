@@ -8,4 +8,4 @@ node_modules/
 test-results/
 playwright-report/
 /web/target/
-/web/search/target/
+/web/client/target/

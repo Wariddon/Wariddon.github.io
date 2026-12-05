@@ -115,7 +115,7 @@ pub fn page(base: &str) -> Meta {
             path: "workspace.html",
             share: share("Workspace · Engineering notes", "Lessons on programming, systems, delivery and interview preparation. English titles, Thai lessons."),
             styles: &["styles.css?v=forest", "materials.css?v=forest", "library.css?v=topics", "portfolio-ui.css?v=black", "site-shell.css?v=4a752116", "workspace.css?v=tight1"],
-            scripts: &["assets/workspace-layout.js?v=1"],
+            scripts: &[],
             resume_alternates: false,
             noindex: false,
         },

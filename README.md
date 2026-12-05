@@ -8,11 +8,13 @@
 
 ## เว็บนี้ใช้ Rust อย่างไร
 
-โค้ดแอปเขียนด้วย Rust ส่วนที่เบราว์เซอร์ได้รับคือ HTML, CSS, ภาพ, PDF, วิดีโอ และซับ WebVTT ทุกหน้ากำหนด `script-src 'none'` ยกเว้น Workspace ที่รันช่องค้นหาซึ่งเขียนด้วย Rust แล้วคอมไพล์เป็น WebAssembly
+ต้นฉบับของเว็บเป็น Rust ทั้งหมด ยกเว้นบทเรียนใน `library.json` และ CSS ส่วนที่เบราว์เซอร์ได้รับคือ HTML, CSS, Wasm, ภาพ, PDF, วิดีโอ และซับ WebVTT
 
-- **Leptos** สร้าง HTML จาก component `Header` และฟอร์มค้นหา ผ่าน `view!` และ `.to_html()` ส่วนเนื้อหาอื่นใช้เทมเพลต HTML กับฟังก์ชัน Rust
+- **ข้อมูลโปรไฟล์** `web/src/profile.rs` เก็บประวัติงาน โปรเจกต์ ทักษะ และการศึกษาทั้งภาษาอังกฤษและไทยไว้ที่เดียว หน้าแรกและเรซูเม่ทั้งสองภาษาสร้างจากข้อมูลชุดนี้
+- **Leptos** ทุกหน้าเป็น component ใน `web/src/pages/` เขียนด้วย `view!` แล้วเรนเดอร์เป็น HTML ด้วย `.to_html()` ส่วน `<head>` ของแต่ละหน้าเป็น `struct Meta` ใน `pages/meta.rs`
 - **Axum** รับ HTTP request บนเครื่อง เช่น `GET /workspace.html?q=WebFlux` แล้วส่ง HTML ที่กรองแล้วกลับไป
-- **WebAssembly** `web/search` คือ crate Rust ที่ค้นหาบทเรียนในเบราว์เซอร์ `export` คอมไพล์เป็น `assets/search/search.wasm` และสร้างดัชนี `assets/search/index.txt`
+- **WebAssembly** `web/client` คือ crate Rust สำหรับโค้ดฝั่งเบราว์เซอร์ทั้งหมด ได้แก่ ช่องค้นหา Workspace การย่อและลากขนาดเมนู และแผงด้านขวา คอมไพล์ด้วย `wasm-bindgen` เป็น `assets/client/`
+- **JavaScript ที่เขียนเอง** มีแค่ `assets/client/boot.js` ราว 15 บรรทัด ทำหน้าที่ใส่ขนาดเมนูที่จำไว้ก่อนหน้าแสดงผล แล้วเริ่ม Wasm ทุกหน้ากำหนด `script-src 'self' 'wasm-unsafe-eval'`
 - **GitHub Pages** เสิร์ฟไฟล์ที่คำสั่ง `export` สร้างล่วงหน้า
 
 ## เริ่มบน Windows
@@ -29,8 +31,8 @@ cargo run --locked -- serve
 
 ## ลองแก้ด้วยตัวเอง
 
-1. เปิด `web/content/index.body` แล้วแก้ประโยคใน `<p class="intro">` รีเฟรชหน้าแรกบน Axum เพื่อดูผล
-2. เปิด `web/src/nav.rs` ลองเปลี่ยนป้าย `"Video"` เป็น `"Career film"` เก็บค่า `"video"` ตัวแรกไว้เพราะเป็นชื่อไฟล์
+1. เปิด `web/src/profile.rs` แล้วแก้ข้อความใน `JOBS` เช่น `summary` ของงานแรก หน้าแรกและเรซูเม่ทั้งสองภาษาจะเปลี่ยนตาม
+2. เปิด `web/src/nav.rs` ลองเปลี่ยนป้าย `"Video"` เป็น `"Career video"` เก็บค่า `"video"` ตัวแรกไว้เพราะเป็นชื่อไฟล์
 3. หยุดแล้วรัน `cargo run --locked -- serve` อีกครั้ง ดูเมนูทุกหน้า ทั้งธีมสว่างและมืด
 4. เมื่อได้ข้อความที่ต้องการแล้ว ส่งออกและตรวจก่อนขึ้น Git
 
@@ -52,7 +54,9 @@ git status --short
 |---|---|
 | `web/src/main.rs` | `main` เลือก serve/export/check, `route` รับ URL, `render` ประกอบหน้า, `outputs` สร้างไฟล์ |
 | `web/src/nav.rs` | ชื่อหน้า ป้ายเมนู และรูปทรงไอคอน |
-| `web/content/*.head`, `*.body` | metadata, เนื้อหา Portfolio, เรซูเม่สองภาษา และตัวอย่างงาน |
+| `web/src/profile.rs` | ประวัติงาน โปรเจกต์ ทักษะ การศึกษา (อังกฤษ + ไทย) |
+| `web/src/pages/` | หน้าแรก เรซูเม่ Interview Work journal และ `<head>` ของทุกหน้า |
+| `web/client/` | โค้ดฝั่งเบราว์เซอร์ (Rust → Wasm): ค้นหา เมนู แผงด้านขวา |
 | `web/src/library.rs`, `web/content/library.json` | หมวด บทเรียน ค้นหาฝั่ง Axum และลิงก์ดาวน์โหลดโค้ด |
 | `web/src/media.rs`, `web/src/data.rs` | สไลด์ วิดีโอ ช่วงเวลา บทถอดเสียง และหน้า Interview |
 | `static.css`, `site-shell.css` | ธีม เมนู เลย์เอาต์ และสถานะที่เลือกด้วย CSS |
@@ -83,11 +87,11 @@ fn filename(slug: &str, light: bool) -> String {
 
 | ไฟล์ | หน้าที่ |
 |---|---|
-| `web/search/src/lib.rs` | ตรรกะค้นหาและจัดอันดับ (Rust → `wasm32-unknown-unknown`) |
+| `web/client/src/search.rs` | ตรรกะค้นหาและจัดอันดับ (Rust ล้วน ทดสอบบนเครื่องได้) |
+| `web/client/src/finder.rs` | เชื่อมช่องค้นหากับหน้าเว็บผ่าน `web-sys` |
 | `web/src/library.rs` → `search_index` | สร้าง `assets/search/index.txt` จาก `library.json` ตอน export |
-| `assets/search/search.js` | ตัวเชื่อมสั้น ๆ ที่โหลด Wasm แล้วซ่อนหรือแสดงบท |
 
-ครั้งแรกให้ติดตั้ง target ด้วย `rustup target add wasm32-unknown-unknown` ทดสอบตรรกะค้นหาด้วย `cargo test --manifest-path web/search/Cargo.toml`
+ครั้งแรกให้ติดตั้งเครื่องมือ Wasm ด้วย `rustup target add wasm32-unknown-unknown` และ `cargo install wasm-bindgen-cli --version 0.2.130` ทดสอบตรรกะค้นหาด้วย `cargo test --manifest-path web/client/Cargo.toml`
 
 ## ตรวจหลังแก้
 

@@ -37,7 +37,7 @@ fn Header(active: String, slug: String, light: bool) -> impl IntoView {
         <div class="rail-actions">
             <a class="appearance-toggle" href=filename(&slug,!light) aria-label=theme title=theme><span aria-hidden="true">"◐"</span><span>{theme}</span></a>
             // Desktop sidebar collapse: a checkbox styled by CSS (works without
-            // JavaScript); assets/rail.js remembers it and the dragged width.
+            // JavaScript); the Rust client (web/client) remembers it and the width.
             <input type="checkbox" id="rail-toggle" class="rail-toggle-input" aria-label="Collapse menu"/>
             <label class="rail-toggle" for="rail-toggle" title="Collapse or expand the menu">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg>
@@ -119,13 +119,9 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
     } else {
         "Skip to content"
     };
-    // Same-origin scripts only: assets/rail.js on every page, plus the
-    // Workspace search, which is Rust compiled to WebAssembly.
-    let scripts = if page == "workspace" {
-        "'self' 'wasm-unsafe-eval'"
-    } else {
-        "'self'"
-    };
+    // Same-origin scripts only: boot.js starts the Rust/Wasm client
+    // (web/client), which needs 'wasm-unsafe-eval' to compile.
+    let scripts = "'self' 'wasm-unsafe-eval'";
     format!(
         r##"<!doctype html>
 <html lang="{lang}" data-theme="{theme}">
@@ -139,7 +135,7 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="static.css?v=nav5">
 <link rel="stylesheet" href="rail.css?v=3">
-<script src="assets/rail.js?v=2"></script>
+<script src="assets/client/boot.js?v=1"></script>
 </head>
 <body class="{class}">
 <a class="skip" href="#{main}">{skip}</a>
@@ -213,8 +209,7 @@ fn outputs() -> Vec<(String, String)> {
 }
 
 /// Compile `web/search` (Rust) to WebAssembly for the Workspace search box.
-fn build_search() -> std::io::Result<()> {
-    let manifest = "web/search/Cargo.toml";
+fn build_client() -> std::io::Result<()> {
     let status = std::process::Command::new(env!("CARGO"))
         .args([
             "build",
@@ -223,17 +218,26 @@ fn build_search() -> std::io::Result<()> {
             "--target",
             "wasm32-unknown-unknown",
         ])
-        .args(["--manifest-path", manifest])
+        .args(["--manifest-path", "web/client/Cargo.toml"])
         .status()?;
     assert!(
         status.success(),
         "wasm build failed: rustup target add wasm32-unknown-unknown"
     );
-    fs::create_dir_all("assets/search")?;
-    fs::copy(
-        "web/search/target/wasm32-unknown-unknown/release/workspace_search.wasm",
-        "assets/search/search.wasm",
-    )?;
+    // Generates assets/client/client.js (glue) and client_bg.wasm.
+    let status = std::process::Command::new("wasm-bindgen")
+        .args(["--target", "web", "--no-typescript", "--out-name", "client"])
+        .args(["--remove-name-section", "--remove-producers-section"])
+        .args(["--out-dir", "assets/client"])
+        .arg("web/client/target/wasm32-unknown-unknown/release/site_client.wasm")
+        .status()
+        .map_err(|e| {
+            std::io::Error::new(
+                e.kind(),
+                "wasm-bindgen not found: cargo install wasm-bindgen-cli --version 0.2.130",
+            )
+        })?;
+    assert!(status.success(), "wasm-bindgen failed");
     Ok(())
 }
 #[tokio::main]
@@ -252,19 +256,15 @@ async fn main() -> std::io::Result<()> {
     match command.as_str() {
         "export" | "check" => {
             if command == "export" {
-                build_search()?;
+                build_client()?;
                 fs::create_dir_all("assets/search")?;
             }
             for (path, html) in outputs() {
                 // Only the known same-origin scripts may appear.
                 let lower = html.to_lowercase();
-                let allowed = lower.matches("<script src=\"assets/rail.js").count()
-                    + lower
-                        .matches("<script src=\"assets/workspace-layout.js")
-                        .count()
-                    + lower
-                        .matches("<script type=\"module\" src=\"assets/search/search.js")
-                        .count();
+                let allowed = lower
+                    .matches("<script src=\"assets/client/boot.js")
+                    .count();
                 assert!(
                     lower.matches("<script").count() == allowed,
                     "unexpected script in {path}"

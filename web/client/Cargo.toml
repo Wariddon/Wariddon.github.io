@@ -1,0 +1,29 @@
+[package]
+name = "site-client"
+edition = "2024"
+version = "1.0.0"
+
+# Browser code for every page, compiled to WebAssembly:
+#   cargo build --release --target wasm32-unknown-unknown
+#   wasm-bindgen --target web --out-dir ../../assets/client <wasm>
+# `cargo run -- export` in web/ runs both steps.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Document", "DomRect", "DomTokenList", "Element", "Event", "EventTarget",
+    "HtmlDetailsElement", "HtmlElement", "HtmlInputElement", "History",
+    "KeyboardEvent", "Location", "MediaQueryList", "MouseEvent", "NodeList",
+    "PointerEvent", "Response", "Storage", "Url", "UrlSearchParams", "Window",
+    "CssStyleDeclaration",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

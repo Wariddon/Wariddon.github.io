@@ -12,7 +12,9 @@
     "http:server": "node 04-http/01-native-http-server.js",
     "http:express": "node 04-http/04-express-server.js",
     "http:client": "node 04-http/02-fetch-client.js",
-    "http:axios": "node 04-http/03-axios-client.js"
+    "http:axios": "node 04-http/03-axios-client.js",
+    "mock:code": "node 06-mock-tests/01-coding-test.js",
+    "mock:sql": "node 06-mock-tests/02-sql-test.js"
   },
   "dependencies": {
     "axios": "^1.13.0",

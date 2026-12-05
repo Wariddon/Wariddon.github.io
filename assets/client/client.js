@@ -51,6 +51,10 @@ function __wbg_get_imports() {
             const ret = arg0.classList;
             return ret;
         },
+        __wbg_clientHeight_b40e8971aed9fa2b: function(arg0) {
+            const ret = arg0.clientHeight;
+            return ret;
+        },
         __wbg_clientX_7207eed549b03753: function(arg0) {
             const ret = arg0.clientX;
             return ret;
@@ -283,6 +287,10 @@ function __wbg_get_imports() {
             const ret = new URL(getStringFromWasm0(arg0, arg1));
             return ret;
         }, arguments); },
+        __wbg_offsetTop_18b5450f7d71de7f: function(arg0) {
+            const ret = arg0.offsetTop;
+            return ret;
+        },
         __wbg_ok_670a05555db5f713: function(arg0) {
             const ret = arg0.ok;
             return ret;
@@ -343,6 +351,10 @@ function __wbg_get_imports() {
         __wbg_scrollIntoView_e87dbe8c70be0efb: function(arg0) {
             arg0.scrollIntoView();
         },
+        __wbg_scrollTop_960220fc942d86fa: function(arg0) {
+            const ret = arg0.scrollTop;
+            return ret;
+        },
         __wbg_searchParams_1e9bb9820401be23: function(arg0) {
             const ret = arg0.searchParams;
             return ret;
@@ -376,6 +388,9 @@ function __wbg_get_imports() {
         },
         __wbg_set_open_e31521c242b832f9: function(arg0, arg1) {
             arg0.open = arg1 !== 0;
+        },
+        __wbg_set_scrollTop_9abe010024623249: function(arg0, arg1) {
+            arg0.scrollTop = arg1;
         },
         __wbg_set_textContent_0177b2a6d9293c2c: function(arg0, arg1, arg2) {
             arg0.textContent = arg1 === 0 ? undefined : getStringFromWasm0(arg1, arg2);

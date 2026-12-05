@@ -268,3 +268,18 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 @media screen and (max-width:1359px) {
   body.library .ws-right .ws-onpage { display:none !important; }
 }
+
+/* Wide screens: the side panel never scrolls as a whole. Topics and
+   "On this page" each get half of the height and scroll on their own, with
+   their headings pinned, so both stay in view. */
+@media screen and (min-width:1360px) {
+  body.library .ws-right { height:calc(100dvh - 48px); }
+  body.library .ws-right .ws-scroll { display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+  body.library .ws-right .ws-scroll > * { flex:1 1 0; min-height:0; overflow-y:auto; scrollbar-width:thin; overscroll-behavior:contain; }
+  body.library .ws-right .ws-scroll > [hidden] { display:none !important; }
+  body.library .ws-right .ws-topics > summary,
+  body.library .ws-right .ws-onpage h2 { position:sticky; top:0; z-index:1; margin:0; background:var(--surface); }
+  body.library .ws-right .ws-onpage { padding-top:0; }
+  body.library .ws-right .ws-onpage h2 { padding:10px 12px 6px; }
+}
+@media screen { body.library .ws-right .ws-onpage { position:relative; } }

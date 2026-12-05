@@ -179,6 +179,19 @@ impl Catalog {
                 let _ = link.remove_attribute("aria-current");
             }
         }
+        // Keep the highlighted entry inside the box's own scroll area
+        // (scrollIntoView would also move the page).
+        if let (Some(link), Some(box_)) = (
+            current.and_then(|l| l.dyn_ref::<HtmlElement>()),
+            self.onpage.as_ref(),
+        ) {
+            let top = f64::from(link.offset_top());
+            let height = f64::from(box_.client_height());
+            let scroll = f64::from(box_.scroll_top());
+            if top < scroll + 40.0 || top > scroll + height - 40.0 {
+                box_.set_scroll_top((top - height / 2.0).max(0.0) as i32);
+            }
+        }
     }
 
     fn matched(&self) -> Vec<usize> {

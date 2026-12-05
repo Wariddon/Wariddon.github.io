@@ -62,3 +62,11 @@ body .site-header .rail-toggle, body .site-header .rail-resizer { display:none; 
   .wide-only { display:none; }
 }
 .film-more { margin:14px 0 0; }
+
+/* Short windows: drop the profile links so the menu items keep their room. */
+@media screen and (min-width:1000px) and (max-height:620px) {
+  body .site-header .profiles { display:none; }
+  body.library .document-header.site-header, body .site-header { padding-block:12px; gap:8px; }
+  body .site-header nav.site-links a { padding-block:6px; }
+  .rail-actions { margin-top:auto; }
+}

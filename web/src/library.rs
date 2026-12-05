@@ -284,6 +284,6 @@ pub fn render(query: Option<&str>) -> String {
     {rail}
   </div></aside>
 </main>
-<script type="module" src="assets/search/search.js?v=3"></script>"##
+<script type="module" src="assets/search/search.js?v=4"></script>"##
     )
 }

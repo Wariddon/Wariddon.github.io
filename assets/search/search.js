@@ -98,9 +98,14 @@ form.addEventListener("submit", (event) => {
   update();
 });
 
-// On phones the topic list starts folded so lessons are visible first.
+// On phones the topic list starts folded so lessons are visible first; on
+// wider screens it is always open (its toggle is disabled there).
 const topics = document.querySelector(".ws-topics");
-if (topics && matchMedia("(max-width: 999px)").matches) topics.open = false;
+const narrow = matchMedia("(max-width: 999px)");
+if (topics) {
+  topics.open = !narrow.matches;
+  narrow.addEventListener("change", (e) => (topics.open = !e.matches));
+}
 
 const initial = new URLSearchParams(location.search).get("q");
 if (initial) input.value = initial;

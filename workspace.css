@@ -9,11 +9,11 @@
   /* Grid */
   body.library #main.ws-layout {
     display:grid; align-items:start; justify-content:center;
-    grid-template-columns:minmax(0,980px) var(--ws-right,280px);
+    grid-template-columns:minmax(0,1fr) var(--ws-right,280px);
     grid-template-areas:"head right" "center right";
     grid-template-rows:auto 1fr;
-    column-gap:24px;
-    padding:16px var(--gutter) 40px;
+    column-gap:14px;
+    padding:12px 14px 32px;
   }
   html[data-ws-right=collapsed] body.library #main.ws-layout { --ws-right:14px; }
   .ws-head { grid-area:head; min-width:0; }
@@ -28,7 +28,7 @@
 
   /* Resize handle on the inner edge of each side block */
   .ws-resizer {
-    flex:none; width:12px; margin:0; padding:0; border:0; background:transparent;
+    flex:none; width:8px; margin:0; padding:0; border:0; background:transparent;
     cursor:col-resize; display:grid; place-items:center; touch-action:none; color:var(--muted);
   }
   .ws-resizer span { width:4px; height:40px; border-radius:4px; background:var(--line); transition:background .15s, height .15s; }
@@ -41,18 +41,18 @@
   .ws-scroll > * { background:var(--surface); border:1px solid var(--line); border-radius:var(--ws-radius); }
   .ws-topics { padding:4px 0 8px; }
   .ws-topics > summary {
-    list-style:none; cursor:pointer; padding:8px 12px 4px; color:var(--muted);
+    list-style:none; cursor:pointer; padding:8px 10px 4px; color:var(--muted);
     font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
   }
   .ws-topics > summary::-webkit-details-marker { display:none; }
   .ws-topics section { padding-top:2px; }
   .ws-topics h3 {
-    display:flex; align-items:center; gap:6px; margin:8px 12px 2px; color:var(--ink);
+    display:flex; align-items:center; gap:6px; margin:8px 10px 2px; color:var(--ink);
     font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; line-height:1.35;
   }
   .ws-topics h3 svg { flex:none; width:16px; height:16px; color:var(--teal); stroke:currentColor; fill:none; stroke-width:1.6; }
   .ws-topics a {
-    display:flex; align-items:baseline; gap:8px; padding:3px 12px; color:var(--muted);
+    display:flex; align-items:baseline; gap:8px; padding:3px 10px; color:var(--muted);
     font-size:.86rem; line-height:1.35; text-decoration:none;
   }
   .ws-topics a:hover { color:var(--ink); background:var(--light); }
@@ -62,7 +62,7 @@
   .ws-right h2, .ws-right .reader-rail summary {
     margin:0 0 4px; color:var(--muted); font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
   }
-  .ws-right .featured { padding:10px 12px 6px; }
+  .ws-right .featured { padding:10px 10px 6px; }
   body.library .ws-featured { display:grid; gap:0; align-content:start; height:auto; margin:0; padding:0; }
   body.library .ws-featured a {
     display:flex; justify-content:space-between; gap:8px; padding:5px 0; margin:0; min-height:0; border-top:1px solid var(--line);
@@ -72,7 +72,7 @@
   .ws-featured a::after { content:"→"; color:var(--teal); }
   .ws-featured a:hover { color:var(--teal); }
   body.library .ws-right .reader-rail {
-    grid-area:auto; position:static; margin:0; padding:10px 12px 6px; border:1px solid var(--line); background:var(--surface);
+    grid-area:auto; position:static; margin:0; padding:10px 10px 6px; border:1px solid var(--line); background:var(--surface);
   }
   body.library .ws-right .reader-rail summary { cursor:pointer; list-style:none; }
   body.library .ws-right .reader-rail nav { display:grid; grid-template-columns:1fr; gap:0; margin:0; padding:0; }
@@ -114,7 +114,8 @@
   }
   #all:has(.lesson-group :target, .lesson-group:target) .show-all { display:inline-block; }
   #all .entry { border:0; border-bottom:1px solid var(--line); border-radius:0; margin:0; background:transparent; }
-  #all .entry > summary { padding:6px 6px; gap:12px; min-height:0; }
+  #all .entry > summary { padding:6px 4px; gap:10px; min-height:0; }
+  body.library #all .entry .answer { padding:14px 12px 16px; }
   #all .entry > summary strong { font-size:.98rem; line-height:1.35; }
   #all .entry > summary .lesson-subtitle { margin-top:1px; font-size:.86rem; line-height:1.35; }
   #all .entry > summary:hover { background:var(--light); }

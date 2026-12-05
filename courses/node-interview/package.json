@@ -1,0 +1,24 @@
+{
+  "name": "nodejs-interview-course",
+  "version": "1.0.0",
+  "description": "Node.js + Data Structures + HTTP + Nuxt/Next course for interview prep",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "basics": "node scripts/run-all.js 01-basics",
+    "ds": "node scripts/run-all.js 02-data-structures",
+    "algo": "node scripts/run-all.js 03-algorithms",
+    "test": "node scripts/run-all.js 01-basics 02-data-structures 03-algorithms",
+    "http:server": "node 04-http/01-native-http-server.js",
+    "http:express": "node 04-http/04-express-server.js",
+    "http:client": "node 04-http/02-fetch-client.js",
+    "http:axios": "node 04-http/03-axios-client.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.0",
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

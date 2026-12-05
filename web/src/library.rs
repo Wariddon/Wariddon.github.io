@@ -151,7 +151,7 @@ fn search_form(query: &str, total: usize) -> String {
 }
 
 /// Topics shown under "Courses & interview prep", in directory order.
-const COURSES: &[usize] = &[17, 14, 15, 16, 21, 22, 18, 19, 20];
+const COURSES: &[usize] = &[23, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
 fn area(shelf: usize) -> &'static str {

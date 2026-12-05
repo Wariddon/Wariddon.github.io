@@ -265,8 +265,9 @@ async fn main() -> std::io::Result<()> {
                 let allowed = lower
                     .matches("<script src=\"assets/client/boot.js")
                     .count();
+                // The search index is plain text: Vue lessons quote `<script setup>`.
                 assert!(
-                    lower.matches("<script").count() == allowed,
+                    !path.ends_with(".html") || lower.matches("<script").count() == allowed,
                     "unexpected script in {path}"
                 );
                 if command == "check" {

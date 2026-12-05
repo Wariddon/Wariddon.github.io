@@ -1,0 +1,41 @@
+### ใช้กับ VS Code extension "REST Client" (humao.rest-client) — กด "Send Request" เหนือแต่ละอัน
+@native = http://localhost:4000
+@express = http://localhost:4001
+
+### node:http — list
+GET {{native}}/api/todos?done=false
+
+### node:http — create
+POST {{native}}/api/todos
+Content-Type: application/json
+
+{ "title": "Try REST Client" }
+
+### Express — list with pagination
+GET {{express}}/api/users?page=1&limit=1
+
+### Express — create (ต้องมี token)
+POST {{express}}/api/users
+Authorization: Bearer secret-token
+Content-Type: application/json
+
+{ "name": "Nok", "email": "nok@example.com" }
+
+### Express — validation error
+POST {{express}}/api/users
+Authorization: Bearer secret-token
+Content-Type: application/json
+
+{ "name": "N", "email": "bad" }
+
+### Express — 401
+POST {{express}}/api/users
+Content-Type: application/json
+
+{ "name": "Nok", "email": "nok@example.com" }
+
+### Express — async error → error handler
+GET {{express}}/api/users/boom/async
+
+### Next backend (05-fullstack)
+GET http://localhost:3001/api/todos

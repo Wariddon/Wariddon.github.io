@@ -114,7 +114,7 @@ pub fn page(base: &str) -> Meta {
             description: "My notes on coding, debugging, running servers, and preparing for technical interviews. Browse English categories and read Thai lessons with English and Thai titles.",
             path: "workspace.html",
             share: share("Workspace · Engineering notes", "Lessons on programming, systems, delivery and interview preparation. English titles, Thai lessons."),
-            styles: &["styles.css?v=forest", "materials.css?v=forest", "library.css?v=topics", "portfolio-ui.css?v=black", "site-shell.css?v=4a752116", "workspace.css?v=tight1"],
+            styles: &["styles.css?v=forest", "materials.css?v=forest", "library.css?v=topics", "portfolio-ui.css?v=black", "site-shell.css?v=4a752116", "workspace.css?v=pages2"],
             scripts: &[],
             resume_alternates: false,
             noindex: false,

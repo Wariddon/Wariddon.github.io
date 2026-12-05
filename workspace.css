@@ -202,3 +202,47 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 .ws-recent small { color:var(--muted,#505d57); font-weight:400; }
 .ws-new { display:inline-block; margin-left:6px; padding:0 7px; border-radius:999px; background:var(--teal,#09674e); color:var(--on-action,#fff); font-size:.7rem; font-weight:700; line-height:1.6; vertical-align:1px; }
 .topic-order { margin:6px 0 4px; font-size:.9rem; color:var(--muted,#505d57); }
+
+/* Filters, sort and pages (shown once the Rust client is running). */
+@media screen {
+  .ws-filters { display:grid; gap:6px; margin-top:10px; }
+  .ws-filters[hidden] { display:none; }
+  .ws-filter-row { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .ws-filter-label { min-width:84px; color:var(--muted); font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .ws-filter-row button, .ws-pager button {
+    min-height:30px; padding:3px 10px; border:1px solid var(--line); border-radius:999px;
+    background:var(--surface); color:var(--ink); font:inherit; font-size:.82rem; cursor:pointer;
+  }
+  .ws-filter-row button small { margin-left:4px; color:var(--muted); font-size:.74rem; }
+  .ws-filter-row button:hover, .ws-pager button:not([disabled]):hover { border-color:var(--teal); color:var(--teal); }
+  .ws-filter-row button[aria-pressed=true] { background:var(--action); border-color:var(--action); color:var(--on-action); }
+  .ws-filter-row button[aria-pressed=true] small { color:inherit; opacity:.8; }
+
+  .ws-pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; padding:16px 0 8px; }
+  .ws-pager[hidden] { display:none !important; }
+  .ws-pager-range { width:100%; text-align:center; color:var(--muted); font-size:.82rem; }
+  .ws-pager button { border-radius:6px; min-width:36px; }
+  .ws-pager button[aria-current=page] { background:var(--action); border-color:var(--action); color:var(--on-action); font-weight:600; }
+  .ws-pager button[disabled] { opacity:.4; cursor:default; }
+  .ws-pager-gap { color:var(--muted); padding:0 2px; }
+
+  /* Order a lesson was added: newest has the highest number. */
+  #all .entry > summary > .lesson-seq { flex:none; margin-left:auto; padding:1px 7px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:.72rem; font-variant-numeric:tabular-nums; }
+
+  /* The client decides what is visible, so topic links stop hiding via :target. */
+  #main[data-mode=live] #all .lesson-group:not([hidden]) { display:block !important; }
+  #main[data-mode=live]:not([data-topic]) #all .show-all { display:none !important; }
+  #main[data-mode=live][data-topic] #all .show-all { display:inline-block !important; }
+
+  /* Sorted by date: one flat list across topics, in the client's order. */
+  #main[data-sort] #all { display:flex; flex-direction:column; }
+  #main[data-sort] #all .lesson-group:not([hidden]) { display:contents !important; }
+  #main[data-sort] #all .topic-head, #main[data-sort] #all .topic-order { display:none; }
+  #main[data-sort] #all .entry > summary small[lang=en] { display:block; color:var(--muted); font-size:.74rem; }
+  #main[data-sort] #all .ws-pager, #main[data-sort] #all .no-results { order:100000; }
+}
+@media screen and (max-width:999px) {
+  .ws-filter-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+  .ws-filter-row button { flex:none; }
+  .ws-filter-label { min-width:auto; flex:none; }
+}

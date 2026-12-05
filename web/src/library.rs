@@ -151,6 +151,91 @@ fn search_form(query: &str, total: usize) -> String {
     .to_html()
 }
 
+/// Topics shown under "Courses & interview prep", in directory order.
+const COURSES: &[usize] = &[17, 14, 15, 16, 21, 22, 18, 19, 20];
+
+/// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
+fn area(shelf: usize) -> &'static str {
+    if COURSES.contains(&shelf) {
+        "courses"
+    } else if shelf < 7 {
+        "essentials"
+    } else {
+        "systems"
+    }
+}
+
+const AREAS: [(&str, &str); 3] = [
+    ("courses", "Courses"),
+    ("essentials", "Essentials"),
+    ("systems", "Systems"),
+];
+
+/// Technology filters: a lesson gets a tag when its title, keywords or
+/// topic name contain one of the words (matched as whole words).
+const TECHS: &[(&str, &str, &[&str])] = &[
+    ("rust", "Rust", &["rust", "cargo", "axum", "tokio", "leptos", "wasm", "webassembly"]),
+    ("go", "Go", &["go", "golang", "goroutine", "goroutines"]),
+    ("jvm", "Java & Kotlin", &["java", "kotlin", "spring", "webflux", "jvm", "maven", "gradle"]),
+    ("js", "JavaScript", &["javascript", "typescript", "node", "nodejs", "js", "react", "nextjs", "angular"]),
+    ("python", "Python", &["python", "django", "fastapi", "pandas"]),
+    ("api", "APIs", &["api", "apis", "rest", "graphql", "grpc", "http", "webhook", "protobuf"]),
+    ("data", "Databases", &["sql", "postgresql", "postgres", "mysql", "oracle", "redis", "scylladb", "database", "databases", "db2"]),
+    ("queue", "Kafka & queues", &["kafka", "queue", "rabbitmq", "consumer", "producer"]),
+    ("ops", "Cloud & ops", &["docker", "kubernetes", "k8s", "aks", "eks", "azure", "aws", "nginx", "linux", "pm2", "cloudflare", "deploy", "deployment"]),
+    ("ai", "AI & LLMs", &["ai", "llm", "llms", "rag", "claude", "codex", "openai", "embedding", "embeddings", "prompt"]),
+    ("security", "Security", &["security", "jwt", "oauth", "auth", "authentication", "turnstile", "xss", "csrf", "tls"]),
+];
+
+/// Technology tags of a lesson, from its title, keywords and topic name.
+fn tags(lesson: &Lesson, shelf: &str) -> Vec<&'static str> {
+    let en = field(&lesson.html, r#"<strong lang="en">"#, '<');
+    let terms = field(&lesson.html, "data-terms=\"", '"');
+    let text = format!("{en} {terms} {shelf}").to_lowercase();
+    let words: std::collections::HashSet<&str> = text
+        .split(|c: char| !(c.is_alphanumeric() || c == '+'))
+        .filter(|w| !w.is_empty())
+        .collect();
+    TECHS
+        .iter()
+        .filter(|(_, _, keys)| keys.iter().any(|k| words.contains(k)))
+        .map(|(id, _, _)| *id)
+        .collect()
+}
+
+/// Filter buttons and the pager slot. Hidden until the Rust client starts,
+/// so without scripts the page simply lists every lesson.
+fn filters(area_counts: &[usize; 3], tech_counts: &[usize]) -> String {
+    let button = |kind: &str, id: &str, label: &str, count: Option<usize>| {
+        let pressed = if id.is_empty() { "true" } else { "false" };
+        let count = count.map_or(String::new(), |n| format!(" <small>{n}</small>"));
+        format!(r#"<button type="button" data-{kind}="{id}" aria-pressed="{pressed}">{label}{count}</button>"#)
+    };
+    let areas: String = AREAS
+        .iter()
+        .zip(area_counts)
+        .map(|((id, label), n)| button("area", id, label, Some(*n)))
+        .collect();
+    let techs: String = TECHS
+        .iter()
+        .zip(tech_counts)
+        .filter(|(_, n)| **n > 0)
+        .map(|((id, label, _), n)| button("tech", id, label, Some(*n)))
+        .collect();
+    format!(
+        r#"<div class="ws-filters" id="ws-filters" hidden>
+      <div class="ws-filter-row" role="group" aria-label="Area"><span class="ws-filter-label">Area</span>{}{areas}</div>
+      <div class="ws-filter-row" role="group" aria-label="Technology"><span class="ws-filter-label">Technology</span>{}{techs}</div>
+      <div class="ws-filter-row" role="group" aria-label="Sort"><span class="ws-filter-label">Sort</span>{}{}{}</div>
+    </div>"#,
+        button("area", "", "All", None),
+        button("tech", "", "All", None),
+        button("sort", "", "By topic", None),
+        button("sort", "new", "Newest first", None),
+        button("sort", "old", "Oldest first", None),
+    )
+}
+
 pub fn render(query: Option<&str>) -> String {
     let library = &*LIBRARY;
     let needle = query.unwrap_or("").trim().to_lowercase();
@@ -159,6 +244,14 @@ pub fn render(query: Option<&str>) -> String {
     let mut groups = String::new();
     let mut lessons = vec![String::new(); library.shelves.len()];
     let mut counts = vec![0; library.shelves.len()];
+    let mut area_counts = [0; 3];
+    let mut tech_counts = vec![0; TECHS.len()];
+    let added: std::collections::HashMap<&str, usize> = library
+        .lessons
+        .iter()
+        .enumerate()
+        .map(|(n, l)| (l.id.as_str(), n + 1))
+        .collect();
     for (i, j, lesson) in ordered(library) {
         if !needle.is_empty() {
             let haystack = html_escape::decode_html_entities(&lesson.html).to_lowercase();
@@ -171,7 +264,34 @@ pub fn render(query: Option<&str>) -> String {
         }
         assert!(lesson.html.contains(&format!("id=\"{}\"", lesson.id)));
         let summary = format!(r#"<summary><b class="lesson-number">{:02}</b>"#, j + 1);
-        lessons[i].push_str(&downloads(&lesson.html).replacen("<summary>", &summary, 1));
+        let lesson_tags = tags(lesson, &library.shelves[i]);
+        let lesson_area = area(i);
+        area_counts[AREAS.iter().position(|a| a.0 == lesson_area).unwrap()] += 1;
+        for t in &lesson_tags {
+            tech_counts[TECHS.iter().position(|x| x.0 == *t).unwrap()] += 1;
+        }
+        // Lessons are appended to library.json over time, so the position in
+        // that list is the order they were added: the newest has the highest.
+        let seq = added[lesson.id.as_str()];
+        let marked = lesson
+            .html
+            .replacen(
+                r#"<details class="entry""#,
+                &format!(
+                    r#"<details class="entry" data-area="{lesson_area}" data-tags="{}" data-seq="{seq}""#,
+                    lesson_tags.join(" ")
+                ),
+                1,
+            )
+            .replacen(
+                "</summary>",
+                &format!(
+                    r#"<span class="lesson-seq" title="Lesson {seq} of {} in the order added">#{seq}</span></summary>"#,
+                    library.lessons.len()
+                ),
+                1,
+            );
+        lessons[i].push_str(&downloads(&marked).replacen("<summary>", &summary, 1));
         lessons[i].push('\n');
         counts[i] += 1;
     }
@@ -211,7 +331,7 @@ pub fn render(query: Option<&str>) -> String {
         (
             "Courses & interview prep",
             "graduation",
-            vec![17, 14, 15, 16, 21, 22, 18, 19, 20],
+            COURSES.to_vec(),
         ),
         ("Programming essentials", "platform", (0..7).collect()),
         (
@@ -234,7 +354,8 @@ pub fn render(query: Option<&str>) -> String {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
         rail = rail.replace("href=\"#", "href=\"workspace.html#");
     }
-    groups.push_str(r#"<p class="no-results" id="no-results" hidden>No lessons match this search. Try fewer or shorter words, or browse the topics.</p>"#);
+    groups.push_str(r#"<p class="no-results" id="no-results" hidden>No lessons match this search or filter. Try fewer words, or choose All.</p>"#);
+    groups.push_str(r#"<div class="ws-pager" id="ws-pager" role="navigation" aria-label="Lesson pages" hidden></div>"#);
     if total == 0 {
         groups = groups.replace(" hidden>", ">");
     }
@@ -261,6 +382,7 @@ pub fn render(query: Option<&str>) -> String {
         );
     }
     let active = active.trim_end_matches(',');
+    let filters = filters(&area_counts, &tech_counts);
     format!(
         r##"<style>{active}{{background:var(--light);color:var(--teal);font-weight:600;box-shadow:inset 3px 0 var(--teal)}}</style>
 <main id="main" class="ws-layout" data-mode="{mode}">
@@ -268,6 +390,7 @@ pub fn render(query: Option<&str>) -> String {
     <p class="workspace-eyebrow">Engineering notes</p><h1 id="workspace-heading">Workspace</h1>
     <p class="workspace-summary">{total} lessons across {topics} topics on programming, systems, delivery and interview preparation. Lesson titles are in English; lesson content is in Thai.</p>
     {search}
+    {filters}
     {recent}
   </header>
   <div class="results ws-center" id="all">{groups}</div>

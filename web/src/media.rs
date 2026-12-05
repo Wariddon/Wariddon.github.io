@@ -144,7 +144,7 @@ pub fn film(slug: &str) -> String {
 
 pub fn interview() -> String {
     let video = player("highlight-en", 0.);
-    let cases = crate::content("interview", "body");
+    let cases = crate::pages::interview::cases();
     format!(
         r##"<main id="main" class="wrap native-interview">
 <div role="navigation" class="tools"><h1>Interview</h1><a href="#film">Career video</a><a href="presentation-short.html">Slides</a>

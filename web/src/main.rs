@@ -3,6 +3,8 @@ mod journal;
 mod library;
 mod media;
 mod nav;
+mod pages;
+mod profile;
 
 use axum::{
     Router,
@@ -16,11 +18,6 @@ use nav::NAV;
 use std::{collections::HashMap, fs};
 use tower_http::services::{ServeDir, ServeFile};
 
-fn content(name: &str, ext: &str) -> String {
-    fs::read_to_string(format!("web/content/{name}.{ext}"))
-        .unwrap()
-        .replace("\r\n", "\n")
-}
 fn filename(slug: &str, light: bool) -> String {
     format!("{slug}{}.html", if light { "-light" } else { "" })
 }
@@ -79,12 +76,17 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
         "presentation" => ("presentation-page", media::slides(slug.ends_with("short"))),
         "video" => ("video-page", media::film(slug)),
         "interview" => ("", media::interview()),
-        "resume" => ("document-page", content(base, "body")),
-        _ => ("", content(base, "body")),
+        "resume" if base == "resume-th" => (
+            "document-page",
+            pages::resume::render(profile::Lang::Th),
+        ),
+        "resume" => (
+            "document-page",
+            pages::resume::render(profile::Lang::En),
+        ),
+        "todo" => ("", pages::work_journal::render(light)),
+        _ => ("", pages::portfolio::render()),
     };
-    if light && page == "todo" {
-        body = body.replace("?theme=dark", "?theme=light");
-    }
     if light {
         body = body.replace(
             "action=\"workspace.html\"",
@@ -98,16 +100,13 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
         }
     }
     let theme = if light { "light" } else { "dark" };
-    let mut head = content(base, "head");
+    let meta = pages::meta::page(base);
     // Sub-pages share their section's head; give each its own tab title.
-    if let Some(sub) = media::subtitle(slug) {
-        let (before, after) = head.split_once("<title>").unwrap();
-        let (_, rest) = after.split_once(" | ").unwrap();
-        head = format!("{before}<title>{sub} | {rest}");
-    }
-    if !light {
-        head = head.replace("content=\"#173b38\"", "content=\"#0e0e0e\"");
-    }
+    let title = media::subtitle(slug).map(|sub| {
+        let site = meta.title.split_once(" | ").map_or(meta.title, |x| x.1);
+        format!("{sub} | {site}")
+    });
+    let head = meta.render(title, !light);
     let header =
         view! {<Header active=page.to_owned() slug=slug.to_owned() light=light/>}.to_html();
     let main = if page == "resume" {

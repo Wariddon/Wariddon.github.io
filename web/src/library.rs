@@ -151,7 +151,7 @@ fn search_form(query: &str, total: usize) -> String {
 }
 
 /// Topics shown under "Courses & interview prep", in directory order.
-const COURSES: &[usize] = &[23, 17, 14, 15, 16, 21, 22, 18, 19, 20];
+const COURSES: &[usize] = &[24, 23, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
 fn area(shelf: usize) -> &'static str {
@@ -336,7 +336,10 @@ pub fn render(query: Option<&str>) -> String {
         (
             "Systems & delivery",
             "server",
-            (7..14).chain(23..categories.len()).collect(),
+            (7..14)
+                .chain(23..categories.len())
+                .filter(|i| !COURSES.contains(i))
+                .collect(),
         ),
     ] {
         let links: String = indices

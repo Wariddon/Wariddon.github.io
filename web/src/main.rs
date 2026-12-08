@@ -1,4 +1,5 @@
 mod data;
+mod highlight;
 mod journal;
 mod library;
 mod media;

@@ -2,7 +2,7 @@
 @media screen {
   body { --edge: clamp(14px, 2vw, 36px); --control-border: #718c7d; }
   [data-theme="dark"] body { --control-border: #828282; }
-  [data-theme="dark"] :is(.presentation-page, .presentation-shell, .film-screen, .library .snippet) {
+  [data-theme="dark"] :is(.presentation-page, .presentation-shell, .film-screen) {
     background: var(--paper);
   }
   [data-theme="dark"] :is(.loading-note, .exit-presentation, .slide-arrow:not(:disabled):hover) {
@@ -72,7 +72,8 @@
   .results .entry > summary .lesson-subtitle { color: var(--muted); }
   .library :is(.answer a, .reader-rail small, .entry summary small, .lesson-check h3),
   .library .entry summary::after, .entry :is(.solution,.language-answer) > summary { color: var(--teal); }
-  .library .snippet { background: #1e352e; color: #effbf6; }
+  .library .snippet { background: #1e1e1e; color: #d4d4d4; }
+  [data-theme="dark"] .library .snippet { box-shadow: inset 0 0 0 1px #3c3c3c; }
   .library .snippet figcaption, .library .answer .snippet a { color: #a7edcb; }
   .entry > summary .lesson-subtitle { display: block; }
   .library :focus-visible { outline-color: var(--teal); }

@@ -290,7 +290,7 @@ pub fn render(query: Option<&str>) -> String {
                 ),
                 1,
             );
-        lessons[i].push_str(&downloads(&marked).replacen("<summary>", &summary, 1));
+        lessons[i].push_str(&crate::highlight::apply(&downloads(&marked)).replacen("<summary>", &summary, 1));
         lessons[i].push('\n');
         counts[i] += 1;
     }

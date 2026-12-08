@@ -1,0 +1,6 @@
+fastapi==0.165.2
+uvicorn==0.56.0
+httpx==0.29.0
+httpx2==2.18.1   # TestClient ของ Starlette ใช้ตัวนี้
+pytest==9.2.0
+tzdata==2026.6   # ฐานข้อมูล timezone สำหรับ Windows (zoneinfo)

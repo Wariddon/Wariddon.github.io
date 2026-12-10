@@ -1,0 +1,32 @@
+# smoke test ชุดเดียวกับบนเครื่อง แต่รันเป็น Job ใน cluster ยิงผ่าน Gateway (Traefik) จริง
+#   kubectl -n bookroom create configmap smoke-script --from-file=smoke.mjs=frontend/scripts/smoke.mjs
+#   kubectl -n bookroom apply -f deploy/k8s/smoke-job.yaml
+#   kubectl -n bookroom logs -f job/smoke
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: smoke
+spec:
+  backoffLimit: 0 # ล้มแล้วไม่ต้องลองซ้ำ อยากเห็นผลครั้งแรก
+  ttlSecondsAfterFinished: 600 # ลบ Job ทิ้งเองหลังจบ 10 นาที
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: smoke
+          image: node:22-alpine
+          command: ["node", "/scripts/smoke.mjs"]
+          env:
+            - { name: BASE_URL, value: http://traefik.traefik.svc.cluster.local }
+            # อ้าง api-config ตรง ๆ ไม่ได้: configMapGenerator ต่อท้ายชื่อด้วย hash (api-config-xxxxx)
+            # และ kustomize แก้ชื่อให้เฉพาะไฟล์ที่อยู่ใน kustomization เดียวกัน ไฟล์นี้ apply แยกจึงใส่ค่าเอง
+            - { name: SEED_PASSWORD, value: bookroom-demo-123 }
+          volumeMounts:
+            - { name: scripts, mountPath: /scripts }
+      volumes:
+        - name: scripts
+          configMap:
+            name: smoke-script

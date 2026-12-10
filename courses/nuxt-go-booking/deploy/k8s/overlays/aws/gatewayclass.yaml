@@ -1,0 +1,8 @@
+# GatewayClass ของ AWS Load Balancer Controller (v3 ขึ้นไป รองรับ Gateway API แบบ GA)
+# Gateway ที่ใช้ class นี้ = controller สร้าง Application Load Balancer ให้หนึ่งตัว
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: alb
+spec:
+  controllerName: gateway.k8s.aws/alb

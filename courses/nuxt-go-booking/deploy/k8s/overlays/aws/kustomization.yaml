@@ -1,0 +1,27 @@
+# AWS: EKS + ECR + RDS for PostgreSQL + ALB (AWS Load Balancer Controller ผ่าน Gateway API)
+# ยังไม่ได้รันบนบัญชีจริง (ต้องมีบัญชีและมีค่าใช้จ่าย) ตรวจแล้วว่า kustomize render ได้
+#   kubectl apply -k deploy/k8s/overlays/aws
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bookroom
+resources:
+  - namespace.yaml
+  - ../../base
+  - gatewayclass.yaml
+  - external-secret.yaml
+images:
+  # แทน 123456789012 และ region ด้วยของบัญชีจริง tag ใช้เลขเวอร์ชัน ไม่ใช้ latest
+  - name: bookroom-api
+    newName: 123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/bookroom-api
+    newTag: "1.0.0"
+  - name: bookroom-web
+    newName: 123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/bookroom-web
+    newTag: "1.0.0"
+patches:
+  - target: { kind: Gateway, name: bookroom }
+    patch: |-
+      - op: replace
+        path: /spec/gatewayClassName
+        value: alb
+  # ฐานข้อมูลอยู่นอก cluster (RDS) ให้ api ออกไปที่พอร์ต 5432 ได้ ส่วน Security Group ของ RDS
+  # ต้องเปิดรับจาก subnet ของ node/pod เท่านั้น

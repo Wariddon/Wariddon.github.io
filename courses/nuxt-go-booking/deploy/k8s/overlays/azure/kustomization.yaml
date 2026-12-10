@@ -1,0 +1,31 @@
+# Azure: AKS + ACR + Azure Database for PostgreSQL Flexible Server
+#        + Application Gateway for Containers (ผ่าน Gateway API)
+# ยังไม่ได้รันบนบัญชีจริง (ต้องมี subscription และมีค่าใช้จ่าย) ตรวจแล้วว่า kustomize render ได้
+#   kubectl apply -k deploy/k8s/overlays/azure
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bookroom
+resources:
+  - namespace.yaml
+  - ../../base
+  - external-secret.yaml
+  - application-load-balancer.yaml
+images:
+  - name: bookroom-api
+    newName: bookroomacr.azurecr.io/bookroom-api
+    newTag: "1.0.0"
+  - name: bookroom-web
+    newName: bookroomacr.azurecr.io/bookroom-web
+    newTag: "1.0.0"
+patches:
+  - target: { kind: Gateway, name: bookroom }
+    patch: |-
+      - op: replace
+        path: /spec/gatewayClassName
+        value: azure-alb-external # GatewayClass ที่ ALB Controller ของ Azure สร้างให้เอง
+      # บอกว่า Gateway นี้ใช้ Application Gateway for Containers ตัวไหน
+      - op: add
+        path: /metadata/annotations
+        value:
+          alb.networking.azure.io/alb-name: bookroom-alb
+          alb.networking.azure.io/alb-namespace: bookroom

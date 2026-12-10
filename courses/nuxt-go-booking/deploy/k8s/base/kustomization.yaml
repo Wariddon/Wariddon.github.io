@@ -1,0 +1,11 @@
+# ส่วนที่เหมือนกันทุกที่ (เครื่องตัวเอง, AWS, Azure) ส่วนที่ต่างกันอยู่ใน overlays/
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: bookroom
+resources:
+  - api.yaml
+  - web.yaml
+  - gateway.yaml
+  - networkpolicy.yaml

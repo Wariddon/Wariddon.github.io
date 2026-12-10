@@ -1,0 +1,38 @@
+# เครื่องตัวเอง (k3s / kind / Docker Desktop): ใช้ PostgreSQL ใน cluster และ Traefik เป็น Gateway
+#   kubectl apply -k deploy/k8s/overlays/local
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bookroom
+resources:
+  - namespace.yaml
+  - ../../base
+  - postgres.yaml
+images:
+  - { name: bookroom-api, newTag: dev }
+  - { name: bookroom-web, newTag: dev }
+secretGenerator:
+  # ค่าทดลองเท่านั้น ของจริงสร้าง Secret จาก secret manager (ดู overlays/aws, overlays/azure)
+  - name: bookroom-db
+    literals:
+      - password=bookroom-dev
+      - url=postgres://bookroom:bookroom-dev@postgres:5432/bookroom?sslmode=disable
+configMapGenerator:
+  - name: api-config
+    literals:
+      - SEED_PASSWORD=bookroom-demo-123
+      - COOKIE_SECURE=false # เปิดผ่าน http บนเครื่องตัวเอง
+patches:
+  - target: { kind: Gateway, name: bookroom }
+    patch: |-
+      - op: replace
+        path: /spec/gatewayClassName
+        value: traefik
+      # Traefik รับ Gateway ได้เฉพาะพอร์ตที่ตัวเองเปิดเป็น entrypoint (web = 8000)
+      # Service ของ Traefik แปลง 80 → 8000 ให้อีกที ผู้ใช้จึงยังเข้าทางพอร์ต 80
+      - op: replace
+        path: /spec/listeners/0/port
+        value: 8000
+  - target: { kind: Deployment, name: api }
+    patch: |-
+      - op: remove
+        path: /spec/template/spec/containers/0/env/1

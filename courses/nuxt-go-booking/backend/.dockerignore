@@ -1,0 +1,4 @@
+.devdb
+*.exe
+.env
+.env.*

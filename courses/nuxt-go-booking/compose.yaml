@@ -1,0 +1,45 @@
+# ทั้งระบบในคำสั่งเดียว: docker compose up -d --build แล้วเปิด http://localhost:3500
+name: bookroom
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bookroom
+      POSTGRES_USER: bookroom
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bookroom-dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data # ข้อมูลอยู่รอดแม้ลบ container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookroom -d bookroom"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # ไม่มี ports: ฐานข้อมูลเข้าถึงได้เฉพาะใน network ของ compose
+
+  api:
+    build: ./backend
+    image: bookroom-api:dev
+    environment:
+      DATABASE_URL: postgres://bookroom:${POSTGRES_PASSWORD:-bookroom-dev}@db:5432/bookroom?sslmode=disable
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    depends_on:
+      db:
+        condition: service_healthy # รอให้ PostgreSQL พร้อมก่อน ไม่ใช่แค่ container เริ่ม
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    image: bookroom-web:dev
+    environment:
+      NUXT_API_BASE: http://api:8088 # ชื่อ service = ชื่อ DNS ใน network ของ compose
+    ports:
+      - "127.0.0.1:3500:3000" # เปิดแค่ตัวนี้ และเฉพาะเครื่องตัวเอง
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

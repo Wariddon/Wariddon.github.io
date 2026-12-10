@@ -1,0 +1,9 @@
+# แบบ "managed by ALB Controller": สร้าง resource นี้แล้ว ALB Controller ไปสร้าง
+# Application Gateway for Containers ใน subnet ที่ delegate ไว้ให้ (ดู deploy/azure.md)
+apiVersion: alb.networking.azure.io/v1
+kind: ApplicationLoadBalancer
+metadata:
+  name: bookroom-alb
+spec:
+  associations:
+    - /subscriptions/<SUB_ID>/resourceGroups/rg-bookroom/providers/Microsoft.Network/virtualNetworks/<AKS_VNET>/subnets/subnet-alb

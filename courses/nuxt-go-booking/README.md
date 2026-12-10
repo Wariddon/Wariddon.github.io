@@ -55,6 +55,23 @@ npm run build; $env:PORT = "3500"; npm start
 npm run smoke          # อีกหน้าต่าง: 35 ข้อผ่าน Nuxt → Go → PostgreSQL
 ```
 
+## Docker และ Kubernetes
+
+```powershell
+# ทั้งระบบใน container (PostgreSQL + Go + Nuxt) แล้วเปิด http://localhost:3500
+$env:SEED_PASSWORD = "bookroom-demo-123"
+docker compose up -d --build
+```
+
+```powershell
+# Kubernetes บนเครื่อง (k3s / kind / Docker Desktop) ต้องมี Gateway API controller (คอร์สใช้ Traefik)
+kubectl apply -k deploy/k8s/overlays/local
+```
+
+- `backend/Dockerfile`, `frontend/Dockerfile`: multi-stage, รันเป็น UID ที่ไม่ใช่ root, มี HEALTHCHECK
+- `deploy/k8s/base`: Deployment + probe, Service, PDB, HPA, Gateway API, NetworkPolicy
+- `deploy/k8s/overlays/{local,aws,azure}`: ส่วนที่ต่างกันในแต่ละที่ · `deploy/aws.md`, `deploy/azure.md`: ขั้นตอนบน cloud (ยังไม่ได้รันบนบัญชีจริง)
+
 ## โครงสร้าง
 
 ```

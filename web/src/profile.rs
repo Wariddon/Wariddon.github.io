@@ -281,22 +281,6 @@ pub const PROJECTS: &[Project] = &[
             th: "ผมพัฒนาเบราว์เซอร์บน Windows ด้วย Rust โดยใช้ WebView2 แสดงหน้าเว็บ ระบบจะพักแท็บที่ไม่ได้ใช้งานและคืนหน่วยความจำเมื่อพักไว้นาน ยกเว้นแท็บที่กำลังเล่นเสียง",
         },
     },
-    Project {
-        name: "Tax Calculation API",
-        url: "https://github.com/Wariddon/assessment-tax-go",
-        about: T {
-            en: "For a Go assessment, I built an API with Echo that calculates tax for individual requests and CSV uploads. I wrote tests for the calculation logic.",
-            th: "ผมพัฒนา API ด้วย Go และ Echo ในแบบทดสอบการเขียนโปรแกรม รองรับการคำนวณภาษีทีละรายการและการอัปโหลดไฟล์ CSV พร้อมเขียนชุดทดสอบการคำนวณ",
-        },
-    },
-    Project {
-        name: "Go Vault Client",
-        url: "https://github.com/Wariddon/go-vault-local",
-        about: T {
-            en: "I wrote a small Go client to practise reading application secrets from a local HashiCorp Vault instance running in Docker.",
-            th: "ผมเขียนโปรแกรมด้วย Go เพื่อทดลองอ่านค่าลับของแอปพลิเคชันจาก HashiCorp Vault ที่รันด้วย Docker บนเครื่องส่วนตัว",
-        },
-    },
 ];
 
 pub struct Skill {

@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=2a9d0e762f21",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=d2d824204f96",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=6c9c67ae0849",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=0b546cedafd5",
     }
 }
 

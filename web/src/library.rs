@@ -132,7 +132,7 @@ pub fn search_index() -> String {
 }
 
 fn search_form(query: &str, total: usize) -> String {
-    let placeholder = format!("Search {total} lessons · ไทย / English");
+    let placeholder = "Search · ค้นหาบทเรียน";
     view! {
         <form class="lesson-search" role="search" method="get" action="workspace.html">
             <label class="visually-hidden" for="lesson-search">"Search lessons"</label>
@@ -143,7 +143,7 @@ fn search_form(query: &str, total: usize) -> String {
                 <button type="submit">"Search"</button>
             </div>
             <p id="search-status" class="search-status" role="status" aria-live="polite">
-                "Search in English or Thai, for example "<kbd>"Kafka"</kbd>", "<kbd>"WebFlux"</kbd>" or "<kbd lang="th">"แพตช์"</kbd>"."
+                {format!("{total} lessons · English / ไทย")}
             </p>
         </form>
     }
@@ -151,6 +151,41 @@ fn search_form(query: &str, total: usize) -> String {
 }
 
 /// Topics shown under "Courses & interview prep", in directory order.
+const TOPIC_INTROS: &[&str] = &[
+    "ค่า null กับเลขศูนย์อาจทำให้โปรแกรมตัดสินใจคนละทาง ลองไล่จากความหมายของข้อมูล ไปถึงจุดที่ควรจัดการข้อผิดพลาดและวิธีเก็บเงินกับเวลา",
+    "เริ่มจากคำถามว่าต้องค้น เพิ่ม หรือตรวจค่าซ้ำบ่อยที่สุด คำตอบจะช่วยเลือกโครงสร้างข้อมูล ก่อนขยับไปค้นข้อมูลที่เรียงแล้วและสำรวจ Tree กับ Graph",
+    "เมื่อลองเขียนเงื่อนไขเดียวกันในหลายภาษา สิ่งที่ต่างกันคือชนิดข้อมูล วิธีรัน และวิธีทดสอบ ตัวอย่างในหัวข้อนี้พาเห็นความต่างเหล่านั้นผ่านงานเล็ก ๆ",
+    "เมื่อแอปช้าหรือมองไม่เห็นอุปกรณ์ ให้ตามเส้นทางตั้งแต่ process ไปถึงทรัพยากรของเครื่อง แล้วใช้สิ่งที่วัดได้แยกสาเหตุ",
+    "ตามการกรอกฟอร์มหนึ่งครั้งตั้งแต่กดแป้นพิมพ์ ผ่านการตรวจข้อมูล จนถึงการบันทึก จะเห็นว่าข้อผิดพลาดที่หน้าเว็บกับการส่งคำขอซ้ำต้องจัดการคนละจุด",
+    "เริ่มที่สัญญาระหว่างผู้เรียกกับ API ทั้ง method, status และข้อมูลที่ต้องส่ง แล้วค่อยเปรียบเทียบว่า REST, GraphQL หรือ gRPC เหมาะกับสัญญาแบบไหน",
+    "ก่อนแก้ SQL ให้ระบุก่อนว่าหนึ่งแถวแทนอะไร หลักเดียวกันช่วยอธิบายทั้งแถวที่เพิ่มหลัง JOIN งานที่รันซ้อน และข้อมูลเก่าที่ต้องอ่านย้อนหลัง",
+    "การแยก service เปลี่ยนทั้งขอบเขตข้อมูลและวิธีส่งงาน ลองตามคำขอข้ามส่วนต่าง ๆ เพื่อดูว่าแต่ละส่วนรับผิดชอบอะไร",
+    "ตามการเปลี่ยนโค้ดจาก diff ในเครื่องไปถึง commit ที่ใช้งานจริง แต่ละช่วงมีหลักฐานให้ตรวจว่าของที่ปล่อยตรงกับของที่ทีมทดสอบ",
+    "เลือกขอบเขตทดสอบจากอาการที่ต้องการจับ แล้วใช้ผลจากแต่ละ environment ช่วยแยกว่าโค้ด ข้อมูล หรือการตั้งค่าต่างกันตรงไหน",
+    "การยืนยันตัวตนเป็นเพียงจุดเริ่มต้น ตามต่อว่าบัญชีมีสิทธิ์อะไร การเชื่อมต่อเข้ารหัสตรงไหน และหลังเปลี่ยน credential ยังเข้าใช้งานได้อย่างไร",
+    "มองการ deploy เป็นงานที่ต้องตรวจผลและย้อนกลับได้ กรณีตัวอย่างพาไล่ตั้งแต่ pipeline จนถึงปัญหาที่ผู้ใช้ปลายทางพบ",
+    "ใช้ diff และผลทดสอบเป็นหลักฐานในการรับงานจาก AI เมื่อส่งต่องานระหว่างเครื่องมือ ให้ตรวจด้วยว่าแต่ละตัวเข้าถึงข้อมูลและทำอะไรได้บ้าง",
+    "กรณีงานจริงในหัวข้อนี้ฝึกแยกสิ่งที่ระบบรายงานออกจากผลที่ผู้ใช้ได้รับ เช่น คิวจบแล้วต้องตรวจอะไรต่อถึงจะยืนยันการส่งมอบได้",
+    "ค่อย ๆ สร้างร้านค้าจากโปรแกรม Go ตัวแรก เมื่อเปลี่ยนที่เก็บข้อมูลจะเห็นประโยชน์ของ interface ก่อนทดสอบและ build ร้านทั้งระบบ",
+    "เริ่มจากรัน Rust แล้วต่อยอดเป็นร้านค้าที่บันทึกทั้งสต็อกและคำสั่งซื้อใน SQLite จากนั้นใช้หน้า Next.js ตรวจการทำงานตั้งแต่ต้นจนจบ",
+    "เริ่มจากกฎว่าออเดอร์สถานะไหนยกเลิกได้ แล้วค่อยย้ายจากการเรียก method ตรง ๆ ไปเป็นลำดับงานใน Mono เมื่อเข้าใจว่าแต่ละขั้นคืนค่าหรือคืน Mono จะเลือก map กับ flatMap และเขียนเทสต์ได้ง่ายขึ้น",
+    "ใช้ตำแหน่งที่สมัครกำหนดเรื่องที่จะซ้อม จากนั้นลองแก้โจทย์พร้อมพูดเหตุผลออกเสียง แล้วใช้ mock interview ตรวจว่าช่วงไหนยังอธิบายไม่ชัด",
+    "เริ่มจากข้อจำกัดของระบบก่อนเลือก pattern แล้วใช้ตัวอย่าง parser และร้านค้าที่กำลังโตเปรียบเทียบต้นทุนของแต่ละทางเลือก",
+    "ไล่จากการเลือกโมเดลให้เหมาะกับงาน ลงไปดูว่าโมเดลเลือก token ถัดไปอย่างไร แล้วกลับมาวัดคุณภาพของฟีเจอร์ก่อนปล่อย",
+    "เมื่อ agent หลายตัวใช้ความจำร่วมกัน ให้เริ่มออกแบบจากคำถามที่ต้องอ่านจริง แล้วจึงกำหนด partition และรูปแบบจัดเก็บใน ScyllaDB",
+    "ตามโค้ด Java จากต้นทางไปถึง CPU แล้วดูว่าเมื่อหลาย thread เห็นข้อมูลเดียวกัน กฎของ JVM ช่วยรับประกันอะไรได้บ้าง",
+    "เว็บนี้ใช้ Rust สร้างไฟล์ที่นำขึ้นเว็บได้โดยตรง ลองตามจากการ export ไปจนถึงการเทียบพฤติกรรมก่อนและหลังย้ายระบบ",
+    "เริ่มจากโปรเจกต์ Node.js ที่รันได้ ฝึกโครงสร้างข้อมูลกับ HTTP แล้วนำทักษะเหล่านั้นมารวมกันในโจทย์สัมภาษณ์และงาน take-home",
+    "เริ่มจากชนิดข้อมูลและการยืมค่า ก่อนใช้ trait อธิบายพฤติกรรมร่วม เมื่อถึงงานหลาย thread จะเห็นว่า ownership มีผลต่อการแชร์ข้อมูลอย่างไร",
+    "ตามคำขอจากหน้าเว็บไปยังบริการของ Cloudflare ดูว่าส่วนไหนต้องจัดหาเอง แล้วจึงเพิ่มการตรวจคำขอและติดตามผลตอนใช้งานจริง",
+    "เตรียม environment ที่รันโจทย์ซ้ำได้ก่อน แล้วฝึกเลือก list, dict หรือ set ให้เหมาะกับงาน ปิดท้ายด้วยการอ่านและวิจารณ์โค้ด FastAPI",
+    "เริ่มจากอ่าน route ของ App Router แล้วตามข้อมูลจากการเรนเดอร์ไปถึง cache เมื่อแก้ข้อมูลจะอธิบายได้ว่าจุดไหนต้อง revalidate",
+    "เริ่มที่ปัญหาการส่งกุญแจให้ถึงอีกฝ่ายอย่างปลอดภัย แล้วตามไปดูบทบาทของ RSA ในการตรวจลายเซ็น ก่อนวางแผนเปลี่ยนอัลกอริทึมในระบบเดิม",
+    "สร้างระบบ helpdesk โดยให้หน้าเว็บและ API อยู่ใน Nuxt โปรเจกต์เดียว เมื่อเดินตามการส่งฟอร์มหนึ่งครั้งจะเห็นว่า schema และสิทธิ์ต้องตรวจที่ไหน",
+    "ตามคำขอจองห้องจาก Nuxt ผ่าน Go ลง PostgreSQL โดยแยกกฎเวลาและการจองออกมาทดสอบได้ ก่อนลองทั้งระบบผ่านหน้าเว็บ",
+    "เริ่มจากสิ่งที่อยู่ใน image ของ BookRoom แล้วตามไปว่า Kubernetes จัดการ config และข้อมูลถาวรอย่างไร ก่อนนำ image เดิมผ่าน pipeline ไปใช้งานจริง",
+];
+
 const COURSES: &[usize] = &[24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
@@ -323,7 +358,8 @@ pub fn render(query: Option<&str>) -> String {
         active.push_str(&format!(
             r##"#main:has(#shelf-{i}:target,#shelf-{i} :target) .ws-topics a[href="#shelf-{i}"],"##
         ));
-        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="show-all" href="#all">Show all topics</a></header>{order}{}</section>"##, lessons[i]));
+        let intro = TOPIC_INTROS.get(i).copied().unwrap_or("");
+        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="read-topic" href="#shelf-{i}">Read topic</a><a class="show-all" href="#all">All lessons</a></header><p class="topic-intro" lang="th">{intro}</p>{order}{}</section>"##, lessons[i]));
     }
     let mut directory = String::new();
     let paths: &[(&str, &[usize])] = &[
@@ -346,7 +382,7 @@ pub fn render(query: Option<&str>) -> String {
             }
         }
         if count > 0 {
-            directory.push_str(&format!(r#"<details class="learning-path"><summary>{name}<small>{count} lessons</small></summary><section>{links}</section></details>"#));
+            directory.push_str(&format!(r#"<section class="lesson-track"><h3>{name}</h3>{links}</section>"#));
         }
     }
     for (i, link) in categories.iter().enumerate() {
@@ -356,7 +392,7 @@ pub fn render(query: Option<&str>) -> String {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
     }
     groups.push_str(r#"<p class="no-results" id="no-results" hidden>No lessons match this search or filter. Try fewer words, or choose All.</p>"#);
-    groups.push_str(r#"<div class="ws-pager" id="ws-pager" role="navigation" aria-label="Lesson pages" hidden></div>"#);
+
     if total == 0 {
         groups = groups.replace(" hidden>", ">");
     }
@@ -391,8 +427,7 @@ pub fn render(query: Option<&str>) -> String {
     <h1 id="workspace-heading">Workspace</h1>
     {search}
     <div role="navigation" class="ws-topics learning-paths" aria-label="Browse lessons">
-      <div class="path-heading"><h2>Browse lessons</h2><a class="ws-all" href="#all">All lessons ({total})</a></div>
-      <div class="path-list">{directory}</div>
+      <div class="catalog-bar"><details class="topic-picker"><summary>Browse by topic</summary><div class="path-list">{directory}</div></details><a class="ws-all" href="workspace.html">All {total} lessons</a></div>
     </div>
     <details class="search-options"><summary>Filters and sort</summary>{filters}</details>
     {recent}

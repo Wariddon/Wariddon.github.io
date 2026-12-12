@@ -1,10 +1,4 @@
-//! The Workspace lesson list: search, Area and Technology filters, topic
-//! selection and pages of 20 lessons. All of it is one view state; every
-//! change recomputes which lessons match and which page is shown, and keeps
-//! the state in the address bar (`?q=&area=&tech=&page=` plus `#shelf-N`).
-//!
-//! Without this module the page still lists every lesson (filters and the
-//! pager stay hidden) and topic links work through CSS `:target`.
+//! Search and filter the full Workspace catalogue, keeping shareable views in the URL.
 
 use crate::dom::{by_id, on, query, query_all, window};
 use crate::search::Index;
@@ -18,7 +12,7 @@ use wasm_bindgen_futures::{JsFuture, spawn_local};
 use web_sys::{Element, HtmlDetailsElement, HtmlElement, HtmlInputElement, Response, Url};
 
 const INDEX_URL: &str = "assets/search/index.txt";
-const PAGE_SIZE: usize = 20;
+
 
 struct Lesson {
     el: HtmlElement,
@@ -43,7 +37,7 @@ struct View {
     topic: String,
     /// `""` by topic, `"new"` newest first, `"old"` oldest first.
     sort: String,
-    page: usize,
+
 }
 
 struct Catalog {
@@ -54,7 +48,7 @@ struct Catalog {
     status: Element,
     main: Element,
     no_results: Option<HtmlElement>,
-    pager: HtmlElement,
+
     filters: Vec<Element>,
     /// Side panel: `(shelf-N, link)` per topic, plus the "All lessons" link.
     topic_links: Vec<(String, Element)>,
@@ -86,32 +80,9 @@ impl Catalog {
             && (v.topic.is_empty() || l.topic == v.topic)
     }
 
-    /// Side panel topics: counts follow the search and filters (not the
-    /// chosen topic), empty topics fade, and the chosen one is marked.
     fn render_topics(&self) {
         let v = self.view.borrow();
-        let unscoped = View {
-            topic: String::new(),
-            query: String::new(),
-            hits: v.hits.clone(),
-            area: v.area.clone(),
-            tech: v.tech.clone(),
-            sort: String::new(),
-            page: 0,
-        };
-        let mut per_topic: HashMap<&str, usize> = HashMap::new();
-        let mut total = 0;
-        for (i, lesson) in self.lessons.iter().enumerate() {
-            if self.matches(i, &unscoped) {
-                *per_topic.entry(lesson.topic.as_str()).or_default() += 1;
-                total += 1;
-            }
-        }
-        let mark = |link: &Element, count: usize, current: bool| {
-            if let Some(small) = link.query_selector("small").ok().flatten() {
-                small.set_text_content(Some(&count.to_string()));
-            }
-            let _ = link.class_list().toggle_with_force("is-empty", count == 0);
+        let mark = |link: &Element, current: bool| {
             if current {
                 let _ = link.set_attribute("aria-current", "true");
             } else {
@@ -119,11 +90,10 @@ impl Catalog {
             }
         };
         for (topic, link) in &self.topic_links {
-            let n = per_topic.get(topic.as_str()).copied().unwrap_or(0);
-            mark(link, n, *topic == v.topic);
+            mark(link, *topic == v.topic);
         }
         if let Some(all) = &self.all_link {
-            mark(all, total, v.topic.is_empty());
+            mark(all, v.topic.is_empty() && v.area.is_empty() && v.tech.is_empty() && v.query.is_empty());
         }
     }
 
@@ -207,18 +177,7 @@ impl Catalog {
 
     fn render(&self) {
         let matched = self.matched();
-        let pages = matched.len().div_ceil(PAGE_SIZE).max(1);
-        let page = {
-            let mut v = self.view.borrow_mut();
-            v.page = v.page.min(pages - 1);
-            v.page
-        };
-        let shown: HashSet<usize> = matched
-            .iter()
-            .skip(page * PAGE_SIZE)
-            .take(PAGE_SIZE)
-            .copied()
-            .collect();
+        let shown: HashSet<usize> = matched.iter().copied().collect();
         for (i, lesson) in self.lessons.iter().enumerate() {
             lesson.el.set_hidden(!shown.contains(&i));
         }
@@ -250,12 +209,11 @@ impl Catalog {
         if let Some(n) = &self.no_results {
             n.set_hidden(!matched.is_empty());
         }
-        let page_list: Vec<usize> = matched.iter().skip(page * PAGE_SIZE).take(PAGE_SIZE).copied().collect();
-        self.render_onpage(&page_list);
+        self.render_onpage(&matched);
         self.render_topics();
         self.render_status(matched.len());
         self.render_filters();
-        self.render_pager(page, pages, matched.len());
+
         self.remember();
     }
 
@@ -308,41 +266,6 @@ impl Catalog {
         }
     }
 
-    fn render_pager(&self, page: usize, pages: usize, total: usize) {
-        self.pager.set_hidden(pages <= 1);
-        if pages <= 1 {
-            self.pager.set_inner_html("");
-            return;
-        }
-        let first = page * PAGE_SIZE + 1;
-        let last = ((page + 1) * PAGE_SIZE).min(total);
-        let mut html = format!(r#"<span class="ws-pager-range">{first}–{last} of {total}</span>"#);
-        let button = |to: usize, label: &str, current: bool, disabled: bool| {
-            let mut attrs = format!(r#"type="button" data-page="{to}""#);
-            if current {
-                attrs.push_str(r#" aria-current="page""#);
-            }
-            if disabled {
-                attrs.push_str(" disabled");
-            }
-            format!("<button {attrs}>{label}</button>")
-        };
-        html.push_str(&button(page.saturating_sub(1), "‹ Prev", false, page == 0));
-        // 1 … 4 5 6 … 13: first, last and two either side of the current page.
-        let mut last_shown = None;
-        for p in 0..pages {
-            if p == 0 || p + 1 == pages || p.abs_diff(page) <= 1 {
-                if last_shown.is_some_and(|l: usize| p > l + 1) {
-                    html.push_str(r#"<span class="ws-pager-gap" aria-hidden="true">…</span>"#);
-                }
-                html.push_str(&button(p, &(p + 1).to_string(), p == page, false));
-                last_shown = Some(p);
-            }
-        }
-        html.push_str(&button((page + 1).min(pages - 1), "Next ›", false, page + 1 == pages));
-        self.pager.set_inner_html(&html);
-    }
-
     /// Keep the view in the address bar so it can be shared or bookmarked.
     fn remember(&self) {
         let Ok(url) = Url::new(&window().location().href().unwrap_or_default()) else {
@@ -362,11 +285,7 @@ impl Catalog {
                 params.set(name, value);
             }
         }
-        if v.page == 0 {
-            params.delete("page");
-        } else {
-            params.set("page", &(v.page + 1).to_string());
-        }
+        params.delete("page");
         if let Ok(history) = window().history() {
             let _ = history.replace_state_with_url(&JsValue::NULL, "", Some(&url.href()));
         }
@@ -419,7 +338,6 @@ impl Catalog {
             let mut v = self.view.borrow_mut();
             v.query = q;
             v.hits = Some(hits);
-            v.page = 0;
         }
         self.render();
     }
@@ -429,15 +347,19 @@ impl Catalog {
     fn follow_hash(&self) {
         let hash = window().location().hash().unwrap_or_default();
         let target = hash.trim_start_matches('#');
-        if target.starts_with("shelf-") {
-            let mut v = self.view.borrow_mut();
-            v.topic = target.to_owned();
-            v.page = 0;
-        } else if target == "all" || target.is_empty() {
-            let mut v = self.view.borrow_mut();
-            if target == "all" {
-                v.topic.clear();
-                v.page = 0;
+        if target.starts_with("shelf-") || target == "all" {
+            *self.view.borrow_mut() = View::default();
+            self.input.set_value("");
+            if target != "all" {
+                self.view.borrow_mut().topic = target.to_owned();
+            }
+            for lesson in &self.lessons {
+                if let Some(details) = lesson.el.dyn_ref::<HtmlDetailsElement>() {
+                    details.set_open(lesson.topic == target);
+                }
+            }
+            if let Some(picker) = query(".topic-picker").and_then(|e| e.dyn_into::<HtmlDetailsElement>().ok()) {
+                picker.set_open(false);
             }
         } else if let Some(&i) = self.by_id.get(target) {
             let visible = self.matches(i, &self.view.borrow());
@@ -445,10 +367,6 @@ impl Catalog {
                 let mut v = self.view.borrow_mut();
                 *v = View::default();
                 self.input.set_value("");
-            }
-            let matched = self.matched();
-            if let Some(pos) = matched.iter().position(|&m| m == i) {
-                self.view.borrow_mut().page = pos / PAGE_SIZE;
             }
             self.render();
             let lesson = &self.lessons[i].el;
@@ -461,6 +379,9 @@ impl Catalog {
             return;
         }
         self.render();
+        if target.starts_with("shelf-") {
+            if let Some(section) = by_id(target) { section.scroll_into_view(); }
+        }
     }
 }
 
@@ -526,12 +447,12 @@ fn collect_lessons() -> (Vec<Lesson>, HashMap<String, usize>) {
 }
 
 pub fn init() {
-    let (Some(form), Some(input), Some(status), Some(main), Some(pager)) = (
+    let (Some(form), Some(input), Some(status), Some(main)) = (
         query(".lesson-search"),
         by_id("lesson-search").and_then(|e| e.dyn_into::<HtmlInputElement>().ok()),
         by_id("search-status"),
         by_id("main"),
-        by_id("ws-pager").and_then(|e| e.dyn_into::<HtmlElement>().ok()),
+
     ) else {
         return;
     };
@@ -546,10 +467,6 @@ pub fn init() {
             .map(|u| param(u, "sort"))
             .filter(|s| s == "new" || s == "old")
             .unwrap_or_default(),
-        page: url
-            .as_ref()
-            .and_then(|u| param(u, "page").parse::<usize>().ok())
-            .map_or(0, |p| p.saturating_sub(1)),
         ..View::default()
     };
     if let Some(q) = url.as_ref().map(|u| param(u, "q")).filter(|q| !q.is_empty()) {
@@ -574,7 +491,7 @@ pub fn init() {
         input: input.clone(),
         status,
         main,
-        pager,
+
     });
     if let Some(bar) = by_id("ws-filters") {
         set_hidden(&bar, false);
@@ -619,30 +536,8 @@ pub fn init() {
                 let value = b.get_attribute(attr).unwrap_or_default();
                 // Sort is a choice of three; filters toggle back to All.
                 *slot = if *slot == value && !sort { String::new() } else { value };
-                v.page = 0;
             }
             c.render();
-        });
-    }
-    // Pager: event delegation, since its buttons are rebuilt on every render.
-    {
-        let c = catalog.clone();
-        on(&catalog.pager.clone(), "click", move |e| {
-            let Some(button) = e
-                .target()
-                .and_then(|t| t.dyn_into::<Element>().ok())
-                .and_then(|t| t.closest("button[data-page]").ok().flatten())
-            else {
-                return;
-            };
-            let Some(page) = button.get_attribute("data-page").and_then(|p| p.parse().ok()) else {
-                return;
-            };
-            c.view.borrow_mut().page = page;
-            c.render();
-            if let Some(list) = by_id("all") {
-                list.scroll_into_view();
-            }
         });
     }
     {

@@ -321,3 +321,13 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 #main[data-topic] #all .entry .answer {max-width:82ch;line-height:1.7;padding-inline:4px}
 #main[data-topic] #all .lesson-neighbors {display:none}
 .topic-intro{display:none}#main[data-topic] .topic-intro,.lesson-group:target .topic-intro{display:block;max-width:75ch;line-height:1.75;margin:12px 4px;color:var(--ink)}
+
+/* Keep long examples inside the reader on narrow screens. */
+@media screen and (max-width:999px) {
+  body.library .ws-head { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ws-head > *, #all .topic-head h2, #all .entry > summary > span { min-width:0; overflow-wrap:anywhere; }
+  #all .entry .answer { box-sizing:border-box; overflow-wrap:anywhere; overflow-x:auto; }
+  #all .answer .lesson-figure { margin-inline:0; max-width:100%; box-sizing:border-box; }
+  #all .answer :is(pre,.fig-scroll) { max-width:100%; overflow-x:auto; }
+  #all .answer img { max-width:100%; height:auto; }
+}

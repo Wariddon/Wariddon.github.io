@@ -261,16 +261,40 @@ pub const PROJECTS: &[Project] = &[
         name: "Git Deck",
         url: "https://github.com/Wariddon/git-deck",
         about: T {
-            en: "I built a Windows dashboard that shows the current branch and pending changes for several Git repositories in one place.",
-            th: "ผมพัฒนาเครื่องมือบน Windows ให้ดู branch ปัจจุบันและรายการแก้ไขที่ยังไม่ได้ commit ของหลายโปรเจกต์ได้ในหน้าเดียว",
+            en: "I built a Windows dashboard that shows the current branch and uncommitted changes across multiple repositories. A local PowerShell service reads the Git status for each repository.",
+            th: "ผมพัฒนาเครื่องมือบน Windows สำหรับดู branch ปัจจุบันและรายการที่ยังไม่ได้ commit ของหลายโปรเจกต์ในหน้าเดียว โดยใช้ PowerShell อ่านสถานะ Git จากแต่ละโปรเจกต์",
         },
     },
     Project {
         name: "AI Deck",
         url: "https://github.com/Wariddon/ai-deck",
         about: T {
-            en: "I built a Windows app that lets me reopen Codex CLI and Claude Code sessions and pass code changes and test results from one tool to the other.",
-            th: "ผมพัฒนาแอปบน Windows ให้เปิดบทสนทนาเดิมใน Codex CLI และ Claude Code แล้วส่งโค้ดที่แก้ไขพร้อมผลทดสอบให้อีกเครื่องมือช่วยตรวจได้",
+            en: "I built a Windows app that resumes Codex CLI and Claude Code sessions. I can send code changes and test results from one tool to the other for review.",
+            th: "ผมพัฒนาแอปบน Windows สำหรับเปิดบทสนทนาเดิมใน Codex CLI และ Claude Code และส่งโค้ดที่แก้ไขพร้อมผลทดสอบให้อีกเครื่องมือช่วยตรวจ",
+        },
+    },
+    Project {
+        name: "WRisp",
+        url: "https://github.com/Wariddon/WRisp",
+        about: T {
+            en: "I built a Windows browser in Rust using WebView2 to display pages. It pauses inactive tabs and releases their resources after longer periods of inactivity. Tabs playing audio stay active.",
+            th: "ผมพัฒนาเบราว์เซอร์บน Windows ด้วย Rust โดยใช้ WebView2 แสดงหน้าเว็บ ระบบจะพักแท็บที่ไม่ได้ใช้งานและคืนหน่วยความจำเมื่อพักไว้นาน ยกเว้นแท็บที่กำลังเล่นเสียง",
+        },
+    },
+    Project {
+        name: "Tax Calculation API",
+        url: "https://github.com/Wariddon/assessment-tax-go",
+        about: T {
+            en: "For a Go assessment, I built an API with Echo that calculates tax for individual requests and CSV uploads. I wrote tests for the calculation logic.",
+            th: "ผมพัฒนา API ด้วย Go และ Echo ในแบบทดสอบการเขียนโปรแกรม รองรับการคำนวณภาษีทีละรายการและการอัปโหลดไฟล์ CSV พร้อมเขียนชุดทดสอบการคำนวณ",
+        },
+    },
+    Project {
+        name: "Go Vault Client",
+        url: "https://github.com/Wariddon/go-vault-local",
+        about: T {
+            en: "I wrote a small Go client to practise reading application secrets from a local HashiCorp Vault instance running in Docker.",
+            th: "ผมเขียนโปรแกรมด้วย Go เพื่อทดลองอ่านค่าลับของแอปพลิเคชันจาก HashiCorp Vault ที่รันด้วย Docker บนเครื่องส่วนตัว",
         },
     },
 ];
@@ -463,12 +487,20 @@ const BULLETS_0: &[T] = &[
         th: "ร่วมพัฒนาระบบส่งรายงานป้องกันการฟอกเงิน (AML) รายเดือนทางอีเมล ระบบแจ้งให้ทีมทราบว่าเดือนนั้นไม่มีข้อมูลหรือส่งอีเมลไม่สำเร็จ",
     },
     T {
-        en: "Worked with the team on customer address updates. Editing other details leaves the address unchanged unless the customer asks to remove it.",
-        th: "ร่วมปรับ API ให้เก็บที่อยู่เดิมไว้เมื่อลูกค้าแก้ไขข้อมูลส่วนอื่น ระบบจะลบที่อยู่เฉพาะเมื่อมีคำขอให้ลบ",
+        en: "Updated address validation and kept the existing address when customers edited unrelated fields.",
+        th: "ปรับการตรวจสอบที่อยู่และเก็บที่อยู่เดิมไว้เมื่อลูกค้าแก้ไขข้อมูลส่วนอื่น",
     },
     T {
         en: "Contributed to an API that gives the team a job ID to track each file request from Azure Data Factory.",
         th: "ร่วมพัฒนา API ที่ส่งรหัสงานกลับให้ Azure Data Factory เพื่อให้ทีมติดตามสถานะการสร้างไฟล์ได้",
+    },
+    T {
+        en: "Handled missing FATCA status values and differences in the capitalisation of API field names.",
+        th: "ปรับการอ่านข้อมูลจาก API ให้รองรับกรณีไม่มีค่าสถานะ FATCA และชื่อฟิลด์ใช้ตัวพิมพ์เล็กหรือใหญ่ต่างกัน",
+    },
+    T {
+        en: "Added a correlation ID to gateway audit logs so the team could trace individual API requests.",
+        th: "เพิ่ม correlation ID ในบันทึกของ Gateway เพื่อให้ทีมติดตามคำขอ API แต่ละรายการได้",
     },
 ];
 
@@ -478,8 +510,8 @@ const BULLETS_1: &[T] = &[
         th: "ผมประสานงานกับทีมพัฒนาเครื่องมือกำหนดราคาและตรวจสอบการชำระเงิน พร้อมสร้างหน้าจอด้วย React และ Next.js ให้พนักงานดูคำสั่งซื้อที่ตนรับผิดชอบ",
     },
     T {
-        en: "Worked on order transfers with the team. The system checks who owns the order before updating the order and work queue together.",
-        th: "ร่วมเพิ่มการตรวจสอบผู้รับผิดชอบก่อนส่งต่อคำสั่งซื้อ ระบบอัปเดตคำสั่งซื้อและคิวงานพร้อมกันเพื่อให้ทั้งสองส่วนแสดงผู้รับผิดชอบตรงกัน",
+        en: "Helped check order ownership before handover and update the order and queue together.",
+        th: "ร่วมเพิ่มการตรวจผู้รับผิดชอบงานก่อนส่งต่อ โดยอัปเดตคำสั่งซื้อและคิวงานพร้อมกัน",
     },
     T {
         en: "Helped set expiry rules for unpaid packages and show staff the original QR payment details.",
@@ -533,20 +565,36 @@ const BULLETS_1: &[T] = &[
         en: "Reviewed email logs when verification codes failed to arrive. Also helped add Cloudflare Turnstile to the sign-in page.",
         th: "ร่วมติดตั้ง Cloudflare Turnstile บนหน้าเข้าสู่ระบบ และตรวจประวัติการส่งอีเมลเมื่อผู้ใช้ไม่ได้รับรหัสยืนยัน",
     },
+    T {
+        en: "Updated the order list so each tab reflects the status of individual items in the work queue.",
+        th: "ปรับแท็บในหน้ารายการคำสั่งซื้อให้แสดงผลตามสถานะของแต่ละรายการในคิวงาน",
+    },
+    T {
+        en: "Updated the payment service to save related fee changes in one database transaction.",
+        th: "ปรับระบบชำระเงินให้บันทึกการเปลี่ยนแปลงค่าธรรมเนียมที่เกี่ยวข้องกันในธุรกรรมฐานข้อมูลเดียว",
+    },
 ];
 
 const BULLETS_2: &[T] = &[
     T {
-        en: "Built Angular forms for staff to request access to internal systems and Python services to process those requests.",
-        th: "พัฒนาแบบฟอร์มขอสิทธิ์เข้าใช้ระบบภายในด้วย Angular และเขียนบริการรับคำขอด้วย Python",
+        en: "I prepared functional specifications from staff requirements and worked on two internal applications for access requests and digital signatures.",
+        th: "ผมจัดทำข้อกำหนดการทำงานตามความต้องการของผู้ใช้ และร่วมพัฒนาระบบขอสิทธิ์เข้าใช้งานกับระบบลายมือชื่อดิจิทัล",
+    },
+    T {
+        en: "Built Angular forms and Python services for staff access requests.",
+        th: "พัฒนาแบบฟอร์มขอสิทธิ์เข้าใช้ระบบด้วย Angular และบริการรับคำขอด้วย Python",
     },
     T {
         en: "Contributed to a Java application for digital signatures and supported performance tests with LoadRunner.",
-        th: "ร่วมพัฒนาระบบลายมือชื่อดิจิทัลด้วย Java วิเคราะห์ข้อผิดพลาด และร่วมทดสอบประสิทธิภาพด้วย LoadRunner",
+        th: "ร่วมพัฒนาระบบลายมือชื่อดิจิทัลด้วย Java และร่วมทดสอบประสิทธิภาพด้วย LoadRunner",
     },
 ];
 
 const BULLETS_3: &[T] = &[
+    T {
+        en: "I translated user requirements into functional specifications for telecommunications applications and tested the resulting software.",
+        th: "ผมนำความต้องการของผู้ใช้มาจัดทำข้อกำหนดการทำงานของระบบโทรคมนาคม และทดสอบระบบตามข้อกำหนดเหล่านั้น",
+    },
     T {
         en: "Developed and tested Java and Spring Boot services that use Oracle. Ran the applications in Docker and Podman.",
         th: "พัฒนาและทดสอบบริการด้วย Java และ Spring Boot ที่เชื่อมกับฐานข้อมูล Oracle ใช้ Docker และ Podman สำหรับรันแอปพลิเคชัน",
@@ -555,16 +603,20 @@ const BULLETS_3: &[T] = &[
 
 const BULLETS_4: &[T] = &[
     T {
-        en: "Developed Java web applications and stored procedures for internal insurance systems.",
-        th: "พัฒนาเว็บแอปพลิเคชันด้วย Java และเขียน stored procedure สำหรับงานภายใน",
+        en: "Worked on database design and wrote stored procedures for internal insurance applications.",
+        th: "ออกแบบฐานข้อมูลและเขียน stored procedure สำหรับระบบภายในบริษัทประกันภัย",
     },
     T {
         en: "Built the DMSPilot API in Java to send policy data to the Office of Insurance Commission (OIC) in real time. Used digital certificates and AES encryption to protect the data.",
         th: "พัฒนา DMSPilot API ด้วย Java เพื่อส่งข้อมูลกรมธรรม์ให้ คปภ. แบบเรียลไทม์ โดยใช้ใบรับรองดิจิทัลและเข้ารหัสข้อมูลด้วย AES",
     },
     T {
-        en: "Developed TMB Tablet features for insurance sales and agent licensing. I also worked on internal tools for account statements and partner records.",
-        th: "พัฒนา TMB Tablet สำหรับงานขายประกันและจัดการใบอนุญาตตัวแทน รวมถึงระบบภายในสำหรับจัดทำรายการเดินบัญชีและจัดการข้อมูลคู่ค้า",
+        en: "Developed TMB Tablet features for agent licensing and sales of personal accident and home insurance.",
+        th: "พัฒนาฟังก์ชันใน TMB Tablet สำหรับจัดการใบอนุญาตตัวแทนและขายประกันอุบัติเหตุส่วนบุคคลกับประกันภัยบ้าน",
+    },
+    T {
+        en: "Built tools for accounting statements and agent records, and developed web services for partners.",
+        th: "พัฒนาเครื่องมือจัดทำรายการเดินบัญชีสำหรับฝ่ายบัญชี ระบบจัดการข้อมูลตัวแทน และเว็บเซอร์วิสสำหรับคู่ค้า",
     },
 ];
 

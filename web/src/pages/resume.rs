@@ -31,8 +31,8 @@ const LABELS: Labels = Labels {
         th: "งานปัจจุบัน",
     },
     projects: T {
-        en: "Projects and technical writing",
-        th: "โครงการส่วนตัวและบทความเทคนิค",
+        en: "Personal projects",
+        th: "โครงการส่วนตัว",
     },
     earlier: T {
         en: "Previous roles",
@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=7d844dde349b",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=2774f9f709bd",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=2a9d0e762f21",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=d2d824204f96",
     }
 }
 
@@ -97,12 +97,13 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
     let sections: &[(&str, &[T])] = if job.key == "experience-inblackm" {
         &[
             (if th { "คำสั่งซื้อและการชำระเงิน" } else { "Orders and payments" }, &job.bullets[..3]),
+            (if th { "สถานะคิวและค่าธรรมเนียม" } else { "Queue status and payment fees" }, &job.bullets[15..]),
             (if th { "การเข้าสู่ระบบของพนักงาน" } else { "Staff single sign-on" }, &job.bullets[3..4]),
             ("Technical SEO", &job.bullets[4..6]),
             (if th { "การทดสอบด้วย Playwright" } else { "Browser testing with Playwright" }, &job.bullets[6..8]),
             (if th { "AI ช่วยตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[8..10]),
             (if th { "ระบบ ERP และระบบสมาชิก" } else { "ERP and member services" }, &job.bullets[10..12]),
-            (if th { "ฐานข้อมูล เซิร์ฟเวอร์ และความปลอดภัย" } else { "Databases and server security" }, &job.bullets[12..]),
+            (if th { "ฐานข้อมูล เซิร์ฟเวอร์ และความปลอดภัย" } else { "Databases and server security" }, &job.bullets[12..15]),
         ]
     } else if job.key == "experience-scb" {
         &[
@@ -110,7 +111,8 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
             (if th { "การเชื่อมต่อ Redis อีกครั้ง" } else { "Reconnecting to Redis" }, &job.bullets[2..3]),
             (if th { "ระบบส่งรายงาน AML รายเดือน" } else { "Monthly AML reporting" }, &job.bullets[3..4]),
             (if th { "การแก้ไขข้อมูลลูกค้าผ่าน API" } else { "Customer data updates" }, &job.bullets[4..5]),
-            (if th { "การติดตามงานสร้างไฟล์" } else { "Tracking file requests" }, &job.bullets[5..]),
+            (if th { "การติดตามงานสร้างไฟล์" } else { "Tracking file requests" }, &job.bullets[5..6]),
+            (if th { "ข้อมูล FATCA และการตรวจสอบปัญหา API" } else { "FATCA data and API troubleshooting" }, &job.bullets[6..]),
         ]
     } else {
         &[("", job.bullets)]
@@ -120,10 +122,10 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
             ("experience-scb", 1) => Some("case-redis"),
             ("experience-scb", 2) => Some("case-reports"),
             ("experience-inblackm", 0) => Some("case-orders"),
-            ("experience-inblackm", 1) => Some("case-sso"),
-            ("experience-inblackm", 2) => Some("case-seo"),
-            ("experience-inblackm", 3) => Some("case-playwright"),
-            ("experience-inblackm", 4) => Some("case-assistant"),
+            ("experience-inblackm", 2) => Some("case-sso"),
+            ("experience-inblackm", 3) => Some("case-seo"),
+            ("experience-inblackm", 4) => Some("case-playwright"),
+            ("experience-inblackm", 5) => Some("case-assistant"),
             _ => None,
         };
         let heading = (!title.is_empty()).then(|| view! { <h4 id=anchor>{title.to_owned()}</h4> });
@@ -231,10 +233,6 @@ fn sections(lang: Lang) -> impl IntoView {
         <section id="experience"><h2>{l.current.get(lang)}</h2>{jobs(true, lang)}</section>
         <section id="earlier"><h2>{l.earlier.get(lang)}</h2>{jobs(false, lang)}</section>
         <section id="projects"><h2>{l.projects.get(lang)}</h2>{projects}
-            <article class="employment">
-                <h3><a href="workspace.html#kotlin-webflux-mono">"Kotlin, Spring WebFlux and Mono"</a></h3>
-                <p>{if lang == Lang::Th { "ผมใช้ตัวอย่าง Kotlin อธิบายว่าเมื่อใดควรใช้ map หรือ flatMap ใน Spring WebFlux และจะแยกกรณีไม่พบข้อมูลออกจากข้อผิดพลาดได้อย่างไร" } else { "I use a Kotlin example to explain when to use map and flatMap in Spring WebFlux and how to tell missing data from an error." }}</p>
-            </article>
         </section>
         <section id="skills"><h2>{l.skills.get(lang)}</h2><dl>{skills}</dl></section>
         <section id="training">

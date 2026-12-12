@@ -58,7 +58,7 @@ pub fn slides(short: bool) -> String {
 
 pub fn chapters(short: bool) -> Vec<(f64, &'static Chapter)> {
     if short {
-        [(0.0, 0), (5.95, 3), (15.959, 5), (33.248, 6), (39.906, 7)]
+        [(0.0, 0), (6.067, 3), (16.385, 5), (33.537, 6), (40.416, 7)]
             .into_iter()
             .map(|(time, i)| (time, &CHAPTERS[i]))
             .collect()
@@ -72,12 +72,16 @@ pub fn film_slug(short: bool) -> &'static str {
 
 fn player(stem: &str, start: f64) -> String {
     format!(
-        r#"<div class="native-player"><video id="experience-video" controls playsinline preload="metadata" poster="assets/video/poster.jpg?v=20261212-review">
-<source type="video/mp4" src="assets/video/{stem}.mp4?v=20261212-review#t={start}">
-<source type="video/webm" src="assets/video/{stem}.webm?v=20261212-review#t={start}">
-<track kind="captions" srclang="en" label="English" src="assets/video/{stem}.vtt?v=20261212-review" default>
+        r#"<div class="native-player"><video id="experience-video" controls playsinline preload="metadata" poster="assets/video/poster.jpg?v=20261212-script">
+<source type="video/mp4" src="assets/video/{stem}.mp4?v=20261212-script#t={start}">
+<source type="video/webm" src="assets/video/{stem}.webm?v=20261212-script#t={start}">
+<track kind="captions" srclang="en" label="English" src="assets/video/{stem}.vtt?v=20261212-script" default>
 </video></div>"#
     )
+}
+
+fn chapter_title(short: bool, chapter: &Chapter) -> &'static str {
+    if short && chapter.key == "closing" { "Closing remarks" } else { chapter.title }
 }
 
 pub fn film(slug: &str) -> String {
@@ -99,9 +103,15 @@ pub fn film(slug: &str) -> String {
         };
         let active = if path == slug {
             start = time;
+            let (heading, company, description) = match (short, c.key) {
+                (true, "overview") => ("My current work", "Bangkok, Thailand", "I develop banking APIs at SCB and lead a team building pricing and payment tools at InblackM."),
+                (true, "ai") => ("A read-only order assistant", "InblackM", "I built an assistant that checks order references against the original records."),
+                (true, "closing") => ("Thank you for your time", "Wariddon Rattanamalee", "I welcome questions about my work in banking and digital commerce."),
+                _ => (c.heading, c.company, c.description),
+            };
             related = format!(
-                "<h3>{}</h3><p>{} · {}</p>",
-                c.heading, c.company, c.description
+                "<h3>{}</h3><p><strong>{}</strong></p><p>{}</p>",
+                encode_text(heading), encode_text(company), encode_text(description)
             );
             for (url, label) in c.links {
                 related.push_str(&format!(r#"<a href="{url}">{label}</a> "#));
@@ -115,19 +125,28 @@ pub fn film(slug: &str) -> String {
             r#"<a {active} href="{path}.html"><time>{:02}:{:02}</time> {}</a>"#,
             seconds / 60,
             seconds % 60,
-            encode_text(c.title)
+            encode_text(chapter_title(short, c))
         ));
     }
     let video = player(stem, start);
     let mut text = String::new();
-    for &(time, _, line) in cues {
-        let seconds = time as u32;
-        text.push_str(&format!(
-            "<p><time>{:02}:{:02}</time> {}</p>",
-            seconds / 60,
-            seconds % 60,
-            encode_text(line)
-        ));
+    // Caption line breaks follow the audio. Readers need complete sentences.
+    let mut sentence = String::new();
+    let mut seconds = 0;
+    for (i, &(time, _, line)) in cues.iter().enumerate() {
+        if sentence.is_empty() {
+            seconds = time as u32;
+        } else {
+            sentence.push(' ');
+        }
+        sentence.push_str(line);
+        if line.ends_with(['.', '?', '!']) || i + 1 == cues.len() {
+            text.push_str(&format!(
+                "<p><time>{:02}:{:02}</time> {}</p>",
+                seconds / 60, seconds % 60, encode_text(&sentence)
+            ));
+            sentence.clear();
+        }
     }
     let short_active = if short { "aria-current=page" } else { "" };
     let full_active = if short { "" } else { "aria-current=page" };
@@ -135,8 +154,8 @@ pub fn film(slug: &str) -> String {
         r#"<main id="main" class="wrap native-film"><div role="navigation" class="tools" aria-label="Video length"><h1>Career video</h1>
 <a {short_active} href="video-short.html">Highlights · 0:45</a><a {full_active} href="video.html">Full · 2:21</a></div>
 <div class="film-layout"><div>{video}<details><summary>English transcript</summary>{text}</details>
-<div role="navigation" class="tools" aria-label="Downloads"><a download href="assets/video/{stem}.mp4?v=20261212-review">Download MP4</a>
-<a download href="assets/video/{stem}.srt?v=20261212-review">Subtitles</a><a href="assets/video/{transcript}.txt?v=20261212-review">Transcript</a></div>
+<div role="navigation" class="tools" aria-label="Downloads"><a download href="assets/video/{stem}.mp4?v=20261212-script">Download MP4</a>
+<a download href="assets/video/{stem}.srt?v=20261212-script">Subtitles</a><a href="assets/video/{transcript}.txt?v=20261212-script">Transcript</a></div>
 <p>Synthetic English narration · <a href="https://github.com/Wariddon/Wariddon.github.io/blob/main/assets/video/VOICE-CREDITS.md">Credits</a></p></div>
 <aside><h2>Chapters</h2><div role="navigation" class="chapter-links">{list}</div>{related}<p class="film-more"><a href="interview.html">Interview mode →</a></p></aside></div></main>"#
     )
@@ -169,5 +188,5 @@ pub fn subtitle(slug: &str) -> Option<String> {
         None => ("Career video", slug.strip_prefix("video-")?),
     };
     let chapter = CHAPTERS.iter().find(|c| c.key == key)?;
-    Some(format!("{label} · {}", chapter.title))
+    Some(format!("{label} · {}", chapter_title(slug.starts_with("video-short-"), chapter)))
 }

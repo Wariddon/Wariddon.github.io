@@ -1,173 +1,168 @@
 1
-00:00:00,450 --> 00:00:03,276
+00:00:00,450 --> 00:00:03,302
 I’m a software engineer based in Bangkok.
 
 2
-00:00:03,566 --> 00:00:06,670
+00:00:03,592 --> 00:00:06,906
 Since 2018, I’ve worked
 on systems that handle
 
 3
-00:00:06,670 --> 00:00:11,130
+00:00:06,906 --> 00:00:11,227
 insurance policies, banking
 transactions and online orders.
 
 4
-00:00:11,690 --> 00:00:17,193
+00:00:11,787 --> 00:00:17,342
 At Thai Insurance, I built a service that
 submitted policy data to the regulator.
 
 5
-00:00:17,483 --> 00:00:20,700
-I was responsible for
-handling digital certificates
+00:00:17,632 --> 00:00:22,758
+I managed the digital certificates and
+encrypted each submission before sending it.
 
 6
-00:00:20,700 --> 00:00:23,538
-and encrypting the data
-before transmission.
-
-7
-00:00:24,098 --> 00:00:26,791
+00:00:23,318 --> 00:00:26,036
 At CAT Telecom, I developed Java services
 
-8
-00:00:26,791 --> 00:00:29,878
+7
+00:00:26,036 --> 00:00:29,151
 and tested them against
 business requirements.
 
-9
-00:00:30,168 --> 00:00:32,709
+8
+00:00:29,441 --> 00:00:32,007
 I then joined TISCO, where I built tools
 
-10
-00:00:32,709 --> 00:00:36,712
+9
+00:00:32,007 --> 00:00:36,047
 for managing access requests
 and worked on digital signatures.
 
-11
-00:00:37,272 --> 00:00:41,415
+10
+00:00:36,607 --> 00:00:40,789
 Today, I work as a full-stack
 developer at Siam Commercial Bank.
 
-12
-00:00:41,705 --> 00:00:45,750
+11
+00:00:41,079 --> 00:00:45,100
 I design banking APIs
 with Java and Spring Boot.
 
-13
-00:00:45,750 --> 00:00:48,802
+12
+00:00:45,100 --> 00:00:48,242
 I also worked on the SCB
 Connect migration.
 
+13
+00:00:48,802 --> 00:00:53,563
+Our gateway needed a fresh access
+token whenever it reconnected to Redis.
+
 14
-00:00:49,362 --> 00:00:54,397
-One problem involved the credentials
-our gateway used to reconnect to Redis.
+00:00:53,853 --> 00:00:59,043
+I updated the connection pool to use
+the latest token when opening a connection.
 
 15
-00:00:54,687 --> 00:00:57,214
-I changed the way it renews its token,
+00:00:59,603 --> 00:01:04,794
+I automated the monthly anti-money
+laundering reports for our compliance team.
 
 16
-00:00:57,214 --> 00:01:00,339
-so each new connection
-uses valid credentials.
+00:01:05,084 --> 00:01:08,620
+The team receives a notice if
+there’s no data for the month,
 
 17
-00:01:00,899 --> 00:01:04,787
-I also automated monthly
-reports for the compliance team.
+00:01:08,620 --> 00:01:11,603
+and a separate alert if delivery fails.
 
 18
-00:01:05,077 --> 00:01:08,050
-The system distinguishes
-a month with no data
+00:01:12,163 --> 00:01:16,774
+I also lead a development team
+at InblackM, where I work part time.
 
 19
-00:01:08,050 --> 00:01:12,535
-from an email delivery failure, so
-the team knows when to investigate.
-
-20
-00:01:13,095 --> 00:01:16,230
-Alongside my banking role,
-I lead development work
-
-21
-00:01:16,230 --> 00:01:18,959
-at InblackM on a part-time basis.
-
-22
-00:01:19,249 --> 00:01:23,733
+00:01:17,064 --> 00:01:21,590
 My team builds tools for pricing,
 order management and payment review.
 
+20
+00:01:22,150 --> 00:01:25,187
+Before an order changes
+hands, the system checks
+
+21
+00:01:25,187 --> 00:01:28,605
+that the person transferring
+it is the current owner.
+
+22
+00:01:28,895 --> 00:01:30,180
+I designed the handover
+
 23
-00:01:24,293 --> 00:01:29,116
-For example, before staff can transfer
-an order, the system checks who owns it.
+00:01:30,180 --> 00:01:34,514
+so the order and its queue entry
+change in a single transaction.
 
 24
-00:01:29,406 --> 00:01:34,569
-I made sure the order and its queue entry
-are updated in a single transaction.
+00:01:35,074 --> 00:01:39,235
+I work on technical SEO on our
+multilingual storefront.
 
 25
-00:01:35,129 --> 00:01:39,761
-I also work on technical SEO
-for our multilingual storefront.
-
-26
-00:01:40,051 --> 00:01:43,215
+00:01:39,525 --> 00:01:42,460
 I aligned the sitemap
 with the rules that determine
 
-27
-00:01:43,215 --> 00:01:46,255
+26
+00:01:42,460 --> 00:01:45,787
 which product pages search
 engines should index.
 
-28
-00:01:46,815 --> 00:01:50,427
-I built an AI assistant
+27
+00:01:46,347 --> 00:01:50,572
+I built a read-only AI assistant
 to help staff review orders.
 
+28
+00:01:50,862 --> 00:01:54,403
+The server checks the order
+references in each response.
+
 29
-00:01:50,717 --> 00:01:54,140
-It checks each reference
-against the original records.
+00:01:54,403 --> 00:01:58,133
+Staff can review the source
+records even if a check fails.
 
 30
-00:01:54,140 --> 00:01:58,324
-If a check fails, staff can still
-inspect those records directly.
-
-31
-00:01:58,884 --> 00:02:03,664
+00:01:58,693 --> 00:02:03,518
 I use Claude and Codex to trace
 problems and draft regression tests.
 
-32
-00:02:03,954 --> 00:02:08,097
+31
+00:02:03,808 --> 00:02:07,990
 I review the changes and run
 the tests before accepting a fix.
 
-33
-00:02:08,657 --> 00:02:11,953
+32
+00:02:08,550 --> 00:02:11,650
 My background combines
 a degree in computer science
 
-34
-00:02:11,953 --> 00:02:14,989
+33
+00:02:11,650 --> 00:02:14,941
 with a master's degree
 in finance and banking.
 
-35
-00:02:15,549 --> 00:02:17,140
+34
+00:02:15,501 --> 00:02:17,100
 Thank you for your time.
 
-36
-00:02:17,140 --> 00:02:20,670
+35
+00:02:17,100 --> 00:02:20,670
 I’d be pleased to discuss any
 of these projects in more detail.

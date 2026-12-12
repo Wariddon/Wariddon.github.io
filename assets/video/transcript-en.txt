@@ -1,22 +1,22 @@
 I’m a software engineer based in Bangkok. Since 2018, I’ve worked on systems that handle insurance policies, banking transactions and online orders.
 
-At Thai Insurance, I built a service that submitted policy data to the regulator. I was responsible for handling digital certificates and encrypting the data before transmission.
+At Thai Insurance, I built a service that submitted policy data to the regulator. I managed the digital certificates and encrypted each submission before sending it.
 
 At CAT Telecom, I developed Java services and tested them against business requirements. I then joined TISCO, where I built tools for managing access requests and worked on digital signatures.
 
 Today, I work as a full-stack developer at Siam Commercial Bank. I design banking APIs with Java and Spring Boot. I also worked on the SCB Connect migration.
 
-One problem involved the credentials our gateway used to reconnect to Redis. I changed the way it renews its token, so each new connection uses valid credentials.
+Our gateway needed a fresh access token whenever it reconnected to Redis. I updated the connection pool to use the latest token when opening a connection.
 
-I also automated monthly reports for the compliance team. The system distinguishes a month with no data from an email delivery failure, so the team knows when to investigate.
+I automated the monthly anti-money laundering reports for our compliance team. The team receives a notice if there’s no data for the month, and a separate alert if delivery fails.
 
-Alongside my banking role, I lead development work at InblackM on a part-time basis. My team builds tools for pricing, order management and payment review.
+I also lead a development team at InblackM, where I work part time. My team builds tools for pricing, order management and payment review.
 
-For example, before staff can transfer an order, the system checks who owns it. I made sure the order and its queue entry are updated in a single transaction.
+Before an order changes hands, the system checks that the person transferring it is the current owner. I designed the handover so the order and its queue entry change in a single transaction.
 
-I also work on technical SEO for our multilingual storefront. I aligned the sitemap with the rules that determine which product pages search engines should index.
+I work on technical SEO on our multilingual storefront. I aligned the sitemap with the rules that determine which product pages search engines should index.
 
-I built an AI assistant to help staff review orders. It checks each reference against the original records. If a check fails, staff can still inspect those records directly.
+I built a read-only AI assistant to help staff review orders. The server checks the order references in each response. Staff can review the source records even if a check fails.
 
 I use Claude and Codex to trace problems and draft regression tests. I review the changes and run the tests before accepting a fix.
 

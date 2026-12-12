@@ -76,7 +76,7 @@ fn experience() -> impl IntoView {
                         {(job.key == "experience-inblackm").then(|| view! {
                             <div class="work-detail">
                                 <p><strong>"Technical SEO"</strong>"I aligned sitemap rules with which product and review pages search engines can index, and updated titles and headings for each language."</p>
-                                <p><strong>"Order review"</strong>"I added checks for order ownership and duplicate handovers. The AI assistant lets staff check its answers against the original records."</p>
+                                <p><strong>"Order review"</strong>"I added checks for order ownership and duplicate handovers. Staff can open the records cited by the AI assistant."</p>
                             </div>
                         })}
                     </div>
@@ -224,8 +224,8 @@ fn approach() -> impl IntoView {
                     </div>
                     <div>
                         <span class="small-label company-label">"InblackM"</span>
-                        <h3>"Checking an AI answer against an order"</h3>
-                        <p>"I built a read-only assistant that checks order references against records retrieved by the server. If the answer fails validation, staff can still inspect the original results."</p>
+                        <h3>"Verifying order references"</h3>
+                        <p>"I built a read-only assistant for order review. The server checks each order reference against the original records, which staff can still inspect if a check fails."</p>
                     </div>
                 </div>
                 <ol class="workflow">

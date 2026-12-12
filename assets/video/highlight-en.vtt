@@ -1,50 +1,49 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:05.950
+00:00:00.450 --> 00:00:06.067
 I’m a software engineer based in Bangkok,
 working in banking and digital commerce.
 
 2
-00:00:06.510 --> 00:00:12.099
+00:00:06.627 --> 00:00:12.335
 At Siam Commercial Bank, I develop
 banking APIs with Java and Spring Boot.
 
 3
-00:00:12.389 --> 00:00:15.959
-I also worked on the SCB
-Connect migration.
+00:00:12.625 --> 00:00:16.385
+I helped the team with
+the SCB Connect migration.
 
 4
-00:00:16.519 --> 00:00:21.708
-At InblackM, I lead a team building
-tools for pricing, orders and payments.
+00:00:16.945 --> 00:00:21.656
+At InblackM, I lead a team that
+develops pricing and payment tools.
 
 5
-00:00:21.998 --> 00:00:26.833
-I also work on technical SEO
+00:00:21.946 --> 00:00:26.861
+My work includes technical SEO
 for our multilingual storefront.
 
 6
-00:00:27.393 --> 00:00:30.180
-Before transferring
-an order, we check its owner
+00:00:27.421 --> 00:00:30.942
+When staff transfer an order,
+the system checks ownership
 
 7
-00:00:30.180 --> 00:00:33.248
-and update the queue
-in the same transaction.
+00:00:30.942 --> 00:00:33.537
+and updates the order and queue together.
 
 8
-00:00:33.808 --> 00:00:37.320
-I also built an AI assistant
-that checks its answers
+00:00:34.097 --> 00:00:36.600
+I built a read-only AI assistant
 
 9
-00:00:37.320 --> 00:00:39.906
-against the original order records.
+00:00:36.600 --> 00:00:40.416
+that checks order references
+against the original records.
 
 10
-00:00:40.466 --> 00:00:44.170
-Thank you for your time. I look
-forward to our conversation.
+00:00:40.976 --> 00:00:44.170
+Thank you for your time.
+I welcome your questions.

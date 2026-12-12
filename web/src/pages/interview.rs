@@ -17,7 +17,7 @@ const CASES: &[Case] = &[
         alt: "Illustrated report delivery flow with separate ZIP, no-data and failure paths.",
         label: "SCB",
         title: "Monthly AML report delivery",
-        text: "I automated monthly AML reports with Spring Boot and Azure Blob Storage. The service sends a ZIP file, reports an empty month or alerts the team if delivery fails.",
+        text: "I automated monthly anti-money laundering (AML) reports with Spring Boot and Azure Blob Storage. The team receives a ZIP file when reports are available, a notice when there is no data, or an alert if delivery fails.",
         link: ("index.html#experience-scb", "SCB experience"),
     },
     Case {
@@ -25,15 +25,15 @@ const CASES: &[Case] = &[
         alt: "Order handover workflow: check owner, check status, then save the order and queue together.",
         label: "InblackM · Part-time",
         title: "Handing over an order",
-        text: "I added an ownership check before each handover and updated the order and queue in one transaction. A retry cannot transfer the same order twice.",
+        text: "I added an ownership check before each handover. The order and its queue entry update in one transaction, and a retry won’t repeat a completed transfer.",
         link: ("index.html#experience-inblackm", "InblackM experience"),
     },
     Case {
         image: "assets/project-previews/assistant-flow.svg?v=dark-artwork",
         alt: "Read-only assistant workflow: retrieve records, validate the answer and show the evidence.",
         label: "InblackM · AI integration",
-        title: "An assistant that cites its evidence",
-        text: "I integrated the OpenAI Responses API with a read-only order search. The server verifies each reference against retrieved records and keeps the source results visible if validation fails.",
+        title: "Checking order references in AI responses",
+        text: "I built a read-only assistant with the OpenAI Responses API. The server checks each order reference against the search results. Staff can still open the original records if a check fails.",
         link: ("index.html#experience-inblackm", "InblackM experience"),
     },
 ];

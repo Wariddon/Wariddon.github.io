@@ -17,7 +17,7 @@ const CASES: &[Case] = &[
         alt: "The service emails a ZIP file, notifies the team if there is no data or alerts them if delivery fails.",
         label: "SCB",
         title: "Monthly AML report delivery",
-        text: "Contributed to monthly anti-money laundering (AML) report delivery. The service retrieves files from Azure Blob Storage and sends a ZIP attachment. It distinguishes a month with no data from an email delivery failure.",
+        text: "I helped build the service that emails monthly anti-money laundering reports. It tells the team whether a report is missing because there was no data or because the email failed to send.",
         link: ("index.html#experience-scb", "My work at SCB"),
     },
     Case {
@@ -25,7 +25,7 @@ const CASES: &[Case] = &[
         alt: "Order handover workflow: check owner, check status, then save the order and queue together.",
         label: "InblackM · Part-time",
         title: "Transferring order ownership",
-        text: "Worked on checks for order ownership and status before a transfer. The order and its queue entry are updated together to keep staff assignments consistent.",
+        text: "I helped add checks before staff transfer an order. The order and work queue update together so both show who is responsible.",
         link: ("index.html#experience-inblackm", "My work at InblackM"),
     },
     Case {
@@ -33,7 +33,7 @@ const CASES: &[Case] = &[
         alt: "Read-only assistant workflow: retrieve records, validate the answer and show the evidence.",
         label: "InblackM · AI integration",
         title: "Checking order references in AI responses",
-        text: "Contributed to a read-only order assistant using the OpenAI Responses API. The service checks order references against retrieved records. Staff can review the source records directly.",
+        text: "I helped build an assistant that can look up orders but cannot change them. The service checks order numbers in each answer against the original records.",
         link: ("index.html#experience-inblackm", "My work at InblackM"),
     },
 ];

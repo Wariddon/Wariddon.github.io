@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I began in insurance in 2018, moved to telecommunications in 2022 and worked on access management and digital signatures in financial services from 2023 to 2024.",
-        th: "ผมเริ่มพัฒนาระบบประกันภัยในปี 2018 ย้ายไปทำงานด้านโทรคมนาคมในปี 2022 และร่วมพัฒนาระบบจัดการสิทธิ์และลายมือชื่อดิจิทัลในภาคการเงินช่วงปี 2023–2024",
+        en: "I started in insurance in 2018 and moved to telecom in 2022. From 2023 to 2024, I worked on access requests and digital signatures in financial services.",
+        th: "ผมเริ่มพัฒนาระบบประกันภัยในปี 2018 และย้ายไปทำงานด้านโทรคมนาคมในปี 2022 ช่วงปี 2023–2024 ผมพัฒนาระบบขอสิทธิ์เข้าใช้งานและร่วมทำระบบลายมือชื่อดิจิทัลในธุรกิจการเงิน",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -177,7 +177,7 @@ pub const JOBS: &[Job] = &[
         end: None,
         role: "Software Engineering, Full Stack Developer",
         part_time: false,
-        summary: "I develop banking APIs with Spring Boot. I also support the SCB Connect migration and work on Redis authentication and monthly anti-money laundering report delivery.",
+        summary: "I build banking APIs and help test changes to SCB Connect. I also work on how services reconnect to Redis and send monthly anti-money laundering reports.",
         bullets: BULLETS_0,
         card: Some(Card {
             logo: "assets/scb.png",
@@ -193,7 +193,7 @@ pub const JOBS: &[Job] = &[
         end: None,
         role: "Senior Tech Development Consultant",
         part_time: true,
-        summary: "I coordinate development work on order and payment tools and maintain Linux services. I also contribute to technical SEO and AI-assisted order review.",
+        summary: "I coordinate work on order and payment tools, maintain Linux servers and help improve the online store’s visibility in search results.",
         bullets: BULLETS_1,
         card: Some(Card {
             logo: "assets/inblackm.png",
@@ -212,7 +212,7 @@ pub const JOBS: &[Job] = &[
         end: Some(ym(2024, 0)),
         role: "Backend Developer",
         part_time: false,
-        summary: "I built Python APIs and Angular screens for access requests, contributed to a Java digital signature service and supported performance testing with LoadRunner.",
+        summary: "I built forms and services for staff to request access to internal systems. I also worked on digital signatures and helped test system performance with LoadRunner.",
         bullets: BULLETS_2,
         card: None,
     },
@@ -228,7 +228,7 @@ pub const JOBS: &[Job] = &[
         end: Some(ym(2022, 0)),
         role: "Programmer / Java Developer",
         part_time: false,
-        summary: "I developed and tested Spring Boot features backed by Oracle and used Docker and Podman to run the services.",
+        summary: "I developed and tested Java services that use Oracle and ran them in Docker and Podman.",
         bullets: BULLETS_3,
         card: None,
     },
@@ -261,16 +261,16 @@ pub const PROJECTS: &[Project] = &[
         name: "Git Deck",
         url: "https://github.com/Wariddon/git-deck",
         about: T {
-            en: "I built a Windows dashboard that shows active branches and pending changes across local Git repositories.",
-            th: "ผมพัฒนาเครื่องมือบน Windows สำหรับดู branch ปัจจุบันและรายการแก้ไขที่ยังไม่ได้ commit ของหลาย Git repository ในหน้าเดียว",
+            en: "I built a Windows dashboard that shows the current branch and pending changes for several Git repositories in one place.",
+            th: "ผมพัฒนาเครื่องมือบน Windows ให้ดู branch ปัจจุบันและรายการแก้ไขที่ยังไม่ได้ commit ของหลายโปรเจกต์ได้ในหน้าเดียว",
         },
     },
     Project {
         name: "AI Deck",
         url: "https://github.com/Wariddon/ai-deck",
         about: T {
-            en: "I built a Windows app to resume Codex CLI and Claude Code sessions and share code changes and test results between them.",
-            th: "ผมพัฒนาแอปบน Windows เพื่อเปิดบทสนทนาเดิมใน Codex CLI และ Claude Code และส่งต่อโค้ดที่แก้ไขพร้อมผลทดสอบระหว่างเครื่องมือ",
+            en: "I built a Windows app that lets me reopen Codex CLI and Claude Code sessions and pass code changes and test results from one tool to the other.",
+            th: "ผมพัฒนาแอปบน Windows ให้เปิดบทสนทนาเดิมใน Codex CLI และ Claude Code แล้วส่งโค้ดที่แก้ไขพร้อมผลทดสอบให้อีกเครื่องมือช่วยตรวจได้",
         },
     },
 ];
@@ -330,8 +330,8 @@ pub const SKILLS: &[Skill] = &[
             en: "Server operations and security",
             th: "เซิร์ฟเวอร์และความปลอดภัย",
         },
-        en: &[Text("Linux server administration, Nginx, PM2, PostgreSQL backup and restore, security patching, Cloudflare Turnstile and email delivery diagnostics")],
-        th: &[Text("ดูแล Linux, Nginx และ PM2 สำรองและกู้คืน PostgreSQL ติดตั้งแพตช์ความปลอดภัย ตั้งค่า Cloudflare Turnstile และวิเคราะห์ปัญหาการส่งอีเมล")],
+        en: &[Text("Linux, Nginx, PM2, PostgreSQL backups and recovery, security updates, Cloudflare Turnstile and email troubleshooting")],
+        th: &[Text("ดูแล Linux, Nginx และ PM2 ตรวจขั้นตอนสำรองและกู้คืน PostgreSQL ติดตั้งแพตช์ความปลอดภัย ใช้ Cloudflare Turnstile และตรวจปัญหาการส่งอีเมล")],
     },
     Skill {
         name: T {
@@ -339,14 +339,14 @@ pub const SKILLS: &[Skill] = &[
             th: "การพัฒนาและนำระบบขึ้นใช้งาน",
         },
         en: &[
-            Text("I work with the team to define how APIs should handle unusual inputs, review regression tests and check service health before and after each release. See my notes on "),
+            Text("I help test how APIs handle invalid data and check services before and after a release. See my notes on "),
             Link("workspace.html#sdlc-backend-delivery", "SDLC"),
             Text(" and a worked "),
             Link("workspace.html#tdd-address-patch", "TDD example"),
             Text("."),
         ],
         th: &[
-            Text("ผมร่วมกับทีมกำหนดว่า API ควรตอบกลับอย่างไรเมื่อได้รับข้อมูลผิดรูปแบบ ทบทวนชุดทดสอบ regression และตรวจสอบการตั้งค่าและสถานะของบริการก่อนและหลังการเปิดใช้งานแต่ละครั้ง อ่านเพิ่มเติมเรื่อง "),
+            Text("ผมร่วมทดสอบการทำงานของ API เมื่อได้รับข้อมูลผิดรูปแบบ และตรวจว่าบริการทำงานได้ก่อนและหลังอัปเดตระบบ อ่านเพิ่มเติมเรื่อง "),
             Link("workspace.html#sdlc-backend-delivery", "SDLC"),
             Text(" และ "),
             Link("workspace.html#tdd-address-patch", "ตัวอย่าง TDD พร้อมเฉลย"),
@@ -366,16 +366,16 @@ pub const SKILLS: &[Skill] = &[
             en: "AI-assisted development",
             th: "การใช้ AI ในงานพัฒนา",
         },
-        en: &[Text("Claude and OpenAI Codex for debugging, code review, refactoring, SQL, regression tests and technical documentation")],
-        th: &[Text("ใช้ Claude และ OpenAI Codex วิเคราะห์โค้ด ตรวจสอบข้อผิดพลาด ปรับโครงสร้างโค้ด เขียนชุดทดสอบและ SQL รวมถึงจัดทำเอกสารทางเทคนิค")],
+        en: &[Text("I use Claude and Codex to investigate bugs, review code and draft tests.")],
+        th: &[Text("ผมใช้ Claude และ Codex ช่วยหาสาเหตุของข้อผิดพลาด ตรวจโค้ด และร่างชุดทดสอบ")],
     },
     Skill {
         name: T {
             en: "AI integration",
             th: "การเชื่อมต่อระบบกับ AI",
         },
-        en: &[Text("OpenAI Responses API, server-side data retrieval, structured JSON responses and verification of order references")],
-        th: &[Text("ดึงข้อมูลฝั่งเซิร์ฟเวอร์และตรวจสอบคำตอบรูปแบบ JSON จาก OpenAI Responses API เทียบกับข้อมูลต้นทาง")],
+        en: &[Text("I use the OpenAI Responses API for order lookups. The service checks order numbers in each answer against the original records.")],
+        th: &[Text("ผมใช้ OpenAI Responses API ในผู้ช่วยค้นคำสั่งซื้อ โดยให้ระบบตรวจเลขคำสั่งซื้อในคำตอบกับข้อมูลต้นทาง")],
     },
 ];
 
@@ -447,116 +447,116 @@ pub const TRAINING: T = T {
 
 const BULLETS_0: &[T] = &[
     T {
-        en: "Developed Spring Boot APIs and supported SCB Connect migration testing. Reviewed Kubernetes events to investigate service startup failures.",
-        th: "พัฒนา API ด้วย Spring Boot ร่วมทดสอบการย้ายระบบ SCB Connect และตรวจสอบเหตุการณ์ใน Kubernetes เมื่อบริการเริ่มทำงานไม่สำเร็จ",
+        en: "Developed banking APIs with Spring Boot and helped test the SCB Connect migration. Checked Kubernetes logs when services failed to start.",
+        th: "พัฒนา API ธนาคารด้วย Spring Boot และร่วมทดสอบการย้ายระบบ SCB Connect เมื่อบริการเริ่มทำงานไม่ได้ ผมตรวจสอบสาเหตุจากบันทึกของ Kubernetes",
     },
     T {
-        en: "Upgraded Spring Boot and Spring Cloud and updated gateway settings, dependencies and CI/CD pipelines for Azure Kubernetes Service (AKS).",
-        th: "อัปเกรด Spring Boot และ Spring Cloud พร้อมปรับการตั้งค่า Gateway ไลบรารี และ CI/CD pipeline ให้รองรับ Azure Kubernetes Service (AKS)",
+        en: "Worked with the team to update Spring Boot and Spring Cloud Gateway settings for the move to Azure Kubernetes Service (AKS).",
+        th: "ร่วมปรับไลบรารีและการตั้งค่า Spring Boot กับ Spring Cloud Gateway เพื่อย้ายบริการไปยัง Azure Kubernetes Service (AKS)",
     },
     T {
-        en: "Helped update token renewal so the gateway reconnects to Azure Managed Redis with a valid token.",
-        th: "ร่วมปรับการต่ออายุโทเคนเพื่อให้ Gateway ใช้โทเคนที่ยังมีผลเมื่อเชื่อมต่อ Azure Managed Redis อีกครั้ง",
+        en: "Worked on token renewal so the gateway uses a valid access token when it reconnects to Azure Managed Redis.",
+        th: "ร่วมปรับ Gateway ให้ใช้โทเคนล่าสุดเมื่อเชื่อมต่อ Azure Managed Redis อีกครั้ง",
     },
     T {
-        en: "Contributed to monthly anti-money laundering (AML) report delivery, with separate alerts for missing data and email failures.",
-        th: "ร่วมพัฒนาระบบส่งรายงานป้องกันการฟอกเงิน (AML) รายเดือน โดยแยกการแจ้งเตือนเมื่อไม่มีข้อมูลกับเมื่อส่งอีเมลไม่สำเร็จ",
+        en: "Helped build a service that emails monthly anti-money laundering (AML) reports. It tells staff whether a month had no data or an email failed to send.",
+        th: "ร่วมพัฒนาระบบส่งรายงานป้องกันการฟอกเงิน (AML) รายเดือนทางอีเมล ระบบแจ้งให้ทีมทราบว่าเดือนนั้นไม่มีข้อมูลหรือส่งอีเมลไม่สำเร็จ",
     },
     T {
-        en: "Helped revise the customer API to preserve an omitted address and clear it only on explicit request.",
-        th: "ร่วมปรับ API ให้คงที่อยู่เดิมเมื่อไม่ระบุข้อมูล และลบเฉพาะเมื่อผู้ใช้ขอให้ลบ",
+        en: "Worked with the team on customer address updates. Editing other details leaves the address unchanged unless the customer asks to remove it.",
+        th: "ร่วมปรับ API ให้เก็บที่อยู่เดิมไว้เมื่อลูกค้าแก้ไขข้อมูลส่วนอื่น ระบบจะลบที่อยู่เฉพาะเมื่อมีคำขอให้ลบ",
     },
     T {
-        en: "Worked on an API that returns a job ID to track file generation requests from Azure Data Factory.",
-        th: "ร่วมพัฒนา API ที่ส่งรหัสงานกลับให้ Azure Data Factory เพื่อติดตามการสร้างไฟล์",
+        en: "Contributed to an API that gives the team a job ID to track each file request from Azure Data Factory.",
+        th: "ร่วมพัฒนา API ที่ส่งรหัสงานกลับให้ Azure Data Factory เพื่อให้ทีมติดตามสถานะการสร้างไฟล์ได้",
     },
 ];
 
 const BULLETS_1: &[T] = &[
     T {
-        en: "Coordinate work on pricing and payment tools. Built React and Next.js screens showing order groups and staff assignments.",
-        th: "ดูแลงานพัฒนาเครื่องมือกำหนดราคาและตรวจสอบการชำระเงิน สร้างหน้าจอแสดงกลุ่มคำสั่งซื้อและผู้รับผิดชอบด้วย React และ Next.js",
+        en: "I coordinate work on pricing and payment tools. I built React and Next.js screens that show staff which orders they handle.",
+        th: "ผมประสานงานกับทีมพัฒนาเครื่องมือกำหนดราคาและตรวจสอบการชำระเงิน พร้อมสร้างหน้าจอด้วย React และ Next.js ให้พนักงานดูคำสั่งซื้อที่ตนรับผิดชอบ",
     },
     T {
-        en: "Helped add ownership checks before order transfers and keep assignments consistent across orders and work queues.",
-        th: "ร่วมเพิ่มการตรวจสอบสิทธิ์ก่อนส่งต่อคำสั่งซื้อและปรับข้อมูลผู้รับผิดชอบในคำสั่งซื้อกับคิวงานให้ตรงกัน",
+        en: "Worked on order transfers with the team. The system checks who owns the order before updating the order and work queue together.",
+        th: "ร่วมเพิ่มการตรวจสอบผู้รับผิดชอบก่อนส่งต่อคำสั่งซื้อ ระบบอัปเดตคำสั่งซื้อและคิวงานพร้อมกันเพื่อให้ทั้งสองส่วนแสดงผู้รับผิดชอบตรงกัน",
     },
     T {
-        en: "Worked on expiry rules for unpaid packages and the display of QR payment details for staff review.",
-        th: "ร่วมพัฒนาเงื่อนไขหมดอายุของแพ็กเกจที่ยังไม่ชำระเงินและการแสดงข้อมูลการชำระผ่าน QR เพื่อให้พนักงานตรวจสอบ",
+        en: "Helped set expiry rules for unpaid packages and show staff the original QR payment details.",
+        th: "ร่วมปรับเงื่อนไขวันหมดอายุของแพ็กเกจที่ยังไม่ชำระเงินและการแสดงข้อมูลการชำระผ่าน QR ให้พนักงานตรวจสอบ",
     },
     T {
-        en: "Contributed to staff single sign-on (SSO) and reviewed how the applications validate sessions and handle sign-out.",
-        th: "ร่วมพัฒนาการเข้าสู่ระบบครั้งเดียว (SSO) สำหรับพนักงาน และตรวจสอบการจัดการเซสชันเมื่อเข้าและออกจากระบบ",
+        en: "Checked sign-in and sign-out across internal systems as part of a staff single sign-on (SSO) project.",
+        th: "ร่วมพัฒนาระบบให้พนักงานใช้บัญชีเดียวเข้าได้หลายระบบ (SSO) และตรวจสอบการเข้าและออกจากแต่ละระบบ",
     },
     T {
-        en: "Worked on sitemap rules for a multilingual storefront so that pages marked noindex are excluded from the sitemap.",
-        th: "ร่วมปรับเกณฑ์การสร้าง sitemap สำหรับหน้าร้านหลายภาษา เพื่อไม่ให้รวมหน้าที่กำหนด noindex",
+        en: "Worked with the team to keep pages marked noindex out of the multilingual store’s sitemap.",
+        th: "ร่วมปรับ sitemap ของร้านค้าหลายภาษาให้ตัดหน้าที่ระบุ noindex ออก",
     },
     T {
-        en: "Updated page titles and main headings across languages so customers can identify the page and product in their selected language.",
-        th: "ปรับชื่อหน้าเว็บและหัวข้อหลักให้ตรงกับภาษาและสินค้าที่ลูกค้ากำลังดู รวมถึงหน้าที่เปิดผ่าน URL ที่ไม่ได้ระบุภาษา",
+        en: "Revised product page titles and headings in each language.",
+        th: "ปรับชื่อหน้าและหัวข้อของหน้าสินค้าในแต่ละภาษา",
     },
     T {
-        en: "Contributed to a read-only assistant using the OpenAI Responses API to help staff look up order records.",
-        th: "ร่วมพัฒนาผู้ช่วยค้นข้อมูลคำสั่งซื้อแบบอ่านอย่างเดียวสำหรับพนักงานด้วย OpenAI Responses API",
+        en: "Helped build a read-only order assistant using the OpenAI Responses API.",
+        th: "ร่วมพัฒนาผู้ช่วยค้นคำสั่งซื้อแบบอ่านอย่างเดียวด้วย OpenAI Responses API",
     },
     T {
-        en: "The service checks the order references in an answer against the records it retrieved. Staff can inspect the original results directly.",
-        th: "ระบบตรวจสอบเลขอ้างอิงในคำตอบกับข้อมูลที่ค้นพบ และพนักงานสามารถเปิดดูผลการค้นหาต้นทางได้โดยตรง",
+        en: "The service checks order numbers in each answer against the original records. Staff can open those records to check the answer themselves.",
+        th: "ระบบตรวจเลขคำสั่งซื้อในคำตอบกับข้อมูลต้นทาง พนักงานเปิดดูรายการจริงเพื่อตรวจสอบคำตอบได้",
     },
     T {
-        en: "Contributed to Go services for managing organization settings and checking employee location at clock-in.",
-        th: "ร่วมพัฒนาบริการด้วย Go สำหรับจัดการการตั้งค่าขององค์กรและตรวจสอบพื้นที่เมื่อลงเวลาทำงาน",
+        en: "Contributed to Go services that manage company settings and check staff locations at clock-in.",
+        th: "ร่วมพัฒนาบริการด้วย Go สำหรับจัดการการตั้งค่าของแต่ละบริษัทและตรวจว่าพนักงานอยู่ในพื้นที่ที่กำหนดเมื่อลงเวลาทำงาน",
     },
     T {
-        en: "Worked on OpenID Connect sign-in and integrated Next.js member pages with a Rust API.",
-        th: "ร่วมพัฒนาการเข้าสู่ระบบด้วย OpenID Connect และเชื่อมหน้าสมาชิกใน Next.js กับ API ที่เขียนด้วย Rust",
+        en: "Connected Next.js member pages to a Rust API and helped set up sign-in with OpenID Connect.",
+        th: "ร่วมตั้งค่าการเข้าสู่ระบบด้วย OpenID Connect และเชื่อมหน้าสมาชิกที่พัฒนาด้วย Next.js กับ API ที่เขียนด้วย Rust",
     },
     T {
-        en: "Reviewed PostgreSQL query plans and indexing options for order queue lookups.",
-        th: "ตรวจสอบแผนการประมวลผลคำสั่ง SQL และพิจารณาการใช้ดัชนีสำหรับค้นหาข้อมูลคิวงานใน PostgreSQL",
+        en: "Reviewed how PostgreSQL looks up orders in the work queue and which indexes it can use.",
+        th: "ตรวจสอบวิธีที่ PostgreSQL ค้นหาคำสั่งซื้อในคิวงานและดัชนีที่ใช้ค้นหา",
     },
     T {
-        en: "Maintained Linux services running Nginx and PM2. Applied security patches and reviewed PostgreSQL backup and recovery procedures.",
-        th: "ดูแลบริการบน Linux ที่ใช้ Nginx และ PM2 ติดตั้งแพตช์ความปลอดภัย และทบทวนขั้นตอนสำรองและกู้คืนข้อมูล PostgreSQL",
+        en: "Maintained Linux servers running Nginx and PM2, installed security updates and reviewed how to back up and restore PostgreSQL databases.",
+        th: "ดูแลเซิร์ฟเวอร์ Linux ที่ใช้ Nginx และ PM2 ติดตั้งแพตช์ความปลอดภัย และทบทวนวิธีสำรองและกู้คืนฐานข้อมูล PostgreSQL",
     },
     T {
-        en: "Worked on Cloudflare Turnstile checks during sign-in and reviewed email delivery logs to investigate missing verification codes.",
-        th: "ร่วมปรับปรุงการตรวจสอบการเข้าสู่ระบบด้วย Cloudflare Turnstile และวิเคราะห์บันทึกการนำส่งอีเมลเมื่อผู้ใช้ไม่ได้รับรหัสยืนยัน",
+        en: "Reviewed email logs when verification codes failed to arrive. Also helped add Cloudflare Turnstile to the sign-in page.",
+        th: "ร่วมติดตั้ง Cloudflare Turnstile บนหน้าเข้าสู่ระบบ และตรวจประวัติการส่งอีเมลเมื่อผู้ใช้ไม่ได้รับรหัสยืนยัน",
     },
 ];
 
 const BULLETS_2: &[T] = &[
     T {
-        en: "Developed Angular forms and Python services for staff access requests and investigated defects during testing.",
-        th: "พัฒนาหน้าขอสิทธิ์เข้าใช้ระบบด้วย Angular และบริการรับคำขอด้วย Python พร้อมวิเคราะห์ข้อผิดพลาดระหว่างทดสอบ",
+        en: "Built Angular forms for staff to request access to internal systems and Python services to process those requests.",
+        th: "พัฒนาแบบฟอร์มขอสิทธิ์เข้าใช้ระบบภายในด้วย Angular และเขียนบริการรับคำขอด้วย Python",
     },
     T {
-        en: "Contributed to a Java digital signature application, investigated defects and supported performance testing with LoadRunner.",
+        en: "Contributed to a Java application for digital signatures and supported performance tests with LoadRunner.",
         th: "ร่วมพัฒนาระบบลายมือชื่อดิจิทัลด้วย Java วิเคราะห์ข้อผิดพลาด และร่วมทดสอบประสิทธิภาพด้วย LoadRunner",
     },
 ];
 
 const BULLETS_3: &[T] = &[
     T {
-        en: "Developed and tested Java and Spring Boot services backed by Oracle. Used Docker and Podman to run applications.",
-        th: "พัฒนาและทดสอบบริการ Java และ Spring Boot ที่เชื่อมกับ Oracle โดยใช้ Docker และ Podman เรียกใช้งานแอปพลิเคชัน",
+        en: "Developed and tested Java and Spring Boot services that use Oracle. Ran the applications in Docker and Podman.",
+        th: "พัฒนาและทดสอบบริการด้วย Java และ Spring Boot ที่เชื่อมกับฐานข้อมูล Oracle ใช้ Docker และ Podman สำหรับรันแอปพลิเคชัน",
     },
 ];
 
 const BULLETS_4: &[T] = &[
     T {
-        en: "Developed Java web applications and database procedures for policy administration, account statements and transactions involving insurance partners.",
-        th: "พัฒนาเว็บแอปพลิเคชันด้วย Java และเขียน stored procedure สำหรับงานบริหารกรมธรรม์ การจัดทำรายการเดินบัญชี และการดำเนินงานร่วมกับคู่ค้าประกันภัย",
+        en: "Developed Java web applications and stored procedures for internal insurance systems.",
+        th: "พัฒนาเว็บแอปพลิเคชันด้วย Java และเขียน stored procedure สำหรับงานภายใน",
     },
     T {
-        en: "Built the DMSPilot REST API to submit policies to the Office of Insurance Commission (OIC) in real time, using digital certificates and AES encryption.",
-        th: "พัฒนา DMSPilot REST API สำหรับส่งข้อมูลกรมธรรม์ให้ คปภ. แบบเรียลไทม์ พร้อมจัดการใบรับรองและเข้ารหัสข้อมูลด้วย AES",
+        en: "Built the DMSPilot API in Java to send policy data to the Office of Insurance Commission (OIC) in real time. Used digital certificates and AES encryption to protect the data.",
+        th: "พัฒนา DMSPilot API ด้วย Java เพื่อส่งข้อมูลกรมธรรม์ให้ คปภ. แบบเรียลไทม์ โดยใช้ใบรับรองดิจิทัลและเข้ารหัสข้อมูลด้วย AES",
     },
     T {
-        en: "Developed TMB Tablet features for insurance sales and agent licensing. The supporting services used Java and Spring with SQL Server, DB2 and Informix.",
-        th: "พัฒนาฟังก์ชันการขายประกันภัยและการจัดการใบอนุญาตตัวแทนใน TMB Tablet โดยใช้ Java และ Spring ร่วมกับ SQL Server, DB2 และ Informix สำหรับระบบสนับสนุน",
+        en: "Developed TMB Tablet features for insurance sales and agent licensing. I also worked on internal tools for account statements and partner records.",
+        th: "พัฒนา TMB Tablet สำหรับงานขายประกันและจัดการใบอนุญาตตัวแทน รวมถึงระบบภายในสำหรับจัดทำรายการเดินบัญชีและจัดการข้อมูลคู่ค้า",
     },
 ];
 

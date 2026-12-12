@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=d88d320358af",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=87152c446516",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=962a5d5acee6",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=6fc83eec6659",
     }
 }
 
@@ -96,20 +96,20 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
     let th = lang == Lang::Th;
     let sections: &[(&str, &[T])] = if job.key == "experience-inblackm" {
         &[
-            (if th { "การนำทีมและการจัดการคำสั่งซื้อ" } else { "Team leadership and order management" }, &job.bullets[..3]),
+            (if th { "คำสั่งซื้อและการชำระเงิน" } else { "Orders and payments" }, &job.bullets[..3]),
             (if th { "การเข้าสู่ระบบของพนักงาน" } else { "Staff single sign-on" }, &job.bullets[3..4]),
             ("Technical SEO", &job.bullets[4..6]),
             (if th { "AI ช่วยตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[6..8]),
             (if th { "ระบบ ERP และระบบสมาชิก" } else { "ERP and member services" }, &job.bullets[8..10]),
-            (if th { "ฐานข้อมูล เซิร์ฟเวอร์ และความปลอดภัย" } else { "Database performance and server security" }, &job.bullets[10..]),
+            (if th { "ฐานข้อมูล เซิร์ฟเวอร์ และความปลอดภัย" } else { "Databases and server security" }, &job.bullets[10..]),
         ]
     } else if job.key == "experience-scb" {
         &[
-            (if th { "การย้ายระบบ SCB Connect และการนำบริการขึ้น Kubernetes" } else { "SCB Connect migration and Kubernetes deployments" }, &job.bullets[..2]),
-            (if th { "การต่ออายุสิทธิ์เชื่อมต่อ Redis" } else { "Redis authentication and reconnection" }, &job.bullets[2..3]),
+            (if th { "SCB Connect และ Kubernetes" } else { "SCB Connect and Kubernetes" }, &job.bullets[..2]),
+            (if th { "การเชื่อมต่อ Redis อีกครั้ง" } else { "Reconnecting to Redis" }, &job.bullets[2..3]),
             (if th { "ระบบส่งรายงาน AML รายเดือน" } else { "Monthly AML reporting" }, &job.bullets[3..4]),
             (if th { "การแก้ไขข้อมูลลูกค้าผ่าน API" } else { "Customer data updates" }, &job.bullets[4..5]),
-            (if th { "การสร้างไฟล์ผ่าน Azure Data Factory" } else { "File generation with Azure Data Factory" }, &job.bullets[5..]),
+            (if th { "การติดตามงานสร้างไฟล์" } else { "Tracking file requests" }, &job.bullets[5..]),
         ]
     } else {
         &[("", job.bullets)]
@@ -147,8 +147,8 @@ fn jobs(current: bool, lang: Lang) -> impl IntoView {
 }
 
 fn header(lang: Lang) -> impl IntoView {
-    let banking = T { en: "I develop banking APIs with Java and Spring Boot and support the SCB Connect migration and monthly AML report delivery.", th: "ผมพัฒนา API ธนาคารด้วย Java และ Spring Boot ร่วมย้ายระบบ SCB Connect และพัฒนาส่วนส่งรายงาน AML รายเดือน" };
-    let consulting = T { en: "Alongside my banking role, I coordinate development of order and payment tools and maintain Linux services as a part-time consultant.", th: "ผมเป็นที่ปรึกษาพาร์ตไทม์ควบคู่กับงานธนาคาร โดยดูแลงานของทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน รวมถึงดูแลบริการบน Linux" };
+    let banking = T { en: "I develop banking APIs with Java and Spring Boot. I also help test the SCB Connect migration and develop the service that sends monthly anti-money laundering reports.", th: "ผมพัฒนา API สำหรับงานธนาคารด้วย Java และ Spring Boot ร่วมทดสอบการย้ายระบบ SCB Connect และพัฒนาส่วนส่งรายงานป้องกันการฟอกเงินประจำเดือน" };
+    let consulting = T { en: "In my part-time consulting role, I coordinate work on order and payment systems and maintain Linux servers.", th: "ในงานที่ปรึกษาพาร์ตไทม์ ผมประสานงานกับทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน และดูแลเซิร์ฟเวอร์ Linux" };
     let current_period = |key: &str| {
         JOBS.iter().find(|job| job.key == key).expect("current role").period(lang)
     };
@@ -168,7 +168,7 @@ fn header(lang: Lang) -> impl IntoView {
                 <p>{PERSON.location.get(lang)}</p>
             </div>
             <div class="summary">
-                <div><strong><a href="#earlier">{if lang == Lang::Th { "2018–2024 · จากประกันภัยสู่ระบบการเงิน" } else { "2018–2024 · Insurance, telecom and finance" }}</a></strong>
+                <div><strong><a href="#earlier">{if lang == Lang::Th { "2018–2024 · ประกันภัย โทรคมนาคม และการเงิน" } else { "2018–2024 · Insurance, telecom and finance" }}</a></strong>
                     <p>{PERSON.summary.get(lang)}</p></div>
                 <div><strong><a href="#case-scb">{current_period("experience-scb")}{if lang == Lang::Th { " · ระบบธนาคาร" } else { " · Banking systems" }}</a></strong>
                     <p>{banking.get(lang)}</p></div>
@@ -230,7 +230,7 @@ fn sections(lang: Lang) -> impl IntoView {
         <section id="projects"><h2>{l.projects.get(lang)}</h2>{projects}
             <article class="employment">
                 <h3><a href="workspace.html#kotlin-webflux-mono">"Kotlin, Spring WebFlux and Mono"</a></h3>
-                <p>{if lang == Lang::Th { "ผมใช้ตัวอย่าง Kotlin อธิบายการเลือกใช้ map และ flatMap ใน Spring WebFlux และการแยกกรณีไม่พบข้อมูลออกจากข้อผิดพลาด" } else { "My Kotlin example shows when to use map or flatMap in Spring WebFlux and how to distinguish missing data from errors." }}</p>
+                <p>{if lang == Lang::Th { "ผมใช้ตัวอย่าง Kotlin อธิบายว่าเมื่อใดควรใช้ map หรือ flatMap ใน Spring WebFlux และจะแยกกรณีไม่พบข้อมูลออกจากข้อผิดพลาดได้อย่างไร" } else { "I use a Kotlin example to explain when to use map and flatMap in Spring WebFlux and how to tell missing data from an error." }}</p>
             </article>
         </section>
         <section id="skills"><h2>{l.skills.get(lang)}</h2><dl>{skills}</dl></section>

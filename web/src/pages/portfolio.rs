@@ -86,7 +86,7 @@ fn experience() -> impl IntoView {
                         <p class="eyebrow">"2018 – Present"</p>
                         <h2 id="experience-title">"Work history"</h2>
                     </div>
-                    <p>"I started in insurance software and moved into banking. I also advise InblackM on its e-commerce systems."</p>
+                    <p>"I began in insurance, then worked in telecom and financial services. I now work in banking and consult part time for InblackM."</p>
                 </div>
                 <div class="experience-list">{jobs}</div>
             </div>
@@ -123,7 +123,7 @@ fn hero() -> impl IntoView {
                         <br/>
                         <span>"Rattanamalee"</span>
                     </h1>
-                    <p class="intro">"I develop banking APIs with Java and Spring Boot. In a part-time consulting role, I coordinate development work on e-commerce systems, including order management and payment verification."</p>
+                    <p class="intro">"I develop banking APIs with Java and Spring Boot. As a part-time consultant, I also coordinate work on tools for managing orders and checking payments."</p>
                     <div class="hero-actions">
                         <a class="button primary" href="resume.html">
                             "View resume "
@@ -207,7 +207,7 @@ fn approach() -> impl IntoView {
                         <p class="eyebrow">"Development and testing"</p>
                         <h2 id="approach-title">"How I use AI"</h2>
                     </div>
-                    <p>"I use Claude and Codex to trace requests across services and draft regression tests. I review the code and verify the fix against the original failure."</p>
+                    <p>"I use Claude and Codex to trace bugs and draft tests. I review the code and repeat the steps that caused the problem to check the fix."</p>
                 </div>
                 <div class="ai-contexts">
                     <div>

@@ -283,3 +283,15 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
   body.library .ws-right .ws-onpage h2 { padding:10px 12px 6px; }
 }
 @media screen { body.library .ws-right .ws-onpage { position:relative; } }
+
+.learning-paths .path-heading,.learning-path summary {display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.path-heading h2 {font-size:1.12rem;margin:0}
+.learning-paths .path-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 1.2rem;align-items:start}
+.learning-path {border-top:1px solid var(--line)}
+.learning-path summary {min-height:48px;cursor:pointer;color:var(--ink);font-weight:600}
+.learning-path summary::after {content:"+";color:var(--teal)}
+.learning-path[open] summary::after {content:"−"}
+.learning-path summary small {margin-left:auto;font-weight:400;color:var(--muted)}
+.learning-paths .learning-path section a {min-height:44px;align-items:center;border-left:2px solid var(--line)}
+.ws-recent summary {cursor:pointer;font-weight:600}
+@media(max-width:1359px){body.library .ws-right:not(:has(.ws-onpage:not([hidden]):not(:empty))) {display:none} body.library #main .ws-right {display:none}}

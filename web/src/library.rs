@@ -326,30 +326,31 @@ pub fn render(query: Option<&str>) -> String {
         groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="show-all" href="#all">Show all topics</a></header>{order}{}</section>"##, lessons[i]));
     }
     let mut directory = String::new();
-    for (name, icon, indices) in [
-        (
-            "Courses & interview prep",
-            "graduation",
-            COURSES.to_vec(),
-        ),
-        ("Programming essentials", "platform", (0..7).collect()),
-        (
-            "Systems & delivery",
-            "server",
-            (7..14)
-                .chain(23..categories.len())
-                .filter(|i| !COURSES.contains(i))
-                .collect(),
-        ),
-    ] {
-        let links: String = indices
-            .into_iter()
-            .filter_map(|i| categories.get(i))
-            .map(String::as_str)
-            .collect();
-        if !links.is_empty() {
-            directory.push_str(&format!(r#"<section id="topics-{icon}"><h3><svg aria-hidden="true" width="18" height="18"><use href="assets/work-icons.svg#{icon}"></use></svg>{name}</h3>{links}</section>"#));
+    let paths: &[(&str, &[usize])] = &[
+        ("Programming foundations", &[0, 1, 2, 3, 4, 5, 6]),
+        ("Languages and web projects", &[24, 14, 15, 22, 16, 21, 27, 29, 30]),
+        ("Architecture and delivery", &[7, 18, 8, 9, 11, 25, 31]),
+        ("Security and privacy", &[10, 28]),
+        ("AI and engineering notes", &[19, 12, 20, 13]),
+        ("Interview practice", &[17, 23, 26]),
+    ];
+    let mut listed = vec![false; categories.len()];
+    for &(name, indices) in paths {
+        let mut links = String::new();
+        let mut count = 0;
+        for &i in indices {
+            if let Some(link) = categories.get(i) {
+                links.push_str(link);
+                count += counts[i];
+                listed[i] = true;
+            }
         }
+        if count > 0 {
+            directory.push_str(&format!(r#"<details class="learning-path"><summary>{name}<small>{count} lessons</small></summary><section>{links}</section></details>"#));
+        }
+    }
+    for (i, link) in categories.iter().enumerate() {
+        if !listed[i] { directory.push_str(link); }
     }
     if !needle.is_empty() {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
@@ -364,7 +365,7 @@ pub fn render(query: Option<&str>) -> String {
     } else {
         "search"
     };
-    let topics = categories.iter().filter(|c| !c.is_empty()).count();
+
     let mut recent = String::new();
     if needle.is_empty() && !library.recent.is_empty() {
         let items: String = library
@@ -378,7 +379,7 @@ pub fn render(query: Option<&str>) -> String {
             })
             .collect();
         recent = format!(
-            r#"<section class="ws-recent" aria-labelledby="recent-heading"><h2 id="recent-heading">Recently added</h2><ol>{items}</ol></section>"#
+            r#"<details class="ws-recent"><summary>Recently added</summary><ol>{items}</ol></details>"#
         );
     }
     let active = active.trim_end_matches(',');
@@ -387,18 +388,17 @@ pub fn render(query: Option<&str>) -> String {
         r##"<style>{active}{{background:var(--light);color:var(--teal);font-weight:600;box-shadow:inset 3px 0 var(--teal)}}</style>
 <main id="main" class="ws-layout" data-mode="{mode}">
   <header class="ws-head">
-    <p class="workspace-eyebrow">Engineering notes</p><h1 id="workspace-heading">Workspace</h1>
-    <p class="workspace-summary">{total} lessons across {topics} topics on programming, systems, delivery and interview preparation. Lesson titles are in English; lesson content is in Thai.</p>
+    <h1 id="workspace-heading">Workspace</h1>
     {search}
+    <div role="navigation" class="ws-topics learning-paths" aria-label="Browse lessons">
+      <div class="path-heading"><h2>Browse lessons</h2><a class="ws-all" href="#all">All lessons ({total})</a></div>
+      <div class="path-list">{directory}</div>
+    </div>
     {filters}
     {recent}
   </header>
   <div class="results ws-center" id="all">{groups}</div>
   <aside class="ws-block ws-right" aria-label="Topics and lessons on this page"><button type="button" class="ws-resizer" data-side="right" aria-label="Resize or collapse the side panel" title="Drag to resize · click to collapse or expand"><span aria-hidden="true"></span></button><div class="ws-scroll">
-    <details class="ws-topics" open><summary>Topics</summary>
-      <a class="ws-all" href="#all"><span>All lessons</span><small>{total}</small></a>
-      {directory}
-    </details>
     <section class="ws-onpage" id="ws-onpage" aria-labelledby="onpage-heading" hidden><h2 id="onpage-heading">On this page</h2><ol></ol></section>
   </div></aside>
 </main>

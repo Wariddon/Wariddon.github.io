@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=30bcd3c7a79b",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=39854e3802ef",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=d88d320358af",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=87152c446516",
     }
 }
 
@@ -147,8 +147,8 @@ fn jobs(current: bool, lang: Lang) -> impl IntoView {
 }
 
 fn header(lang: Lang) -> impl IntoView {
-    let banking = T { en: "Since May 2024, my primary focus has been backend development for banking services using Java and Spring Boot. I support the SCB Connect migration, help test service changes and work on automated delivery of monthly anti-money laundering reports.", th: "ตั้งแต่เดือนพฤษภาคม 2024 ผมทำงานด้านระบบหลังบ้านสำหรับบริการธนาคารเป็นหลัก โดยใช้ Java และ Spring Boot ร่วมดำเนินการย้ายระบบ SCB Connect ทดสอบการเปลี่ยนแปลงของบริการ และพัฒนาส่วนส่งรายงานด้านการป้องกันการฟอกเงินประจำเดือน" };
-    let consulting = T { en: "Since June 2026, I have also worked part time as a technical consultant in e-commerce. I coordinate development work on order and payment tools, maintain Linux servers and contribute to technical SEO and an AI assistant for reviewing orders.", th: "ตั้งแต่เดือนมิถุนายน 2026 ผมรับงานที่ปรึกษาด้านเทคโนโลยีแบบพาร์ตไทม์ควบคู่กับงานธนาคาร โดยดูแลงานของทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน ดูแลเซิร์ฟเวอร์ Linux และร่วมปรับปรุงเว็บไซต์ด้าน Technical SEO รวมถึงพัฒนาผู้ช่วย AI สำหรับตรวจสอบคำสั่งซื้อ" };
+    let banking = T { en: "I develop banking APIs with Java and Spring Boot and support the SCB Connect migration and monthly AML report delivery.", th: "ผมพัฒนา API ธนาคารด้วย Java และ Spring Boot ร่วมย้ายระบบ SCB Connect และพัฒนาส่วนส่งรายงาน AML รายเดือน" };
+    let consulting = T { en: "Alongside my banking role, I coordinate development of order and payment tools and maintain Linux services as a part-time consultant.", th: "ผมเป็นที่ปรึกษาพาร์ตไทม์ควบคู่กับงานธนาคาร โดยดูแลงานของทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน รวมถึงดูแลบริการบน Linux" };
     let current_period = |key: &str| {
         JOBS.iter().find(|job| job.key == key).expect("current role").period(lang)
     };
@@ -221,23 +221,21 @@ fn sections(lang: Lang) -> impl IntoView {
         })
         .collect_view();
     view! {
+        <section id="education">
+            <h2>{l.education.get(lang)}</h2>
+            {degrees}
+        </section>
         <section id="experience"><h2>{l.current.get(lang)}</h2>{jobs(true, lang)}</section>
         <section id="earlier"><h2>{l.earlier.get(lang)}</h2>{jobs(false, lang)}</section>
         <section id="projects"><h2>{l.projects.get(lang)}</h2>{projects}
             <article class="employment">
                 <h3><a href="workspace.html#kotlin-webflux-mono">"Kotlin, Spring WebFlux and Mono"</a></h3>
-                <p>{if lang == Lang::Th {
-                    "ผมจัดทำบทเรียนพร้อมตัวอย่างการค้นหาคำสั่งซื้อ เพื่ออธิบายการใช้ map สำหรับแปลงข้อมูล และ flatMap สำหรับเรียกบริการถัดไปแบบอะซิงโครนัส รวมถึงวิธีแยกกรณีไม่พบข้อมูลออกจากข้อผิดพลาดของระบบ"
-                } else {
-                    "I published a Kotlin example that uses an order lookup to explain when to transform a value with map and when to call another asynchronous service with flatMap. It also distinguishes missing records from service errors."
-                }}</p>
+                <p>{if lang == Lang::Th { "ผมใช้ตัวอย่าง Kotlin อธิบายการเลือกใช้ map และ flatMap ใน Spring WebFlux และการแยกกรณีไม่พบข้อมูลออกจากข้อผิดพลาด" } else { "My Kotlin example shows when to use map or flatMap in Spring WebFlux and how to distinguish missing data from errors." }}</p>
             </article>
         </section>
         <section id="skills"><h2>{l.skills.get(lang)}</h2><dl>{skills}</dl></section>
-        <section id="education">
-            <h2>{l.education.get(lang)}</h2>
-            {degrees}
-            <h3>{l.training.get(lang)}</h3>
+        <section id="training">
+            <h2>{l.training.get(lang)}</h2>
             <p>{TRAINING.get(lang)}</p>
         </section>
     }
@@ -246,11 +244,12 @@ fn sections(lang: Lang) -> impl IntoView {
 pub fn render(lang: Lang) -> String {
     let l = &LABELS;
     let nav = [
+        ("education", l.education),
         ("experience", l.current),
         ("earlier", l.earlier),
         ("projects", l.projects),
         ("skills", l.skills),
-        ("education", l.education),
+        ("training", l.training),
     ]
     .map(|(id, label)| view! { <a href=format!("#{id}")>{label.get(lang)}</a> })
     .collect_view();

@@ -261,7 +261,7 @@ fn toolkit() -> impl IntoView {
                 <div class="wrap section">
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">"Skills and education"</p>
+                            <p class="eyebrow">"Engineering tools"</p>
                             <h2>"Technical skills"</h2>
                         </div>
                     </div>
@@ -312,7 +312,6 @@ fn toolkit() -> impl IntoView {
                             <p>"Jenkins, Argo CD, GitLab, PM2, Kibana, Grafana, Postman, Bruno"</p>
                         </div>
                     </div>
-                    {education()}
                 </div>
             </section>
     }
@@ -389,11 +388,16 @@ pub fn render() -> String {
     let main = view! {
         <main id="main">
             <div class="section-links wrap">
+                <a href="#education">"Education"</a>
                 <a href="#experience">"Experience"</a>
                 <a href="#approach">"How I use AI"</a>
                 <a href="#contact">"Contact"</a>
             </div>
             {hero()}
+            <section class="wrap academic" id="education">
+                <h2>"Education"</h2>
+                {education()}
+            </section>
             {technologies()}
             {experience()}
             {approach()}

@@ -20,3 +20,12 @@ html[lang=th] .cv :is(p,li,dd){line-height:1.8}
 .cv .employment h4[id] { scroll-margin-top: 6rem; }
 .cv .employment h4:target { text-decoration: underline; text-underline-offset: .22em; }
 .cv .intro .summary strong a { overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+
+.cv #education article { margin:0; padding:12px 14px; }
+.cv #education article p { margin:4px 0 0; }
+.cv #education article + article { margin-top:16px; }
+@media screen and (min-width:960px) {
+  .cv #education { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; }
+  .cv #education h2 { grid-column:1/-1; }
+  .cv #education article + article { margin-top:0; }
+}

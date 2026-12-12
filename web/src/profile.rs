@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I began my career in insurance in 2018, developing Java applications for policy reporting and sales. In 2022, I worked on telecommunications services. From 2023 to 2024, I developed access management tools and contributed to a digital signature application in financial services.",
-        th: "ผมเริ่มทำงานในธุรกิจประกันภัยเมื่อปี 2018 โดยพัฒนาระบบรายงานข้อมูลกรมธรรม์และระบบสนับสนุนการขายด้วย Java ในปี 2022 ผมทำงานด้านระบบโทรคมนาคม และในช่วงปี 2023–2024 ผมพัฒนาระบบจัดการสิทธิ์และร่วมพัฒนาแอปพลิเคชันลายมือชื่อดิจิทัลในภาคการเงิน",
+        en: "I began in insurance in 2018, moved to telecommunications in 2022 and worked on access management and digital signatures in financial services from 2023 to 2024.",
+        th: "ผมเริ่มพัฒนาระบบประกันภัยในปี 2018 ย้ายไปทำงานด้านโทรคมนาคมในปี 2022 และร่วมพัฒนาระบบจัดการสิทธิ์และลายมือชื่อดิจิทัลในภาคการเงินช่วงปี 2023–2024",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -261,16 +261,16 @@ pub const PROJECTS: &[Project] = &[
         name: "Git Deck",
         url: "https://github.com/Wariddon/git-deck",
         about: T {
-            en: "I built a Windows tool that shows the current branch and pending changes across Git repositories in one browser view. A local PowerShell service collects the data so I can sort changes by date.",
-            th: "ผมพัฒนาเครื่องมือบน Windows สำหรับดูสถานะของหลาย Git repository ในหน้าเดียว โดยใช้ PowerShell ดึงข้อมูลจากเครื่องมาแสดงในเบราว์เซอร์ ผมจึงตรวจสอบ branch ปัจจุบันและเรียงงานที่ค้างอยู่ตามวันที่ได้",
+            en: "I built a Windows dashboard that shows active branches and pending changes across local Git repositories.",
+            th: "ผมพัฒนาเครื่องมือบน Windows สำหรับดู branch ปัจจุบันและรายการแก้ไขที่ยังไม่ได้ commit ของหลาย Git repository ในหน้าเดียว",
         },
     },
     Project {
         name: "AI Deck",
         url: "https://github.com/Wariddon/ai-deck",
         about: T {
-            en: "I built a Windows app that lets me resume Codex CLI and Claude Code sessions. I can ask one tool to make a change and send the diff and test results to the other for review.",
-            th: "ผมพัฒนาแอปบน Windows สำหรับเปิดบทสนทนาเดิมใน Codex CLI และ Claude Code เพื่อทำงานต่อ โดยให้เครื่องมือหนึ่งแก้โค้ด แล้วส่ง diff และผลทดสอบให้อีกเครื่องมือช่วยตรวจทาน",
+            en: "I built a Windows app to resume Codex CLI and Claude Code sessions and share code changes and test results between them.",
+            th: "ผมพัฒนาแอปบน Windows เพื่อเปิดบทสนทนาเดิมใน Codex CLI และ Claude Code และส่งต่อโค้ดที่แก้ไขพร้อมผลทดสอบระหว่างเครื่องมือ",
         },
     },
 ];
@@ -447,39 +447,39 @@ pub const TRAINING: T = T {
 
 const BULLETS_0: &[T] = &[
     T {
-        en: "Developed and maintained banking APIs with Spring Boot. Supported SCB Connect migration testing and reviewed Kubernetes logs and deployment settings when services failed to start as expected.",
-        th: "พัฒนาและดูแล API ธนาคารด้วย Spring Boot ร่วมทดสอบการย้ายระบบ SCB Connect และตรวจสอบบันทึกเหตุการณ์กับการตั้งค่า Kubernetes เมื่อบริการเริ่มทำงานไม่สำเร็จ",
+        en: "Developed Spring Boot APIs and supported SCB Connect migration testing. Reviewed Kubernetes events to investigate service startup failures.",
+        th: "พัฒนา API ด้วย Spring Boot ร่วมทดสอบการย้ายระบบ SCB Connect และตรวจสอบเหตุการณ์ใน Kubernetes เมื่อบริการเริ่มทำงานไม่สำเร็จ",
     },
     T {
         en: "Upgraded Spring Boot and Spring Cloud and updated gateway settings, dependencies and CI/CD pipelines for Azure Kubernetes Service (AKS).",
         th: "อัปเกรด Spring Boot และ Spring Cloud พร้อมปรับการตั้งค่า Gateway ไลบรารี และ CI/CD pipeline ให้รองรับ Azure Kubernetes Service (AKS)",
     },
     T {
-        en: "Worked on access token renewal for Azure Managed Redis. The gateway needs a valid token when it opens a new connection, including after a previous token has expired.",
-        th: "ร่วมปรับปรุงการต่ออายุโทเคนสำหรับ Azure Managed Redis เพื่อให้ Gateway ใช้โทเคนที่ยังไม่หมดอายุเมื่อเปิดการเชื่อมต่อใหม่",
+        en: "Helped update token renewal so the gateway reconnects to Azure Managed Redis with a valid token.",
+        th: "ร่วมปรับการต่ออายุโทเคนเพื่อให้ Gateway ใช้โทเคนที่ยังมีผลเมื่อเชื่อมต่อ Azure Managed Redis อีกครั้ง",
     },
     T {
-        en: "Contributed to monthly anti-money laundering (AML) report delivery. The service retrieves files from Azure Blob Storage and sends a ZIP attachment. It distinguishes a month with no data from an email delivery failure.",
-        th: "ร่วมพัฒนาส่วนส่งรายงานด้านการป้องกันการฟอกเงิน (AML) ประจำเดือน โดยดึงไฟล์จาก Azure Blob Storage และส่งเป็นไฟล์ ZIP ทางอีเมล ระบบแยกกรณีไม่มีข้อมูลในรอบเดือนออกจากกรณีส่งอีเมลไม่สำเร็จ",
+        en: "Contributed to monthly anti-money laundering (AML) report delivery, with separate alerts for missing data and email failures.",
+        th: "ร่วมพัฒนาระบบส่งรายงานป้องกันการฟอกเงิน (AML) รายเดือน โดยแยกการแจ้งเตือนเมื่อไม่มีข้อมูลกับเมื่อส่งอีเมลไม่สำเร็จ",
     },
     T {
-        en: "Worked on customer address updates so that omitting the address preserves the existing value. A separate request is required to clear it. Reviewed test cases for address changes, income values and audit timestamps.",
-        th: "ร่วมปรับปรุง API ให้คงที่อยู่เดิมเมื่อคำขอไม่ระบุข้อมูลที่อยู่ และลบข้อมูลเมื่อมีคำขอให้ลบอย่างชัดเจน ทบทวนกรณีทดสอบการแก้ไขที่อยู่ รายได้ และเวลาที่บันทึกการเปลี่ยนแปลง",
+        en: "Helped revise the customer API to preserve an omitted address and clear it only on explicit request.",
+        th: "ร่วมปรับ API ให้คงที่อยู่เดิมเมื่อไม่ระบุข้อมูล และลบเฉพาะเมื่อผู้ใช้ขอให้ลบ",
     },
     T {
-        en: "Worked on file generation requests from Azure Data Factory. The API returns a job ID so the team can track processing and investigate failures in the logs.",
-        th: "ร่วมพัฒนาส่วนรับคำขอสร้างไฟล์จาก Azure Data Factory โดย API ส่งรหัสงานกลับเพื่อให้ทีมติดตามสถานะและตรวจสอบข้อผิดพลาดจากบันทึกการทำงาน",
+        en: "Worked on an API that returns a job ID to track file generation requests from Azure Data Factory.",
+        th: "ร่วมพัฒนา API ที่ส่งรหัสงานกลับให้ Azure Data Factory เพื่อติดตามการสร้างไฟล์",
     },
 ];
 
 const BULLETS_1: &[T] = &[
     T {
-        en: "Coordinate development of pricing and payment tools. Built React and Next.js screens that help staff review grouped orders and identify the employee responsible for each order.",
-        th: "ดูแลงานของทีมพัฒนาเครื่องมือกำหนดราคาและตรวจสอบการชำระเงิน พัฒนาหน้าจอด้วย React และ Next.js ให้พนักงานตรวจสอบคำสั่งซื้อแบบกลุ่มและดูผู้รับผิดชอบแต่ละรายการ",
+        en: "Coordinate work on pricing and payment tools. Built React and Next.js screens showing order groups and staff assignments.",
+        th: "ดูแลงานพัฒนาเครื่องมือกำหนดราคาและตรวจสอบการชำระเงิน สร้างหน้าจอแสดงกลุ่มคำสั่งซื้อและผู้รับผิดชอบด้วย React และ Next.js",
     },
     T {
-        en: "Worked on checks for order ownership and status before a transfer. The order and its queue entry are updated together to keep staff assignments consistent.",
-        th: "ร่วมพัฒนาขั้นตอนตรวจสอบผู้รับผิดชอบและสถานะก่อนส่งต่อคำสั่งซื้อ โดยปรับปรุงข้อมูลคำสั่งซื้อพร้อมกับรายการในคิวเพื่อให้ทั้งสองส่วนแสดงผู้รับผิดชอบตรงกัน",
+        en: "Helped add ownership checks before order transfers and keep assignments consistent across orders and work queues.",
+        th: "ร่วมเพิ่มการตรวจสอบสิทธิ์ก่อนส่งต่อคำสั่งซื้อและปรับข้อมูลผู้รับผิดชอบในคำสั่งซื้อกับคิวงานให้ตรงกัน",
     },
     T {
         en: "Worked on expiry rules for unpaid packages and the display of QR payment details for staff review.",
@@ -529,8 +529,8 @@ const BULLETS_1: &[T] = &[
 
 const BULLETS_2: &[T] = &[
     T {
-        en: "Translated business requirements for access requests into Angular forms and Python services that process submissions. Worked with the project team to investigate defects identified during testing.",
-        th: "วิเคราะห์ข้อกำหนดของกระบวนการขอสิทธิ์เข้าใช้งานระบบ พัฒนาหน้ารับคำขอด้วย Angular และบริการประมวลผลด้วย Python พร้อมร่วมวิเคราะห์ข้อผิดพลาดที่พบระหว่างการทดสอบกับทีมโครงการ",
+        en: "Developed Angular forms and Python services for staff access requests and investigated defects during testing.",
+        th: "พัฒนาหน้าขอสิทธิ์เข้าใช้ระบบด้วย Angular และบริการรับคำขอด้วย Python พร้อมวิเคราะห์ข้อผิดพลาดระหว่างทดสอบ",
     },
     T {
         en: "Contributed to a Java digital signature application, investigated defects and supported performance testing with LoadRunner.",
@@ -540,8 +540,8 @@ const BULLETS_2: &[T] = &[
 
 const BULLETS_3: &[T] = &[
     T {
-        en: "Developed Java and Spring Boot features backed by Oracle and tested them against business requirements. Used GitLab for version control and Docker and Podman to run application containers.",
-        th: "พัฒนาฟังก์ชันด้วย Java และ Spring Boot เชื่อมต่อฐานข้อมูล Oracle และทดสอบตามข้อกำหนดทางธุรกิจ ใช้ GitLab จัดการเวอร์ชันโค้ด และใช้ Docker กับ Podman สำหรับเรียกใช้งานแอปพลิเคชันในคอนเทนเนอร์",
+        en: "Developed and tested Java and Spring Boot services backed by Oracle. Used Docker and Podman to run applications.",
+        th: "พัฒนาและทดสอบบริการ Java และ Spring Boot ที่เชื่อมกับ Oracle โดยใช้ Docker และ Podman เรียกใช้งานแอปพลิเคชัน",
     },
 ];
 

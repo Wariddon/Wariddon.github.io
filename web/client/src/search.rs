@@ -1,94 +1,77 @@
-//! The lesson search engine. Pure Rust with no browser types, so it is
-//! tested with `cargo test` on the host.
-//!
-//! The index is `assets/search/index.txt`, written by the site exporter: one
-//! line per lesson, `id \t title-and-keywords \t lesson-text`, lowercased. A
-//! lesson matches when it contains every query term; matches in the title or
-//! keywords rank above matches in the body.
-
-struct Doc {
-    head: String,
-    body: String,
+//! Search metadata already present in the page. Full text is opt-in.
+#[derive(Default)]
+pub struct Doc {
+    pub title: String,
+    pub topic: String,
+    pub keywords: String,
+    pub body: String,
 }
 
-pub struct Index {
-    ids: Vec<String>,
-    docs: Vec<Doc>,
+// ASCII identifiers need word boundaries (Go vs Google, OOP vs loop).
+// Thai words can be adjacent; do not require whitespace around them.
+fn contains(text: &str, term: &str) -> bool {
+    if !term.is_ascii() {
+        return text.contains(term);
+    }
+    let word = |c: &u8| c.is_ascii_alphanumeric();
+    text.match_indices(term).any(|(i, _)| {
+        let end = i + term.len();
+        !text.as_bytes()[..i].last().is_some_and(word)
+            && !text.as_bytes().get(end).is_some_and(word)
+    })
 }
 
-impl Index {
-    pub fn parse(text: &str) -> Index {
-        let mut ids = Vec::new();
-        let mut docs = Vec::new();
-        for line in text.lines() {
-            let mut parts = line.splitn(3, '\t');
-            let (Some(id), Some(head)) = (parts.next(), parts.next()) else {
-                continue;
+impl Doc {
+    pub fn score(&self, query: &str, full: bool) -> Option<u32> {
+        let mut score = 0;
+        for term in query.split_whitespace() {
+            score += if contains(&self.title, term) {
+                12
+            } else if contains(&self.topic, term) {
+                8
+            } else if contains(&self.keywords, term) {
+                5
+            } else if full && contains(&self.body, term) {
+                1
+            } else {
+                return None;
             };
-            ids.push(id.to_owned());
-            docs.push(Doc {
-                head: head.to_owned(),
-                body: parts.next().unwrap_or("").to_owned(),
-            });
         }
-        Index { ids, docs }
-    }
-
-    /// Lesson ids, in index order.
-    pub fn ids(&self) -> &[String] {
-        &self.ids
-    }
-
-    /// Positions of the matching lessons, best match first.
-    pub fn search(&self, query: &str) -> Vec<usize> {
-        let terms: Vec<String> = query
-            .to_lowercase()
-            .split_whitespace()
-            .map(str::to_owned)
-            .collect();
-        let mut hits: Vec<(u32, usize)> = self
-            .docs
-            .iter()
-            .enumerate()
-            .filter_map(|(i, doc)| score(doc, &terms).map(|s| (s, i)))
-            .collect();
-        hits.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
-        hits.into_iter().map(|(_, i)| i).collect()
-    }
-}
-
-fn score(doc: &Doc, terms: &[String]) -> Option<u32> {
-    let mut total = 0;
-    for term in terms {
-        if doc.head.contains(term.as_str()) {
-            total += 10;
-        } else if doc.body.contains(term.as_str()) {
-            total += 1;
-        } else {
-            return None;
+        if self.topic == query || self.topic.ends_with(&format!("({query})"))
+            || self.topic.starts_with(&format!("{query} ")) {
+            score += 25;
         }
+        if contains(&self.title, query) {
+            score += 10;
+        }
+        Some(score)
     }
-    Some(total)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    const INDEX: &str = "a\tgo basics\tmentions rust once\nb\trust basics\tcargo\nc\tkafka\tqueue\n";
-
     #[test]
-    fn ranks_title_matches_first() {
-        let index = Index::parse(INDEX);
-        assert_eq!(index.search("Rust"), vec![1, 0]);
-        assert_eq!(index.search("rust cargo"), vec![1]);
-        assert_eq!(index.search("ไม่มี"), Vec::<usize>::new());
-        assert_eq!(index.ids(), ["a", "b", "c"]);
+    fn short_names_do_not_match_fragments() {
+        for (text,q) in [("event loop","oop"),("django google cargo","go"),("javascript","java"),("fastapi","api")] {
+            assert!(!contains(text,q));
+        }
+        assert!(contains("go: slices","go"));
+        assert!(contains("ระบบฐานข้อมูล","ฐานข้อมูล"));
     }
-
     #[test]
-    fn skips_broken_lines() {
-        let index = Index::parse("only-an-id\nb\tok\t\n");
-        assert_eq!(index.ids(), ["b"]);
+    fn course_then_titles_then_keywords_then_optional_body() {
+        let mut doc = Doc { body:"oop".into(), ..Default::default() };
+        assert_eq!(doc.score("oop",false),None);
+        let body = doc.score("oop",true).unwrap();
+        doc.keywords = "oop".into();
+        let tag = doc.score("oop",false).unwrap();
+        doc.title = "oop examples".into();
+        let title = doc.score("oop",false).unwrap();
+        doc.title = "classes".into();
+        doc.topic = "object-oriented programming (oop)".into();
+        assert!(doc.score("oop",false).unwrap() > title && title > tag && tag > body);
+        assert!(doc.score("oop classes",false).is_some());
+        assert!(doc.score("oop missing",true).is_none());
     }
 }

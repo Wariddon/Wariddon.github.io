@@ -12,13 +12,12 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 wasm-bindgen = "=0.2.130"
-wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
 web-sys = { version = "0.3", features = [
     "Document", "DomRect", "DomTokenList", "Element", "Event", "EventTarget",
     "HtmlDetailsElement", "HtmlElement", "HtmlInputElement", "History",
     "KeyboardEvent", "Location", "MediaQueryList", "MouseEvent", "NodeList",
-    "PointerEvent", "Response", "Storage", "Url", "UrlSearchParams", "Window",
+    "PointerEvent", "Storage", "Url", "UrlSearchParams", "Window",
     "CssStyleDeclaration",
 ] }
 

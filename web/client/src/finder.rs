@@ -1,22 +1,23 @@
 //! Search and filter the full Workspace catalogue, keeping shareable views in the URL.
 
 use crate::dom::{by_id, on, query, query_all, window};
-use crate::search::Index;
+use crate::search::Doc;
 use std::{
     cell::RefCell,
     collections::{HashMap, HashSet},
     rc::Rc,
 };
 use wasm_bindgen::{JsCast, JsValue};
-use wasm_bindgen_futures::{JsFuture, spawn_local};
-use web_sys::{Element, HtmlDetailsElement, HtmlElement, HtmlInputElement, Response, Url};
+
+use web_sys::{Element, HtmlDetailsElement, HtmlElement, HtmlInputElement, Url};
 
 const PAGE_SIZE: usize = 10;
-const INDEX_URL: &str = "assets/search/index.txt";
+
 
 
 struct Lesson {
     el: HtmlElement,
+    doc: RefCell<Doc>,
     /// The lesson's anchor id and English title, for the side panel.
     id: String,
     title: String,
@@ -32,7 +33,7 @@ struct Lesson {
 struct View {
     query: String,
     /// Lesson positions that match `query`; `None` when there is no query.
-    hits: Option<HashSet<usize>>,
+    hits: Option<HashMap<usize,u32>>,
     area: String,
     tech: String,
     topic: String,
@@ -61,7 +62,7 @@ struct Catalog {
     /// Links in "On this page", with the lesson each one points to.
     onpage_links: RefCell<Vec<(usize, Element)>>,
     hint: String,
-    index: RefCell<Option<Rc<Index>>>,
+    full: HtmlInputElement,
     view: RefCell<View>,
 }
 
@@ -78,7 +79,7 @@ fn param(url: &Url, name: &str) -> String {
 impl Catalog {
     fn matches(&self, i: usize, v: &View) -> bool {
         let l = &self.lessons[i];
-        v.hits.as_ref().is_none_or(|h| h.contains(&i))
+        v.hits.as_ref().is_none_or(|h| h.contains_key(&i))
             && (v.area.is_empty() || l.area == v.area)
             && (v.tech.is_empty() || l.tags.contains(&v.tech))
             && (v.topic.is_empty() || l.topic == v.topic)
@@ -130,11 +131,12 @@ impl Catalog {
         }
         section.set_hidden(links.is_empty());
         *self.onpage_links.borrow_mut() = links;
-        self.track_reading();
+
     }
 
     /// Mark the "On this page" link of the lesson at the top of the screen.
     fn track_reading(&self) {
+        if self.onpage.as_ref().is_none_or(|panel| panel.client_width() == 0) { return; }
         let links = self.onpage_links.borrow();
         let mut current = None;
         for (i, link) in links.iter() {
@@ -174,9 +176,16 @@ impl Catalog {
         match v.sort.as_str() {
             "new" => list.sort_by_key(|&i| std::cmp::Reverse(self.lessons[i].seq)),
             "old" => list.sort_by_key(|&i| self.lessons[i].seq),
-            _ => {}
+            _ => if let Some(scores) = &v.hits {
+                list.sort_by_key(|i| std::cmp::Reverse(scores[i]));
+            }
         }
         list
+    }
+
+    fn ranked(&self) -> bool {
+        let v = self.view.borrow();
+        !v.sort.is_empty() || !v.query.is_empty()
     }
 
     fn render(&self) {
@@ -191,12 +200,15 @@ impl Catalog {
         };
         let shown: HashSet<usize> = visible.iter().copied().collect();
         for (i, lesson) in self.lessons.iter().enumerate() {
-            lesson.el.set_hidden(!shown.contains(&i));
+            let hide = !shown.contains(&i);
+            if lesson.el.hidden() != hide {
+                lesson.el.set_hidden(hide);
+            }
         }
         // Sorted views list lessons across topics: CSS flattens the topic
         // sections and `order` puts each lesson in place.
-        let sorted = !self.view.borrow().sort.is_empty();
-        for (rank, &i) in matched.iter().enumerate() {
+        let sorted = self.ranked();
+        for (rank, &i) in visible.iter().enumerate() {
             let style = self.lessons[i].el.style();
             if sorted {
                 let _ = style.set_property("order", &rank.to_string());
@@ -213,6 +225,7 @@ impl Catalog {
         for group in &self.groups {
             let id = group.id();
             set_hidden(group, !on_page.contains(id.as_str()));
+            if self.ranked() || !on_page.contains(id.as_str()) { continue; }
             if let Some(small) = group.query_selector(".topic-head small").ok().flatten() {
                 let n = per_topic.get(id.as_str()).copied().unwrap_or(0);
                 small.set_text_content(Some(&n.to_string()));
@@ -220,6 +233,13 @@ impl Catalog {
         }
         if let Some(n) = &self.no_results {
             n.set_hidden(!matched.is_empty());
+            if matched.is_empty() {
+                n.set_text_content(Some(if self.full.checked() {
+                    "Try fewer words or clear the filters."
+                } else {
+                    "Try fewer words or select “Include text & code” to search inside lessons."
+                }));
+            }
         }
         self.render_onpage(visible);
         self.render_pager(page, pages, matched.len());
@@ -228,6 +248,23 @@ impl Catalog {
         self.render_filters();
 
         self.remember();
+        if let Some(link) = by_id("ws-read-match") {
+            let common = visible.first().map(|&i| &self.lessons[i]).filter(|lesson| {
+                !self.view.borrow().query.is_empty()
+                    && visible.iter().all(|&i| self.lessons[i].topic == lesson.topic)
+            });
+            set_hidden(&link, common.is_none());
+            if let Some(lesson) = common {
+                let _ = link.set_attribute("href", &format!("#{}", lesson.topic.replacen("shelf-", "read-", 1)));
+                let title = lesson.el.query_selector("summary small").ok().flatten()
+                    .and_then(|node| node.text_content()).unwrap_or_default();
+                link.set_text_content(Some(&format!("Read topic · {title} →")));
+            }
+        }
+        // Avoid forcing layout during input. The scroll handler tracks later movement.
+        if let Some((_, link)) = self.onpage_links.borrow().first() {
+            let _ = link.set_attribute("aria-current", "true");
+        }
     }
 
     fn render_status(&self, count: usize) {
@@ -235,10 +272,10 @@ impl Catalog {
         let _ = self
             .main
             .set_attribute("data-mode", if v.query.is_empty() { "live" } else { "search" });
-        if v.sort.is_empty() {
+        if !self.ranked() {
             let _ = self.main.remove_attribute("data-sort");
         } else {
-            let _ = self.main.set_attribute("data-sort", &v.sort);
+            let _ = self.main.set_attribute("data-sort", if v.sort.is_empty() { "relevance" } else { &v.sort });
         }
         if v.reading {
             let _ = self.main.set_attribute("data-reading", "true");
@@ -251,20 +288,24 @@ impl Catalog {
             let _ = self.main.set_attribute("data-topic", &v.topic);
         }
         let q = v.query.trim();
-        let filtered = !(v.area.is_empty() && v.tech.is_empty() && v.topic.is_empty());
-        let lessons = if count == 1 { "lesson" } else { "lessons" };
-        if !q.is_empty() {
-            let verb = if count == 1 { "matches" } else { "match" };
-            let scope = if filtered { " with these filters" } else { "" };
-            let text = match count {
-                0 => format!("No lessons match “{q}”{scope}."),
-                n => format!("{n} {lessons} {verb} “{q}”{scope}."),
-            };
-            self.status.set_text_content(Some(&text));
-        } else if filtered {
-            self.status.set_text_content(Some(&format!("{count} {lessons} with these filters.")));
-        } else {
+        let mut scope = Vec::new();
+        if let Some(topic) = self.lessons.iter().find(|l| l.topic == v.topic) {
+            if let Some(name) = topic.el.query_selector("summary small").ok().flatten() {
+                scope.push(name.text_content().unwrap_or_default());
+            }
+        }
+        for value in [&v.area, &v.tech] {
+            if !value.is_empty() { scope.push(value.clone()); }
+        }
+        if let Some(reset) = by_id("ws-reset") { set_hidden(&reset, scope.is_empty()); }
+        if q.is_empty() && scope.is_empty() {
             self.status.set_inner_html(&self.hint);
+        } else {
+            let unit = if count == 1 { "lesson" } else { "lessons" };
+            let mut text = format!("{count} {unit}");
+            if !q.is_empty() { text.push_str(&format!(" for “{q}”")); }
+            for name in scope { text.push_str(&format!(" · {name}")); }
+            self.status.set_text_content(Some(&text));
         }
     }
 
@@ -279,6 +320,9 @@ impl Catalog {
                 ("data-tech", &v.tech)
             };
             let value = button.get_attribute(attr).unwrap_or_default();
+            if attr == "data-sort" && value.is_empty() {
+                button.set_text_content(Some(if v.query.is_empty() { "By topic" } else { "Best match" }));
+            }
             let pressed = if &value == current { "true" } else { "false" };
             let _ = button.set_attribute("aria-pressed", pressed);
         }
@@ -328,6 +372,7 @@ impl Catalog {
         let params = url.search_params();
         for (name, value) in [
             ("q", v.query.trim()),
+            ("full", if self.full.checked() { "1" } else { "" }),
             ("area", &v.area),
             ("tech", &v.tech),
             ("sort", &v.sort),
@@ -348,56 +393,43 @@ impl Catalog {
         }
     }
 
-    async fn index(&self) -> Result<Rc<Index>, JsValue> {
-        if let Some(index) = self.index.borrow().clone() {
-            return Ok(index);
-        }
-        let response: Response = JsFuture::from(window().fetch_with_str(INDEX_URL))
-            .await?
-            .dyn_into()?;
-        if !response.ok() {
-            return Err(JsValue::from_str("index not found"));
-        }
-        let text = JsFuture::from(response.text()?).await?;
-        let index = Rc::new(Index::parse(&text.as_string().unwrap_or_default()));
-        *self.index.borrow_mut() = Some(index.clone());
-        Ok(index)
-    }
-
-    /// Apply the text in the search box, loading the index if needed.
-    async fn search(self: Rc<Self>, query: String, initial: bool) {
-        let q = query.trim().to_owned();
-        if !initial {
-            self.view.borrow_mut().page = 0;
-        }
-        if q.is_empty() {
-            {
-                let mut v = self.view.borrow_mut();
-                v.query.clear();
-                v.hits = None;
-            }
-            return self.render();
-        }
-        let index = match self.index().await {
-            Ok(index) => index,
-            Err(_) => {
-                self.status
-                    .set_text_content(Some("Search could not load. Check your connection and try again."));
-                return;
-            }
+    fn search(&self, initial: bool) {
+        let query = self.input.value().trim().to_owned();
+        let full = self.full.checked();
+        let lower = query.to_lowercase();
+        let q = lower.split_whitespace().map(|word| match word {
+            "golang" => "go",
+            other => other,
+        }).collect::<Vec<_>>().join(" ");
+        let hits = if q.is_empty() { None } else {
+            Some(self.lessons.iter().enumerate().filter_map(|(i, lesson)| {
+                let mut doc = lesson.doc.borrow_mut();
+                if full && doc.body.is_empty() {
+                    doc.body = lesson.el.query_selector(".answer").ok().flatten()
+                        .and_then(|el| el.text_content()).unwrap_or_default().to_lowercase();
+                }
+                doc.score(&q, full).map(|score| (i, score))
+            }).collect())
         };
-        if self.input.value().trim() != q {
-            return; // a newer keystroke wins
-        }
-        let hits = index
-            .search(&q)
-            .into_iter()
-            .filter_map(|i| self.by_id.get(&index.ids()[i]).copied())
-            .collect();
         {
             let mut v = self.view.borrow_mut();
-            v.query = q;
-            v.hits = Some(hits);
+            if !initial {
+                v.page = 0;
+                if v.reading || !query.is_empty() {
+                    v.reading = false;
+                    for el in query_all("#all .entry[open], .topic-picker[open], .ws-recent[open]") {
+                        let _ = el.remove_attribute("open");
+                    }
+                }
+                if let Ok(url) = Url::new(&window().location().href().unwrap_or_default()) {
+                    url.set_hash(&v.topic);
+                    if let Ok(history) = window().history() {
+                        let _ = history.replace_state_with_url(&JsValue::NULL, "", Some(&url.href()));
+                    }
+                }
+            }
+            v.query = query;
+            v.hits = hits;
         }
         self.render();
     }
@@ -410,7 +442,7 @@ impl Catalog {
         let reading = target.starts_with("read-");
         let topic = target.replacen("read-", "shelf-", 1);
         if topic.starts_with("shelf-") || target == "all" || (target.is_empty() && !initial) {
-            if !initial || reading || target == "all" {
+            if !initial || reading {
                 *self.view.borrow_mut() = View::default();
                 self.input.set_value("");
             }
@@ -504,7 +536,16 @@ fn collect_lessons() -> (Vec<Lesson>, HashMap<String, usize>) {
             .flatten()
             .and_then(|t| t.text_content())
             .unwrap_or_default();
+        let text = |selector: &str| el.query_selector(selector).ok().flatten()
+            .and_then(|node| node.text_content()).unwrap_or_default();
+        let doc = Doc {
+            title: format!("{} {}", title, text("summary .lesson-subtitle")).to_lowercase(),
+            topic: text("summary small").to_lowercase(),
+            keywords: el.get_attribute("data-terms").unwrap_or_default().to_lowercase(),
+            body: String::new(),
+        };
         lessons.push(Lesson {
+            doc: RefCell::new(doc),
             id: id.clone(),
             title,
             seq,
@@ -559,7 +600,7 @@ pub fn init() {
         all_link: query(".ws-topics .ws-all"),
         onpage: by_id("ws-onpage").and_then(|e| e.dyn_into().ok()),
         onpage_links: RefCell::new(Vec::new()),
-        index: RefCell::new(None),
+        full: by_id("ws-full").unwrap().dyn_into().unwrap(),
         view: RefCell::new(view),
         input: input.clone(),
         status,
@@ -570,25 +611,57 @@ pub fn init() {
         set_hidden(&bar, false);
     }
 
-    // Typing searches; the index starts downloading as soon as the box has focus.
+    catalog.full.set_checked(url.as_ref().is_some_and(|u| param(u,"full") == "1"));
     {
+        // Coalesce rapid keystrokes. Keep one callback for the page lifetime.
         let c = catalog.clone();
-        on(&input, "focus", move |_| {
-            let c = c.clone();
-            spawn_local(async move {
-                let _ = c.index().await;
-            });
+        let run = wasm_bindgen::closure::Closure::<dyn FnMut()>::new(move || {
+            let changed = c.input.value().trim() != c.view.borrow().query;
+            if changed {
+                c.search(false);
+            }
+        });
+        let mut timer = None;
+        on(&input, "input", move |_| {
+            if let Some(id) = timer.take() {
+                window().clear_timeout_with_handle(id);
+            }
+            timer = window().set_timeout_with_callback_and_timeout_and_arguments_0(
+                run.as_ref().unchecked_ref(), 90
+            ).ok();
         });
     }
     {
         let c = catalog.clone();
-        on(&input, "input", move |_| spawn_local(c.clone().search(c.input.value(), false)));
+        on(&catalog.full, "change", move |_| c.search(false));
     }
     {
         let c = catalog.clone();
         on(&form, "submit", move |e| {
             e.prevent_default();
-            spawn_local(c.clone().search(c.input.value(), false));
+            c.search(false);
+            let _ = c.input.blur();
+            if let Some(list) = by_id("all") { list.scroll_into_view(); }
+        });
+    }
+    if let Some(reset) = by_id("ws-reset") {
+        let c = catalog.clone();
+        on(&reset, "click", move |_| {
+            *c.view.borrow_mut() = View::default();
+            c.search(false);
+        });
+    }
+    if let Some(link) = &catalog.all_link {
+        let c = catalog.clone();
+        on(link, "click", move |e| {
+            e.prevent_default();
+            c.input.set_value("");
+            c.full.set_checked(false);
+            *c.view.borrow_mut() = View::default();
+            for el in query_all("#all .entry[open], .topic-picker[open], .ws-recent[open], .search-options[open]") {
+                let _ = el.remove_attribute("open");
+            }
+            c.search(false);
         });
     }
     // Filter buttons: choosing the pressed one again goes back to All.
@@ -654,6 +727,6 @@ pub fn init() {
     let first = input.value();
     catalog.follow_hash(true);
     if !first.trim().is_empty() {
-        spawn_local(catalog.clone().search(first, true));
+        catalog.search(true);
     }
 }

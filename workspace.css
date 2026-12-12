@@ -341,3 +341,36 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
   #all .ws-pager button { padding:5px 8px; min-width:32px; }
   #all .ws-pager-gap { display:none; }
 }
+
+/* Search results form one ordered list across topics. */
+.ws-search-tools, .ws-search-tools label {
+  display:flex; align-items:center; gap:8px; min-height:36px;
+  font-size:.86rem; color:var(--muted);
+}
+.ws-search-tools { justify-content:space-between; margin-top:4px; }
+.ws-search-tools input { width:17px; height:17px; margin:0 0 0 2px; accent-color:var(--teal); }
+.ws-search-tools button { background:none; color:var(--teal); border:0; font:inherit; cursor:pointer; }
+#main .lesson-search .search-status { margin-top:0; overflow-wrap:anywhere; }
+#main[data-mode=search][data-sort] #all .lesson-group:not([hidden]) { display:contents !important; }
+#main[data-mode=search] #all :is(.topic-head,.topic-intro,.topic-order,.lesson-seq,.lesson-number) { display:none !important; }
+#main[data-mode=search] #all .entry > summary { display:flex; align-items:center; padding:13px 6px; gap:12px; }
+#main[data-mode=search] #all .entry > summary > span:first-of-type { flex:1; min-width:0; }
+#main[data-mode=search] #all .entry > summary small[lang=en] {
+  display:block; font-size:.8rem; line-height:1.4; color:var(--teal); margin-bottom:3px;
+}
+#main[data-mode=search] #all .entry > summary strong { font-size:1.02rem; line-height:1.4; }
+#main[data-mode=search] #all .entry > summary .lesson-subtitle { display:block; font-size:.92rem; line-height:1.55; margin-top:3px; color:var(--muted); }
+#main[data-mode=search] #all .entry[open] > summary { background:var(--light); }
+#main[data-mode=search] #all .answer { max-width:82ch; line-height:1.7; }
+#main[data-mode=search] .onpage-seq { display:none; }
+
+#ws-read-match:not([hidden]) {
+  display:block; order:-1; padding:11px 6px; color:var(--teal);
+  font-weight:600; border-bottom:1px solid var(--line); overflow-wrap:anywhere;
+}
+#main #all:has(#ws-read-match:not([hidden])) .entry > summary small[lang=en] { display:none; }
+@media(max-width:600px) {
+  #main[data-mode=search] .ws-head:not(:has(details[open])) .learning-paths { grid-column:1; }
+  #main[data-mode=search] .ws-head:not(:has(details[open])) .ws-all { display:none; }
+  #main[data-mode=search] .search-options > summary { text-align:right; padding:10px 0; }
+}

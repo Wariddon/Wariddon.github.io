@@ -142,6 +142,10 @@ fn search_form(query: &str, total: usize) -> String {
                     autocomplete="off" spellcheck="false" aria-describedby="search-status"/>
                 <button type="submit">"Search"</button>
             </div>
+            <div class="ws-search-tools">
+                <label><input type="checkbox" name="full" value="1" id="ws-full"/>"Include text & code"</label>
+                <button type="button" id="ws-reset" hidden>"Clear filters"</button>
+            </div>
             <p id="search-status" class="search-status" role="status" aria-live="polite">
                 {format!("{total} lessons · English / ไทย")}
             </p>
@@ -434,7 +438,7 @@ pub fn render(query: Option<&str>) -> String {
     <details class="search-options"><summary>Filters and sort</summary>{filters}</details>
     {recent}
   </header>
-  <div class="results ws-center" id="all">{groups}</div>
+  <div class="results ws-center" id="all"><a id="ws-read-match" hidden></a>{groups}</div>
   <aside class="ws-block ws-right" aria-label="Topics and lessons on this page"><button type="button" class="ws-resizer" data-side="right" aria-label="Resize or collapse the side panel" title="Drag to resize · click to collapse or expand"><span aria-hidden="true"></span></button><div class="ws-scroll">
     <section class="ws-onpage" id="ws-onpage" aria-labelledby="onpage-heading" hidden><h2 id="onpage-heading">On this page</h2><ol></ol></section>
   </div></aside>

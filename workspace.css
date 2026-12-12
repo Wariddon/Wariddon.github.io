@@ -314,7 +314,7 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 }
 
 #all .read-topic {margin-left:auto;flex:none;padding:7px 10px;color:var(--teal);font-weight:600}
-#main[data-topic] .read-topic {display:none}
+#main[data-reading] .read-topic {display:none}
 #main[data-topic] #all .entry[open] {background:transparent;border:0;padding:1.3rem 0}
 #main[data-topic] #all .entry[open]+.entry {border-top:1px solid var(--line)}
 #main[data-topic] #all .entry>summary strong {font-size:1.18rem}
@@ -330,4 +330,14 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
   #all .answer .lesson-figure { margin-inline:0; max-width:100%; box-sizing:border-box; }
   #all .answer :is(pre,.fig-scroll) { max-width:100%; overflow-x:auto; }
   #all .answer img { max-width:100%; height:auto; }
+}
+
+#main[data-topic] .ws-recent, #main[data-topic] #all .show-all { display:none !important; }
+#main[data-topic] #all .topic-head { flex-wrap:wrap; }
+#all, #all .lesson-group { scroll-margin-top:86px; }
+#all .ws-pager button { min-height:44px; }
+@media(max-width:520px) {
+  #all .ws-pager { gap:4px; }
+  #all .ws-pager button { padding:5px 8px; min-width:32px; }
+  #all .ws-pager-gap { display:none; }
 }

@@ -295,3 +295,9 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 .learning-paths .learning-path section a {min-height:44px;align-items:center;border-left:2px solid var(--line)}
 .ws-recent summary {cursor:pointer;font-weight:600}
 @media(max-width:1359px){body.library .ws-right:not(:has(.ws-onpage:not([hidden]):not(:empty))) {display:none} body.library #main .ws-right {display:none}}
+
+.search-options {margin-block:8px}
+.search-options > summary {width:fit-content;padding:8px 2px;color:var(--teal);cursor:pointer;font-weight:600}
+.search-options:has(.ws-filters[hidden]) {display:none}
+#main[data-mode=search] :is(.learning-paths,.ws-recent) {display:none}
+#main[data-mode=search] .search-status {color:var(--ink);font-weight:600}

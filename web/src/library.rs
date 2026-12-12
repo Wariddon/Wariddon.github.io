@@ -132,7 +132,7 @@ pub fn search_index() -> String {
 }
 
 fn search_form(query: &str, total: usize) -> String {
-    let placeholder = format!("Search {total} lessons by title, keyword or technology");
+    let placeholder = format!("Search {total} lessons · ไทย / English");
     view! {
         <form class="lesson-search" role="search" method="get" action="workspace.html">
             <label class="visually-hidden" for="lesson-search">"Search lessons"</label>
@@ -394,7 +394,7 @@ pub fn render(query: Option<&str>) -> String {
       <div class="path-heading"><h2>Browse lessons</h2><a class="ws-all" href="#all">All lessons ({total})</a></div>
       <div class="path-list">{directory}</div>
     </div>
-    {filters}
+    <details class="search-options"><summary>Filters and sort</summary>{filters}</details>
     {recent}
   </header>
   <div class="results ws-center" id="all">{groups}</div>

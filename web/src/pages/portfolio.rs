@@ -44,7 +44,7 @@ fn current_roles() -> impl IntoView {
         .collect_view();
     view! {
         <aside class="current" aria-label="Current engineering roles">
-            <p class="eyebrow">"Current positions"</p>
+            <p class="eyebrow">"Current roles"</p>
             {cards}
         </aside>
     }
@@ -75,8 +75,8 @@ fn experience() -> impl IntoView {
                         <p>{job.summary}</p>
                         {(job.key == "experience-inblackm").then(|| view! {
                             <div class="work-detail">
-                                <p><strong>"Technical SEO"</strong>"I made the sitemap follow the same indexing rules as the product and review pages. I also updated page titles and headings for each language."</p>
-                                <p><strong>"Order review"</strong>"I added ownership checks and prevented duplicate handovers on retry. Staff can review the original records behind an AI response."</p>
+                                <p><strong>"Technical SEO"</strong>"I updated the sitemap to exclude product and review pages marked noindex. I also revised titles and headings in each language."</p>
+                                <p><strong>"Order review"</strong>"I added checks to prevent duplicate order transfers. I also built an AI assistant that lets staff verify each answer against the original orders."</p>
                             </div>
                         })}
                     </div>
@@ -90,10 +90,10 @@ fn experience() -> impl IntoView {
             <div class="wrap section">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">"Experience"</p>
+                        <p class="eyebrow">"2018 – Present"</p>
                         <h2 id="experience-title">"Work history"</h2>
                     </div>
-                    <p>"I began my career in insurance in 2018. I now work in banking and consult part time for InblackM."</p>
+                    <p>"I started in insurance software and moved into banking. I also advise InblackM on its e-commerce systems."</p>
                 </div>
                 <div class="experience-list">{jobs}</div>
             </div>
@@ -273,10 +273,10 @@ fn toolkit() -> impl IntoView {
                         </div>
                     </div>
                     <fieldset class="role-choice wrap">
-                        <legend>"Skill order"</legend>
+                        <legend>"Show first"</legend>
                         <label>
                             <input type="radio" name="role" checked=true/>
-                            " Default order"
+                            " Overview"
                         </label>
                         " "
                         <label>
@@ -329,7 +329,7 @@ fn career_video() -> impl IntoView {
     view! {
             <section class="career-film wrap" aria-labelledby="career-film-title">
                 <a class="career-film-image" href="video-short.html" aria-label="Watch the 45-second introduction in English">
-                    <img src="assets/video/poster.jpg?v=20261212-motion" width="1280" height="720" alt="Video introduction introducing banking APIs and tools for reviewing orders." loading="lazy"/>
+                    <img src="assets/video/poster.jpg?v=20261212-motion" width="1280" height="720" alt="Watch my 45-second introduction to my work at SCB and InblackM." loading="lazy"/>
                     <span class="career-film-play">
                         <Icon name="play" size=18/>
                         "Watch highlights "
@@ -338,8 +338,8 @@ fn career_video() -> impl IntoView {
                 </a>
                 <div class="career-film-copy">
                     <p class="eyebrow">"Video introduction"</p>
-                    <h2 id="career-film-title">"My current roles in 45 seconds"</h2>
-                    <p>"The short video covers my work at SCB and InblackM. The full version also covers my earlier roles in insurance, telecom and access management."</p>
+                    <h2 id="career-film-title">"My work at SCB and InblackM"</h2>
+                    <p>"Watch the 45-second introduction for a summary of my current roles. The full video also covers my earlier work in insurance, telecom and access management."</p>
                     <div class="career-film-bottom">
                         <a class="text-link" href="video-short.html">
                             "Watch highlights "

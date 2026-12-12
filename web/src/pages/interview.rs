@@ -14,10 +14,10 @@ struct Case {
 const CASES: &[Case] = &[
     Case {
         image: "assets/project-previews/scb-report-flow.svg?v=dark-artwork",
-        alt: "Illustrated report delivery flow with separate ZIP, no-data and failure paths.",
+        alt: "The service emails a ZIP file, notifies the team if there is no data or alerts them if delivery fails.",
         label: "SCB",
         title: "Automating monthly AML reports",
-        text: "I built a Spring Boot service that retrieves anti-money laundering (AML) reports from Azure Blob Storage and emails them as a ZIP file. It sends different notices for months with no data and for failed deliveries.",
+        text: "I built a Spring Boot service that retrieves anti-money laundering (AML) reports from Azure Blob Storage and emails them as a ZIP file. The compliance team receives a notice when there is no data for the month and a separate alert if delivery fails.",
         link: ("index.html#experience-scb", "My work at SCB"),
     },
     Case {
@@ -25,7 +25,7 @@ const CASES: &[Case] = &[
         alt: "Order handover workflow: check owner, check status, then save the order and queue together.",
         label: "InblackM · Part-time",
         title: "Transferring order ownership",
-        text: "I added a check so only the current owner can transfer an order. The system updates the order and its queue entry in one transaction and prevents duplicate transfers on retry.",
+        text: "I restricted order transfers to the current owner. The system updates the order and its queue entry in one transaction. I also added a check to prevent duplicate transfers when a request is retried.",
         link: ("index.html#experience-inblackm", "My work at InblackM"),
     },
     Case {

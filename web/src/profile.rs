@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I’ve developed software for banking, insurance and e-commerce since 2018. I design banking APIs with Java and Spring Boot, migrate services to Kubernetes and lead a team building order and payment systems. I also manage Linux servers, improve technical SEO for a multilingual storefront and build AI tools for order review.",
-        th: "ผมพัฒนาซอฟต์แวร์ในธุรกิจธนาคาร ประกันภัย และอีคอมเมิร์ซมาตั้งแต่ปี 2018 งานหลักคือออกแบบ API สำหรับระบบธนาคารด้วย Java และ Spring Boot ย้ายบริการขึ้น Kubernetes และนำทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน นอกจากนี้ ผมดูแลเซิร์ฟเวอร์ Linux ปรับปรุง Technical SEO สำหรับหน้าร้านหลายภาษา และพัฒนาเครื่องมือ AI ช่วยตรวจสอบคำสั่งซื้อ",
+        en: "I’ve worked in software engineering since 2018, across insurance, banking and e-commerce. I design banking APIs with Java and Spring Boot, migrate services to Kubernetes and lead a team building order and payment systems. I also manage Linux servers, improve technical SEO for a multilingual storefront and build AI tools for order review.",
+        th: "ผมเริ่มพัฒนาซอฟต์แวร์ในปี 2018 มีประสบการณ์ทั้งด้านประกันภัย ธนาคาร และอีคอมเมิร์ซ ปัจจุบันผมออกแบบ API สำหรับระบบธนาคารด้วย Java และ Spring Boot ย้ายบริการขึ้น Kubernetes และนำทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน นอกจากนี้ ผมดูแลเซิร์ฟเวอร์ Linux ปรับหน้าร้านหลายภาษาให้เครื่องมือค้นหาจัดทำดัชนีได้ถูกต้อง (Technical SEO) และพัฒนาเครื่องมือ AI ช่วยตรวจสอบคำสั่งซื้อ",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -262,7 +262,7 @@ pub const PROJECTS: &[Project] = &[
         url: "https://github.com/Wariddon/git-deck",
         about: T {
             en: "I built a Windows tool that shows the current branch and pending changes across Git repositories in one browser view. A local PowerShell service collects the data so I can sort changes by date.",
-            th: "ผมพัฒนาเครื่องมือบน Windows สำหรับดูสถานะ Git หลาย repository ในหน้าเดียว โดยใช้ PowerShell ดึงข้อมูลจากเครื่องมาแสดงในเบราว์เซอร์ ผมจึงตรวจสอบ branch ปัจจุบันและเรียงงานที่ค้างอยู่ตามวันที่ได้",
+            th: "ผมพัฒนาเครื่องมือบน Windows สำหรับดูสถานะของหลาย Git repository ในหน้าเดียว โดยใช้ PowerShell ดึงข้อมูลจากเครื่องมาแสดงในเบราว์เซอร์ ผมจึงตรวจสอบ branch ปัจจุบันและเรียงงานที่ค้างอยู่ตามวันที่ได้",
         },
     },
     Project {
@@ -322,8 +322,8 @@ pub const SKILLS: &[Skill] = &[
             en: "Cloud and delivery",
             th: "Cloud และ Deployment",
         },
-        en: &[Text("Azure AKS, Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
-        th: &[Text("Azure AKS, Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
+        en: &[Text("Azure Kubernetes Service (AKS), Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
+        th: &[Text("Azure Kubernetes Service (AKS), Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
     },
     Skill {
         name: T {
@@ -346,7 +346,7 @@ pub const SKILLS: &[Skill] = &[
             Text("."),
         ],
         th: &[
-            Text("ผมร่วมกับทีมกำหนดวิธีรับมือกับข้อมูลที่ผิดปกติใน API ทบทวนชุดทดสอบ Regression และตรวจการตั้งค่ากับสถานะของบริการก่อนและหลังนำระบบขึ้นใช้งาน อ่านบันทึกเรื่อง "),
+            Text("ผมร่วมกับทีมกำหนดว่า API ควรตอบกลับอย่างไรเมื่อได้รับข้อมูลผิดรูปแบบ ทบทวนชุดทดสอบ regression และตรวจสอบการตั้งค่าและสถานะของบริการก่อนและหลังการเปิดใช้งานแต่ละครั้ง อ่านเพิ่มเติมเรื่อง "),
             Link("workspace.html#sdlc-backend-delivery", "SDLC"),
             Text(" และ "),
             Link("workspace.html#tdd-address-patch", "ตัวอย่าง TDD พร้อมเฉลย"),
@@ -447,15 +447,15 @@ pub const TRAINING: T = T {
 
 const BULLETS_0: &[T] = &[
     T {
-        en: "Developed Spring Boot banking APIs and supported the SCB Connect migration through testing and release. Investigated stalled AWS EKS rollouts using Kubernetes events and deployment settings.",
-        th: "พัฒนา API สำหรับระบบธนาคารด้วย Spring Boot และร่วมย้าย SCB Connect ตั้งแต่การทดสอบโดยผู้ใช้ (UAT) จนถึงการเปิดใช้งานจริง วิเคราะห์ Kubernetes events และการตั้งค่า Deployment เพื่อหาสาเหตุที่ Pod ค้างบน AWS EKS",
+        en: "Developed banking APIs with Spring Boot and supported the SCB Connect migration from user acceptance testing (UAT) through release. Reviewed Kubernetes events and deployment settings to diagnose stalled rollouts on Amazon EKS.",
+        th: "พัฒนา API สำหรับระบบธนาคารด้วย Spring Boot และร่วมทดสอบการย้ายระบบ SCB Connect ตั้งแต่ขั้นตอนตรวจรับโดยผู้ใช้ (UAT) จนถึงวันเปิดใช้งานจริง วิเคราะห์ Kubernetes events และการตั้งค่า Deployment เพื่อหาสาเหตุที่การอัปเดตระบบบน Amazon EKS หยุดชะงัก",
     },
     T {
-        en: "Modernized Spring Boot and Spring Cloud services for Azure AKS, including gateway configuration, dependencies, and CI/CD settings.",
+        en: "Upgraded Spring Boot and Spring Cloud and updated gateway settings, dependencies and CI/CD pipelines for Azure Kubernetes Service (AKS).",
         th: "อัปเกรด Spring Boot และ Spring Cloud พร้อมปรับการตั้งค่า Gateway ไลบรารี และ CI/CD pipeline ให้รองรับ Azure Kubernetes Service (AKS)",
     },
     T {
-        en: "Integrated Azure Managed Redis using Microsoft Entra managed identity and updated token renewal and connection pooling to refresh credentials on reconnect.",
+        en: "Configured a managed identity for Azure Managed Redis. Updated the connection pool to use the latest access token whenever the gateway reconnects.",
         th: "เชื่อมต่อ Azure Managed Redis ด้วย Managed Identity ของ Microsoft Entra ปรับวิธีต่ออายุ token และจัดการ connection pool เพื่อให้บริการใช้ token ล่าสุดเมื่อเชื่อมต่อใหม่",
     },
     T {
@@ -467,8 +467,8 @@ const BULLETS_0: &[T] = &[
         th: "ปรับ API ให้แยกกรณีไม่ส่งข้อมูลที่อยู่และกรณีขอล้างที่อยู่เดิม เพิ่มชุดทดสอบการแก้ไขที่อยู่ ยอดรายได้สูง และเวลาที่บันทึกเพื่อการตรวจสอบย้อนหลัง",
     },
     T {
-        en: "Developed an Azure Data Factory batch API that returns a job ID during file generation, detects duplicate requests, and logs each stage.",
-        th: "พัฒนา API รับงานจาก Azure Data Factory โดยตรวจสอบคำขอซ้ำและส่ง job ID กลับทันที เพื่อให้ทีมติดตามขั้นตอนสร้างไฟล์จาก log",
+        en: "Built an API that accepts file generation requests from Azure Data Factory, detects duplicates and returns a job ID immediately. The service logs each stage so the team can track progress.",
+        th: "พัฒนา API รับคำขอสร้างไฟล์จาก Azure Data Factory ตรวจสอบคำขอซ้ำและส่ง job ID กลับทันที ระบบบันทึกแต่ละขั้นตอนลงใน log เพื่อให้ทีมติดตามความคืบหน้าได้",
     },
 ];
 
@@ -482,7 +482,7 @@ const BULLETS_1: &[T] = &[
         th: "เพิ่มการตรวจสอบสิทธิ์ก่อนส่งต่อคำสั่งซื้อและป้องกันการส่งต่อซ้ำเมื่อระบบลองใหม่ กำหนดวันหมดอายุแยกตามแพ็กเกจที่ยังไม่ชำระเงิน และเก็บข้อมูลการชำระผ่าน QR เดิมไว้ให้พนักงานตรวจสอบ",
     },
     T {
-        en: "Integrated staff SSO across System and Audit, including session verification, sign-in and sign-out, and regression testing.",
+        en: "Implemented single sign-on (SSO) for staff across System and Audit. Added regression tests for sign-in, session validation and sign-out.",
         th: "เชื่อมการเข้าสู่ระบบแบบ SSO ระหว่าง System และ Audit พร้อมทดสอบการเข้าสู่ระบบ การออกจากระบบ และการตรวจสอบ session ของแต่ละแอป",
     },
     T {
@@ -510,7 +510,7 @@ const BULLETS_1: &[T] = &[
         th: "พัฒนาระบบสมาชิกด้วย OpenID Connect และเชื่อมหน้าโปรไฟล์ กลุ่ม และฟีดใน Next.js กับ API ที่เขียนด้วย Rust รวมถึงดูแลหน้าร้านและรายการสินค้าของ marketplace",
     },
     T {
-        en: "Added a PostgreSQL index for a production queue and verified that all 18 query plans reviewed used it.",
+        en: "Added a PostgreSQL index for a production queue. I checked 18 query plans and confirmed that each used the new index.",
         th: "เพิ่ม index สำหรับคิวงานบน PostgreSQL ใน production และตรวจสอบ query plan ทั้ง 18 กรณี ยืนยันว่าทุกกรณีใช้ index ใหม่",
     },
     T {

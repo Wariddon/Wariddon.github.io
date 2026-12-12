@@ -235,9 +235,9 @@ impl Catalog {
             n.set_hidden(!matched.is_empty());
             if matched.is_empty() {
                 n.set_text_content(Some(if self.full.checked() {
-                    "Try a shorter search or clear the filters."
+                    "No lessons found. Try fewer words or remove a filter."
                 } else {
-                    "Try a shorter search or turn on “Search lesson text and code”."
+                    "No lessons found. Try fewer words or select “Search lesson text and code”."
                 }));
             }
         }
@@ -258,7 +258,7 @@ impl Catalog {
                 let _ = link.set_attribute("href", &format!("#{}", lesson.topic.replacen("shelf-", "read-", 1)));
                 let title = lesson.el.query_selector("summary small").ok().flatten()
                     .and_then(|node| node.text_content()).unwrap_or_default();
-                link.set_text_content(Some(&format!("Read all · {title} →")));
+                link.set_text_content(Some(&format!("Read the full topic · {title} →")));
             }
         }
         // Avoid forcing layout during input. The scroll handler tracks later movement.

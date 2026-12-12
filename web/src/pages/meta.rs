@@ -66,7 +66,7 @@ pub fn page(base: &str) -> Meta {
         },
         "resume-th" => Meta {
             title: "เรซูเม่ภาษาไทย | Wariddon Rattanamalee",
-            description: "ประสบการณ์ของ Wariddon Rattanamalee ด้านระบบธนาคารและการชำระเงิน การนำทีมพัฒนา Technical SEO และ AI พร้อมเรซูเม่ภาษาไทยในรูปแบบ PDF",
+            description: "ประสบการณ์ของ Wariddon Rattanamalee ด้านระบบธนาคารและการชำระเงิน การบริหารทีมพัฒนา การปรับปรุงเว็บไซต์ด้าน SEO และการใช้ AI ตรวจสอบคำสั่งซื้อ พร้อมเรซูเม่ภาษาไทยในรูปแบบ PDF",
             path: "resume-th.html",
             share: share("เรซูเม่ภาษาไทยของ Wariddon Rattanamalee", "ประสบการณ์พัฒนาซอฟต์แวร์สำหรับธนาคารและแพลตฟอร์มดิจิทัล"),
             styles: &["styles.css?v=forest", "materials.css?v=forest", "resume.css?v=1", "reading.css?v=forest", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],

@@ -364,7 +364,7 @@ pub fn render(query: Option<&str>) -> String {
             r##"#main:has(#shelf-{i}:target,#shelf-{i} :target) .ws-topics a[href="#shelf-{i}"],"##
         ));
         let intro = TOPIC_INTROS.get(i).copied().unwrap_or("");
-        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="read-topic" href="#read-{i}">Read all</a><a class="show-all" href="#all">All lessons</a></header><p class="topic-intro" lang="th">{intro}</p>{order}{}</section>"##, lessons[i]));
+        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="read-topic" href="#read-{i}">Read full topic</a><a class="show-all" href="#all">All lessons</a></header><p class="topic-intro" lang="th">{intro}</p>{order}{}</section>"##, lessons[i]));
     }
     let mut directory = String::new();
     let paths: &[(&str, &[usize])] = &[
@@ -396,7 +396,7 @@ pub fn render(query: Option<&str>) -> String {
     if !needle.is_empty() {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
     }
-    groups.push_str(r#"<p class="no-results" id="no-results" hidden>No matching lessons. Try a shorter search or clear the filters.</p>"#);
+    groups.push_str(r#"<p class="no-results" id="no-results" hidden>No lessons found. Try fewer words or remove a filter.</p>"#);
 
     groups.push_str(r#"<div class="ws-pager" id="ws-pager" role="navigation" aria-label="Lesson pages" hidden></div>"#);
     if total == 0 {

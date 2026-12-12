@@ -269,3 +269,13 @@ body .tools h1 { letter-spacing:-.025em; }
   body.library #ws-filters .ws-filter-row button { min-height:40px; }
   body.library #ws-filters .ws-filter-label { width:100%; padding-top:8px; }
 }
+
+/* Reserve room for native captions and playback controls on narrow screens. */
+@container (max-width: 720px) {
+  .native-player video#experience-video:not(:fullscreen) {
+    height:calc(56.25cqw + 68px);
+    object-position:top center;
+    background:#091320;
+  }
+  .native-player video#experience-video:not(:fullscreen)::cue { font-size:clamp(12px,2.6cqw,16px); }
+}

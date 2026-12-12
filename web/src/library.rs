@@ -184,9 +184,10 @@ const TOPIC_INTROS: &[&str] = &[
     "สร้างระบบ helpdesk โดยให้หน้าเว็บและ API อยู่ใน Nuxt โปรเจกต์เดียว เมื่อเดินตามการส่งฟอร์มหนึ่งครั้งจะเห็นว่า schema และสิทธิ์ต้องตรวจที่ไหน",
     "ตามคำขอจองห้องจาก Nuxt ผ่าน Go ลง PostgreSQL โดยแยกกฎเวลาและการจองออกมาทดสอบได้ ก่อนลองทั้งระบบผ่านหน้าเว็บ",
     "เริ่มจากสิ่งที่อยู่ใน image ของ BookRoom แล้วตามไปว่า Kubernetes จัดการ config และข้อมูลถาวรอย่างไร ก่อนนำ image เดิมผ่าน pipeline ไปใช้งานจริง",
+    "ลองเขียนระบบร้านค้าด้วย Java 17 ตั้งแต่สร้างตะกร้า คิดค่าส่ง ไปจนถึงทดสอบการออกใบเสร็จเมื่อได้รับแจ้งชำระเงินซ้ำ",
 ];
 
-const COURSES: &[usize] = &[24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
+const COURSES: &[usize] = &[32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
 fn area(shelf: usize) -> &'static str {
@@ -363,7 +364,7 @@ pub fn render(query: Option<&str>) -> String {
     }
     let mut directory = String::new();
     let paths: &[(&str, &[usize])] = &[
-        ("Programming foundations", &[0, 1, 2, 3, 4, 5, 6]),
+        ("Programming foundations", &[0, 32, 1, 2, 3, 4, 5, 6]),
         ("Languages and web projects", &[24, 14, 15, 22, 16, 21, 27, 29, 30]),
         ("Architecture and delivery", &[7, 18, 8, 9, 11, 25, 31]),
         ("Security and privacy", &[10, 28]),

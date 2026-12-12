@@ -93,11 +93,22 @@ fn rich(pieces: &'static [Piece]) -> impl IntoView {
 fn job(job: &'static Job, lang: Lang) -> impl IntoView {
     // Job titles stay in English; mark them so screen readers switch voice.
     let role_lang = (lang == Lang::Th && !job.part_time).then_some("en");
-    let bullets = job
-        .bullets
-        .iter()
-        .map(|b| view! { <li>{b.get(lang)}</li> })
-        .collect_view();
+    let sections: &[(&str, &[T])] = if job.key == "experience-inblackm" {
+        let th = lang == Lang::Th;
+        &[
+            (if th { "ทีมและระบบคำสั่งซื้อ" } else { "Team and order management" }, &job.bullets[..3]),
+            ("Technical SEO", &job.bullets[3..5]),
+            (if th { "AI สำหรับตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[5..7]),
+            (if th { "ระบบหลังบ้านและโครงสร้างพื้นฐาน" } else { "Backend and infrastructure" }, &job.bullets[7..]),
+        ]
+    } else {
+        &[("", job.bullets)]
+    };
+    let groups = sections.iter().map(|&(title, items)| {
+        let heading = (!title.is_empty()).then(|| view! { <h4>{title.to_owned()}</h4> });
+        let bullets = items.iter().map(|b| view! { <li>{b.get(lang)}</li> }).collect_view();
+        view! { {heading}<ul>{bullets}</ul> }
+    }).collect_view();
     view! {
         <article class="employment">
             <header>
@@ -105,7 +116,7 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
                 <span>{job.period(lang)}</span>
             </header>
             <p class="role" lang=role_lang>{job.role(lang)}</p>
-            <ul>{bullets}</ul>
+            {groups}
         </article>
     }
 }

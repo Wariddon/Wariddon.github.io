@@ -41,11 +41,11 @@ pub fn page(base: &str) -> Meta {
     match base {
         "index" => Meta {
             title: "Wariddon Rattanamalee | Software Engineer",
-            description: "Wariddon Rattanamalee, Software Engineer working across backend services, full-stack applications and AI-assisted development. Explore experience, selected work and resume.",
+            description: "Wariddon Rattanamalee, software engineer in Thailand. Banking APIs, payment systems, technical SEO and AI-assisted order review.",
             path: "",
             share: Some(Share {
                 title: "Wariddon Rattanamalee — Software Engineer",
-                description: "Backend services, full-stack applications and AI-assisted development. Selected work across banking and digital platforms.",
+                description: "Banking APIs, commerce platforms and AI tools for order review.",
                 image: None,
                 image_alt: "Wariddon Rattanamalee, Software Engineer. Java, Spring Boot, Node.js, React and Next.js.",
             }),
@@ -56,7 +56,7 @@ pub fn page(base: &str) -> Meta {
         },
         "resume" => Meta {
             title: "Resume | Wariddon Rattanamalee",
-            description: "Read and download Wariddon Rattanamalee's software engineering resume, including work at SCB and InblackM.",
+            description: "Wariddon Rattanamalee’s experience in Java banking services, full-stack development, technical SEO, AI integration and infrastructure.",
             path: "resume.html",
             share: share("Wariddon Rattanamalee Resume", "Software engineering experience across banking and digital platforms."),
             styles: &["styles.css?v=forest", "materials.css?v=forest", "resume.css?v=1", "reading.css?v=forest", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],
@@ -86,11 +86,11 @@ pub fn page(base: &str) -> Meta {
         },
         "video" => Meta {
             title: "Career video | Wariddon Rattanamalee",
-            description: "A short video about software engineering experience across insurance, telecom, banking and digital platforms. Watch with English narration.",
+            description: "Watch my 45-second introduction or the full 2:21 video on banking, commerce and AI integration. English narration and captions.",
             path: "video.html",
             share: Some(Share {
                 title: "Career video | Wariddon Rattanamalee",
-                description: "An English introduction to my software engineering work. Watch the 45-second highlights or the full 2-minute video.",
+                description: "An English introduction to my software engineering work. Watch the 45-second highlights or the full 2:21 video.",
                 image: Some("https://wariddon.github.io/assets/video/poster.jpg?v=20261202-api"),
                 image_alt: ALT,
             }),
@@ -101,7 +101,7 @@ pub fn page(base: &str) -> Meta {
         },
         "interview" => Meta {
             title: "Interview | Wariddon Rattanamalee",
-            description: "Watch my introduction, see the 7 slides, and read about my projects and work experience.",
+            description: "Watch my introduction, browse seven slides and explore examples of banking automation and AI-assisted order review.",
             path: "interview.html",
             share: share("Interview · Wariddon Rattanamalee", "Career video, slides, project examples and resume in one place."),
             styles: &["styles.css?v=forest", "interview.css?v=20261105-interview-ready", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],

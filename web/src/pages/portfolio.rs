@@ -73,6 +73,12 @@ fn experience() -> impl IntoView {
                         </div>
                         <p class="job-role">{job.role(Lang::En)}</p>
                         <p>{job.summary}</p>
+                        {(job.key == "experience-inblackm").then(|| view! {
+                            <div class="work-detail">
+                                <p><strong>"Technical SEO"</strong>"I aligned sitemap rules with which product and review pages search engines can index, and updated titles and headings for each language."</p>
+                                <p><strong>"Order review"</strong>"I added checks for order ownership and duplicate handovers. The AI assistant lets staff check its answers against the original records."</p>
+                            </div>
+                        })}
                     </div>
                     {label.map(|text| view! { <span class="role-label">{text}</span> })}
                 </article>
@@ -87,7 +93,7 @@ fn experience() -> impl IntoView {
                         <p class="eyebrow">"Experience"</p>
                         <h2 id="experience-title">"Where I’ve worked"</h2>
                     </div>
-                    <p>"Experience since 2018 across banking, insurance, telecommunications and digital commerce."</p>
+                    <p>"I started in insurance software in 2018. Today I work on banking services and advise a commerce platform’s development team."</p>
                 </div>
                 <div class="experience-list">{jobs}</div>
             </div>
@@ -118,13 +124,13 @@ fn hero() -> impl IntoView {
     view! {
             <section class="hero wrap" id="top" aria-labelledby="hero-title">
                 <div class="hero-main">
-                    <p class="eyebrow">"Software Engineer / Thailand"</p>
+                    <p class="eyebrow">"Software Engineer · Bangkok, Thailand"</p>
                     <h1 id="hero-title">
                         "Wariddon"
                         <br/>
                         <span>"Rattanamalee"</span>
                     </h1>
-                    <p class="intro">"I develop banking APIs with Java and Spring Boot. I also lead a team building order and payment systems and maintain the Linux servers they run on."</p>
+                    <p class="intro">"I build banking APIs with Java and Spring Boot and lead a team developing order and payment systems. My recent work includes multilingual SEO and an AI assistant that helps staff verify orders."</p>
                     <div class="hero-actions">
                         <a class="button primary" href="resume.html">
                             "View resume "
@@ -205,50 +211,50 @@ fn approach() -> impl IntoView {
             <section class="section wrap" id="approach" aria-labelledby="approach-title">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">"AI-assisted engineering"</p>
-                        <h2 id="approach-title">"How I use Claude and Codex"</h2>
+                        <p class="eyebrow">"Engineering practice"</p>
+                        <h2 id="approach-title">"How I use AI"</h2>
                     </div>
-                    <p>"I usually start with a failing request or an unfamiliar service. I use Claude and Codex to find the relevant code, then check the behavior myself."</p>
+                    <p>"I use Claude and Codex to trace requests across services and draft regression tests. I review each change and check it against the original problem."</p>
                 </div>
                 <div class="ai-contexts">
                     <div>
                         <span class="small-label company-label">"SCB"</span>
-                        <h3>"Understand the service chain"</h3>
-                        <p>"Trace related services, compare migration patterns, investigate API and Redis issues, and draft targeted fixes and regression tests."</p>
+                        <h3>"Tracing a failed reconnect"</h3>
+                        <p>"When a Redis connection is renewed, does it use a fresh token? I trace how the gateway obtains credentials and test the reconnect path."</p>
                     </div>
                     <div>
                         <span class="small-label company-label">"InblackM"</span>
-                        <h3>"Work across the platform"</h3>
-                        <p>"Follow order paths across repositories, refine interfaces, review integrations, draft tests and prepare technical handoffs."</p>
+                        <h3>"Checking an AI answer against an order"</h3>
+                        <p>"I built a read-only assistant that checks order references against records retrieved by the server. If the answer fails validation, staff can still inspect the original results."</p>
                     </div>
                 </div>
                 <ol class="workflow">
                     <li>
                         <span>"01"</span>
                         <div>
-                            <h3>"Set the context"</h3>
-                            <p>"Requirements, relevant source and constraints."</p>
+                            <h3>"Reproduce"</h3>
+                            <p>"I capture the failing case and the expected result."</p>
                         </div>
                     </li>
                     <li>
                         <span>"02"</span>
                         <div>
-                            <h3>"Analyze and draft"</h3>
-                            <p>"Explore causes and prepare changes with AI."</p>
+                            <h3>"Trace"</h3>
+                            <p>"I use AI to locate the code that handles the request."</p>
                         </div>
                     </li>
                     <li>
                         <span>"03"</span>
                         <div>
-                            <h3>"Review the changes"</h3>
-                            <p>"Inspect the diff and check the implementation."</p>
+                            <h3>"Review"</h3>
+                            <p>"I check the proposed change against the business rules."</p>
                         </div>
                     </li>
                     <li>
                         <span>"04"</span>
                         <div>
-                            <h3>"Verify behavior"</h3>
-                            <p>"Validate against requirements and tests."</p>
+                            <h3>"Test"</h3>
+                            <p>"I rerun the original case and test the edge cases."</p>
                         </div>
                     </li>
                 </ol>
@@ -289,14 +295,14 @@ fn toolkit() -> impl IntoView {
                                 <Icon name="server" kind="section-icon" size=20/>
                                 <span>"Backend & integration"</span>
                             </h3>
-                            <p>"Java, Spring Boot, Spring Cloud Gateway, Node.js, Express, Go, Python, REST and SOAP"</p>
+                            <p>"Java, Spring Boot, Spring Cloud Gateway, Node.js, Go, Rust, Python, REST and SOAP"</p>
                         </div>
                         <div>
                             <h3>
                                 <Icon name="globe" kind="section-icon" size=20/>
-                                <span>"Web & automation"</span>
+                                <span>"Web, SEO & automation"</span>
                             </h3>
-                            <p>"React, Next.js, Angular, JavaScript, Playwright"</p>
+                            <p>"React, Next.js, Angular, JavaScript, technical SEO and Playwright"</p>
                         </div>
                         <div>
                             <h3>
@@ -322,24 +328,25 @@ fn toolkit() -> impl IntoView {
 fn career_video() -> impl IntoView {
     view! {
             <section class="career-film wrap" aria-labelledby="career-film-title">
-                <a class="career-film-image" href="video.html?v=20261106-scb" aria-label="Watch the career video in English">
+                <a class="career-film-image" href="video.html" aria-label="Watch highlights in English">
                     <img src="assets/video/poster.jpg?v=20261202-film" width="1280" height="720" alt="Career video introducing banking APIs and tools for reviewing orders." loading="lazy"/>
                     <span class="career-film-play">
                         <Icon name="play" size=18/>
                         "Watch video "
-                        <span>"00:45 / 02:21"</span>
+                        <span>"00:45"</span>
                     </span>
                 </a>
                 <div class="career-film-copy">
                     <p class="eyebrow">"Career video"</p>
                     <h2 id="career-film-title">"My work in 45 seconds"</h2>
-                    <p>"The short video covers my current roles. The full version follows my work across five companies, from insurance and telecom to banking and digital platforms."</p>
+                    <p>"See how I handle banking integrations and order reviews, or watch the full 2:21 introduction for my earlier work in insurance and telecom."</p>
                     <div class="career-film-bottom">
                         <a class="text-link" href="video-short.html">
-                            "Watch the career video "
+                            "Watch highlights "
                             <span aria-hidden="true">"↗"</span>
                         </a>
-                        <a class="text-link" href="interview.html?v=20261106-scb">
+                        <a class="text-link" href="video.html">"Full video · 2:21"</a>
+                        <a class="text-link" href="interview.html">
                             "Interview mode "
                             <span aria-hidden="true">"↗"</span>
                         </a>
@@ -356,7 +363,7 @@ fn contact() -> impl IntoView {
                 <div class="wrap section">
                     <p class="eyebrow">"Contact"</p>
                     <h2 id="contact-title">"Contact me"</h2>
-                    <p class="contact-intro">"Email me about backend or full-stack roles."</p>
+                    <p class="contact-intro">"I’m interested in backend and full-stack engineering roles, particularly in banking, payments and commerce."</p>
                     <a class="email-link" href="mailto:wrd8856@hotmail.com">
                         <Icon name="mail" kind="contact-main-icon" size=26/>
                         "wrd8856@hotmail.com "
@@ -368,7 +375,7 @@ fn contact() -> impl IntoView {
                             <Icon name="git-branch" kind="inline-icon" size=16/>
                             "GitHub ↗"
                         </a>
-                        <a href="resume.html?v=20261106-scb">
+                        <a href="resume.html">
                             <Icon name="report" kind="inline-icon" size=16/>
                             "Resume ↗"
                         </a>
@@ -376,8 +383,8 @@ fn contact() -> impl IntoView {
                             <Icon name="play" kind="inline-icon" size=16/>
                             "Slides ↗"
                         </a>
-                        <a href="video.html?v=20261106-scb">"Career video ↗"</a>
-                        <a href="interview.html?v=20261106-scb">"Interview mode ↗"</a>
+                        <a href="video.html">"Career video ↗"</a>
+                        <a href="interview.html">"Interview mode ↗"</a>
                         <span id="copy-status" role="status" aria-live="polite"/>
                     </div>
                 </div>

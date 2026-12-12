@@ -51,7 +51,7 @@ pub fn slides(short: bool) -> String {
 <h1>Slides</h1><a {short_active} href="presentation-short.html">Short · 7</a>
 <a {full_active} href="presentation.html">Full · {full_count}</a><a href="#overview">All slides</a>
 <a download href="assets/Wariddon_Rattanamalee_Presentation{pdf}.pdf{pdf_revision}"><span class="wide-only">Download </span>PDF</a>{powerpoint}
-<label><input type="checkbox" id="present"> Present</label></div>
+<label><input type="checkbox" id="present" aria-label="Presentation mode"><span class="present-start">Present</span><span class="present-end">Exit presentation</span></label></div>
 <div class="sheets">{sections}</div><section id="overview"><h2>All slides</h2><div class="previews">{overview}</div></section></main>"##
     )
 }
@@ -138,7 +138,7 @@ pub fn film(slug: &str) -> String {
 <div role="navigation" class="tools" aria-label="Downloads"><a download href="assets/video/{stem}.mp4">Download MP4</a>
 <a download href="assets/video/{stem}.srt">Subtitles</a><a href="assets/video/{transcript}.txt">Transcript</a></div>
 <p>Synthetic English narration · <a href="https://github.com/Wariddon/Wariddon.github.io/blob/main/assets/video/VOICE-CREDITS.md">Credits</a></p></div>
-<aside><h2>Start at chapter</h2><div role="navigation" class="chapter-links">{list}</div>{related}<p class="film-more"><a href="interview.html">Interview mode →</a></p></aside></div></main>"#
+<aside><h2>Chapters</h2><div role="navigation" class="chapter-links">{list}</div>{related}<p class="film-more"><a href="interview.html">Interview mode →</a></p></aside></div></main>"#
     )
 }
 

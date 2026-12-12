@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I specialize in backend engineering for banking and payment systems, from designing Java and Spring Boot APIs to migrating services to Kubernetes. I lead development teams and build full-stack tools for order management and payment processing with Node.js, React and Next.js. My experience also includes developing Go services and Rust APIs, maintaining Linux servers and testing PostgreSQL restores. I use Codex and Claude to diagnose software issues, draft code changes, and write tests.",
-        th: "ผมเชี่ยวชาญด้านการพัฒนาระบบหลังบ้านสำหรับงานธนาคารและการชำระเงิน มีประสบการณ์ออกแบบ API ด้วย Java และ Spring Boot รวมถึงย้ายบริการขึ้น Kubernetes ผมดูแลทีมพัฒนาและร่วมสร้างระบบจัดการคำสั่งซื้อและตรวจสอบยอดชำระเงินด้วย Node.js, React และ Next.js ตลอดจนพัฒนาบริการ ERP ด้วย Go และ API ด้วย Rust ดูแลเซิร์ฟเวอร์ Linux และทดสอบการกู้คืนฐานข้อมูล PostgreSQL ผมใช้ Codex และ Claude เพื่อวิเคราะห์ข้อผิดพลาด ร่างการแก้ไขโค้ด และเขียนชุดทดสอบ",
+        en: "I’ve built software for banking, insurance and digital commerce since 2018. I design Java and Spring Boot APIs, migrate services to Kubernetes and lead a team building order and payment systems. My work also covers technical SEO, AI tools for order review and the Linux infrastructure behind these services.",
+        th: "ผมพัฒนาซอฟต์แวร์สำหรับธุรกิจธนาคาร ประกันภัย และอีคอมเมิร์ซมาตั้งแต่ปี 2018 งานหลักของผมคือออกแบบ API ด้วย Java และ Spring Boot ย้ายบริการขึ้น Kubernetes และนำทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน ผมยังดูแลเซิร์ฟเวอร์ Linux ปรับ Technical SEO ให้หน้าร้าน และพัฒนาเครื่องมือ AI เพื่อช่วยทีมตรวจสอบคำสั่งซื้อ",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -175,13 +175,13 @@ pub const JOBS: &[Job] = &[
         abbr: Some("SCB"),
         start: ym(2024, 5),
         end: None,
-        role: "Full Stack Developer",
+        role: "Software Engineering, Full Stack Developer",
         part_time: false,
-        summary: "Java banking APIs, service modernization, Azure Managed Redis and AML reporting. SCB Connect migration, integration troubleshooting and UAT support.",
+        summary: "I develop Spring Boot APIs for banking services. I supported the SCB Connect migration, updated how services reconnect to Azure Managed Redis and automated monthly AML report delivery.",
         bullets: BULLETS_0,
         card: Some(Card {
             logo: "assets/scb.png",
-            focus: "Banking services and integrations",
+            focus: "Banking APIs and cloud migration",
         }),
     },
     Job {
@@ -193,11 +193,11 @@ pub const JOBS: &[Job] = &[
         end: None,
         role: "Senior Tech Development Consultant",
         part_time: true,
-        summary: "Full-stack operational tools, order processing, staff SSO and automation. Contributions to Go ERP services and a read-only admin AI assistant. Managed Linux service updates and deployed Cloudflare Turnstile for login protection.",
+        summary: "I lead the team building pricing, order review and payment tools. I also work on technical SEO for the multilingual storefront, a read-only AI assistant for staff and the Linux services behind the platform.",
         bullets: BULLETS_1,
         card: Some(Card {
             logo: "assets/inblackm.png",
-            focus: "Platforms and automation",
+            focus: "Commerce, technical SEO and AI",
         }),
     },
     Job {
@@ -212,7 +212,7 @@ pub const JOBS: &[Job] = &[
         end: Some(ym(2024, 0)),
         role: "Backend Developer",
         part_time: false,
-        summary: "Access Governance with Python and Angular. Java Digital Signature development, defect investigation and LoadRunner testing support.",
+        summary: "I built Python APIs and Angular screens for access requests, contributed to a Java digital signature service and supported performance testing with LoadRunner.",
         bullets: BULLETS_2,
         card: None,
     },
@@ -228,7 +228,7 @@ pub const JOBS: &[Job] = &[
         end: Some(ym(2022, 0)),
         role: "Programmer / Java Developer",
         part_time: false,
-        summary: "Java and Spring Boot feature development and testing, using Oracle, Docker, Podman and GitLab.",
+        summary: "I developed and tested Spring Boot features backed by Oracle and used Docker and Podman to run the services.",
         bullets: BULLETS_3,
         card: None,
     },
@@ -244,7 +244,7 @@ pub const JOBS: &[Job] = &[
         end: Some(ym(2022, 0)),
         role: "Programmer",
         part_time: false,
-        summary: "Java applications and business workflows. DMSPilot policy submission to OIC, TMB Tablet and internal administration and partner systems.",
+        summary: "I built a Java API for submitting insurance policies to the Office of Insurance Commission and worked on TMB Tablet and internal applications.",
         bullets: BULLETS_4,
         card: None,
     },
@@ -366,7 +366,7 @@ pub const SKILLS: &[Skill] = &[
             en: "AI development",
             th: "การใช้ AI ในงานพัฒนา",
         },
-        en: &[Text("Claude and OpenAI Codex for repository analysis, debugging, refactoring, code and test drafting, SQL and documentation")],
+        en: &[Text("Claude and OpenAI Codex for tracing requests, reviewing changes and drafting regression tests")],
         th: &[Text("ใช้ Claude และ OpenAI Codex วิเคราะห์โค้ด ตรวจสอบข้อผิดพลาด ปรับโครงสร้างโค้ด เขียนชุดทดสอบและ SQL รวมถึงจัดทำเอกสารทางเทคนิค")],
     },
     Skill {
@@ -474,8 +474,8 @@ const BULLETS_0: &[T] = &[
 
 const BULLETS_1: &[T] = &[
     T {
-        en: "Developed React and Next.js tools for package pricing and order review, with staff profiles and shared ownership for grouped orders.",
-        th: "พัฒนาเครื่องมือกำหนดราคาแพ็กเกจและตรวจสอบคำสั่งซื้อด้วย React และ Next.js พร้อมแสดงข้อมูลพนักงานและผู้รับผิดชอบร่วมของกลุ่มคำสั่งซื้อ",
+        en: "Led the development team and built React and Next.js tools for pricing, payments and order review. Staff can see who is responsible for each group of orders.",
+        th: "นำทีมพัฒนาและสร้างเครื่องมือกำหนดราคา ตรวจสอบการชำระเงิน และติดตามคำสั่งซื้อด้วย React และ Next.js โดยแสดงผู้รับผิดชอบแต่ละกลุ่มคำสั่งซื้อให้ทีมงานเห็นได้ทันที",
     },
     T {
         en: "Restricted handovers to current order owners and prevented duplicate transfers on retry. Set unpaid packages to expire individually and retained the original QR payment for staff review.",
@@ -486,12 +486,28 @@ const BULLETS_1: &[T] = &[
         th: "เชื่อมการเข้าสู่ระบบแบบ SSO ระหว่าง System และ Audit พร้อมทดสอบการเข้าสู่ระบบ การออกจากระบบ และการตรวจสอบ session ของแต่ละแอป",
     },
     T {
-        en: "Developed a read-only assistant that retrieves order records server-side, validates structured OpenAI Responses API output, and retains search results for administrators if validation fails.",
-        th: "พัฒนาผู้ช่วยค้นหาคำสั่งซื้อแบบอ่านอย่างเดียวสำหรับผู้ดูแลระบบ โดยดึงข้อมูลฝั่งเซิร์ฟเวอร์และตรวจสอบคำตอบจาก OpenAI Responses API หากคำตอบไม่ผ่านการตรวจสอบ ผู้ใช้ยังเข้าถึงผลการค้นหาเดิมได้",
+        en: "Aligned sitemap entries with the indexing rules for product and review pages. Added tests to catch cases where the sitemap listed a page marked noindex.",
+        th: "ปรับ sitemap ให้ใช้เกณฑ์เดียวกับหน้าสินค้าและหน้ารีวิวในการกำหนดว่าให้ระบบค้นหาจัดทำดัชนีหน้าใด พร้อมเพิ่มเทสต์ตรวจกรณีที่ sitemap มีหน้าที่กำหนด noindex",
+    },
+    T {
+        en: "Updated page titles and main headings across languages so customers can identify the page and product in their selected language.",
+        th: "ปรับชื่อหน้าเว็บและหัวข้อหลักให้ตรงกับภาษาและสินค้าที่ลูกค้ากำลังดู รวมถึงหน้าที่เปิดผ่าน URL ที่ไม่ได้ระบุภาษา",
+    },
+    T {
+        en: "Built a read-only order assistant using the OpenAI Responses API. The server retrieves relevant orders and checks the references in each structured response against those records.",
+        th: "พัฒนาผู้ช่วยค้นหาคำสั่งซื้อแบบอ่านอย่างเดียวด้วย OpenAI Responses API โดยให้เซิร์ฟเวอร์ค้นข้อมูลและตรวจสอบรายการที่ AI อ้างถึงในคำตอบรูปแบบ JSON กับข้อมูลต้นทาง",
+    },
+    T {
+        en: "Kept the original search results available when an AI response fails validation, so staff can review the order directly without relying on an unverified answer.",
+        th: "ออกแบบให้พนักงานเปิดดูผลการค้นหาต้นฉบับได้แม้คำตอบของ AI ไม่ผ่านการตรวจสอบ จึงตรวจสอบคำสั่งซื้อต่อจากข้อมูลจริงได้ทันที",
     },
     T {
         en: "Contributed to Go ERP services for multi-tenant administration, tenant secret storage, and attendance geofencing.",
         th: "ร่วมพัฒนาบริการ ERP ด้วย Go สำหรับหลายองค์กร รองรับการจัดเก็บข้อมูลลับแยกตามองค์กรและการตรวจสอบพื้นที่ลงเวลาทำงาน",
+    },
+    T {
+        en: "Implemented OpenID Connect sign-in and connected Next.js profiles, groups, and feeds to a Rust API. Developed storefront and catalog features for a separate marketplace.",
+        th: "พัฒนาระบบสมาชิกด้วย OpenID Connect และเชื่อมหน้าโปรไฟล์ กลุ่ม และฟีดใน Next.js กับ API ที่เขียนด้วย Rust รวมถึงดูแลหน้าร้านและรายการสินค้าของ marketplace",
     },
     T {
         en: "Added a PostgreSQL index for a production queue and verified that all 18 query plans reviewed used it.",
@@ -504,10 +520,6 @@ const BULLETS_1: &[T] = &[
     T {
         en: "Integrated Cloudflare Turnstile and verified that sign-in rejected missing or invalid tokens. Traced missing OTP emails using Cloudflare delivery events and SMTP responses.",
         th: "ติดตั้ง Cloudflare Turnstile ในขั้นตอนเข้าสู่ระบบและทดสอบว่าคำขอที่ไม่มี token หรือใช้ token ไม่ถูกต้องไม่สามารถเปิด session ได้ วิเคราะห์ปัญหาการส่งอีเมล OTP จากประวัติการส่งบน Cloudflare และรหัสตอบกลับของ SMTP",
-    },
-    T {
-        en: "Implemented OpenID Connect sign-in and connected Next.js profiles, groups, and feeds to a Rust API. Developed storefront and catalog features for a separate marketplace.",
-        th: "พัฒนาระบบสมาชิกด้วย OpenID Connect และเชื่อมหน้าโปรไฟล์ กลุ่ม และฟีดใน Next.js กับ API ที่เขียนด้วย Rust รวมถึงดูแลหน้าร้านและรายการสินค้าของ marketplace",
     },
 ];
 

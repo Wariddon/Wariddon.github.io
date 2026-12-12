@@ -191,7 +191,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "Engineering experience",
         company: "Across five companies",
         heading: "What I work on",
-        description: "Backend services, full-stack applications and operational integrations since 2018.",
+        description: "I build banking APIs, lead development on order and payment tools and maintain Linux services.",
         links: &[("index.html#experience", "View experience")],
     },
     Chapter {
@@ -200,7 +200,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "Thai Insurance",
         company: "Thai Insurance · 2018–2022",
         heading: "Policy submission and business applications",
-        description: "Java applications, policy APIs, certificate handling and encrypted data exchange.",
+        description: "I built a policy submission API with certificate handling and encrypted data exchange.",
         links: &[(
             "index.html#experience-thai-insurance",
             "Thai Insurance experience",
@@ -212,7 +212,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "CAT Telecom & TISCO",
         company: "CAT Telecom / TISCO · 2022–2024",
         heading: "From Java features to access governance",
-        description: "Java backend development and testing, followed by Python/Angular access governance and Java digital signatures.",
+        description: "I developed Spring Boot services at CAT and built access management tools with Python and Angular at TISCO.",
         links: &[
             ("index.html#experience-cat", "CAT Telecom experience"),
             ("index.html#experience-tisco", "TISCO experience"),
@@ -224,7 +224,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "SCB",
         company: "SCB · Current primary role",
         heading: "Banking services and integrations",
-        description: "Full Stack Developer. I build banking APIs and helped migrate SCB Connect.",
+        description: "I develop banking APIs and supported the SCB Connect migration from testing through release.",
         links: &[("index.html#experience-scb", "SCB experience")],
     },
     Chapter {
@@ -233,7 +233,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "Backend implementation",
         company: "SCB",
         heading: "Redis reconnects and monthly AML reports",
-        description: "Token renewal, connection pool rollover and report handling for ZIP files, empty datasets and failures.",
+        description: "I updated Redis token renewal and automated monthly AML emails, including notifications for missing reports and delivery failures.",
         links: &[("index.html#experience-scb", "SCB experience")],
     },
     Chapter {
@@ -241,8 +241,8 @@ pub const CHAPTERS: &[Chapter] = &[
         start: 88.833333,
         title: "Platforms at InblackM",
         company: "InblackM · Concurrent part-time role",
-        heading: "Operational tools with clear handover rules",
-        description: "Senior Tech Development Consultant contributions across order review, staff sign-in, automation and Go ERP services.",
+        heading: "Order management and technical SEO",
+        description: "I lead work on pricing and order review tools. I also align the storefront’s sitemaps, page titles and indexing rules across languages.",
         links: &[("index.html#experience-inblackm", "InblackM experience")],
     },
     Chapter {
@@ -250,8 +250,8 @@ pub const CHAPTERS: &[Chapter] = &[
         start: 106.5,
         title: "AI-assisted engineering",
         company: "SCB / InblackM",
-        heading: "AI in development, with human review",
-        description: "Claude and Codex support code investigation and drafting. Changes are reviewed and verified; InblackM also includes a read-only assistant implementation.",
+        heading: "AI-assisted development and order review",
+        description: "I use Claude and Codex to investigate failures and draft tests. At InblackM, I built a read-only AI assistant that verifies order references before showing an answer.",
         links: &[
             ("index.html?v=20261106-scb#approach", "My AI workflow"),
             ("index.html#experience-inblackm", "InblackM experience"),

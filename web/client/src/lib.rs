@@ -26,5 +26,17 @@ pub fn start() {
         rail::init();
         panel::init();
         finder::init();
+        // The theme lives in a sibling HTML file. Keep the selected slide,
+        // lesson and search filters when switching between the two.
+        if let Some(link) = dom::query(".appearance-toggle") {
+            let route = link.get_attribute("href").unwrap_or_default();
+            let anchor = link.clone();
+            dom::on(&link, "click", move |_| {
+                let location = dom::window().location();
+                let query = location.search().unwrap_or_default();
+                let hash = location.hash().unwrap_or_default();
+                let _ = anchor.set_attribute("href", &format!("{route}{query}{hash}"));
+            });
+        }
     });
 }

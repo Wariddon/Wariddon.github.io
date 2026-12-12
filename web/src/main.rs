@@ -134,7 +134,7 @@ fn render(slug: &str, light: bool, query: Option<&str>) -> String {
 <meta name="apple-mobile-web-app-title" content="Wariddon">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="static.css?v=nav5">
+<link rel="stylesheet" href="static.css?v=profile26">
 <link rel="stylesheet" href="rail.css?v=5">
 <script src="assets/client/boot.js?v=1"></script>
 </head>

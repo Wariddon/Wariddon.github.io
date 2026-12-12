@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I started in insurance, building a Java service to submit policy data to the regulator. I moved into telecom in 2022, then developed access request tools and worked on digital signatures in financial services from 2023 to 2024.",
-        th: "ผมเริ่มงานในปี 2018 โดยพัฒนาระบบส่งข้อมูลกรมธรรม์ให้ คปภ. ด้วย Java ต่อมาในปี 2022 ผมย้ายไปพัฒนาระบบโทรคมนาคม จากนั้นในปี 2023–2024 ผมพัฒนาระบบขอสิทธิ์เข้าใช้งานและร่วมพัฒนาระบบลายมือชื่อดิจิทัลในธุรกิจการเงิน",
+        en: "My career in software engineering began in 2018 with the development of a Java service for submitting insurance policies to the Office of Insurance Commission. In 2022, I moved into telecommunications, developing backend services and operational reports. From 2023 to 2024, I worked in financial services on access governance and digital signatures.",
+        th: "ผมเริ่มทำงานด้านวิศวกรรมซอฟต์แวร์ในปี 2018 โดยพัฒนาระบบส่งข้อมูลกรมธรรม์ให้สำนักงานคณะกรรมการกำกับและส่งเสริมการประกอบธุรกิจประกันภัย (คปภ.) ด้วย Java ในปี 2022 ผมรับผิดชอบการพัฒนาระบบหลังบ้านและรายงานในธุรกิจโทรคมนาคม ก่อนย้ายมาพัฒนาระบบบริหารสิทธิ์การเข้าถึงและลายมือชื่อดิจิทัลในภาคการเงินช่วงปี 2023–2024",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -455,31 +455,31 @@ const BULLETS_0: &[T] = &[
         th: "อัปเกรด Spring Boot และ Spring Cloud พร้อมปรับการตั้งค่า Gateway ไลบรารี และ CI/CD pipeline ให้รองรับ Azure Kubernetes Service (AKS)",
     },
     T {
-        en: "Configured a managed identity for Azure Managed Redis. Updated the connection pool to use the latest access token whenever the gateway reconnects.",
-        th: "เชื่อมต่อ Azure Managed Redis ด้วย Managed Identity ของ Microsoft Entra ปรับวิธีต่ออายุ token และจัดการ connection pool เพื่อให้บริการใช้ token ล่าสุดเมื่อเชื่อมต่อใหม่",
+        en: "A service could lose access to Azure Managed Redis if the gateway reused an expired Microsoft Entra token. I updated the shared connection libraries to renew tokens and made the gateway obtain the current token whenever it reconnects.",
+        th: "เมื่อ Gateway เชื่อมต่อ Azure Managed Redis อีกครั้งด้วยโทเคน Microsoft Entra ที่หมดอายุ บริการอาจเชื่อมต่อไม่สำเร็จ ผมจึงปรับไลบรารีส่วนกลางให้ต่ออายุโทเคนและให้ Gateway ใช้โทเคนล่าสุดทุกครั้งที่เปิดการเชื่อมต่อใหม่",
     },
     T {
-        en: "Automated monthly anti-money laundering (AML) reports. The service retrieves files from Azure Blob Storage, emails ZIP attachments via SMTP and sends separate alerts for missing data and delivery failures.",
-        th: "พัฒนาระบบส่งรายงานการป้องกันและปราบปรามการฟอกเงิน (AML) รายเดือน โดยดึงไฟล์จาก Azure Blob Storage บีบอัดเป็น ZIP และส่งผ่าน SMTP พร้อมแยกการแจ้งเตือนกรณีไม่มีข้อมูลออกจากกรณีส่งอีเมลไม่สำเร็จ",
+        en: "Developed a service that retrieves monthly anti-money laundering (AML) reports from Azure Blob Storage and distributes them as a ZIP attachment via SMTP. Separate notifications allow the compliance team to distinguish a month with no reportable data from an email delivery failure.",
+        th: "พัฒนาบริการที่ดึงรายงานด้านการป้องกันการฟอกเงิน (AML) ประจำเดือนจาก Azure Blob Storage และส่งเป็นไฟล์ ZIP ทางอีเมลผ่าน SMTP โดยแยกการแจ้งเตือนเพื่อให้ฝ่ายกำกับดูแลทราบว่ารอบเดือนนั้นไม่มีข้อมูลที่ต้องรายงาน หรือเกิดข้อผิดพลาดในการนำส่งอีเมล",
     },
     T {
-        en: "Updated customer APIs to distinguish omitted addresses from requests to clear them. Added regression tests for address changes, large income values, and audit timestamps.",
-        th: "ปรับ API ให้แยกกรณีไม่ส่งข้อมูลที่อยู่และกรณีขอล้างที่อยู่เดิม เพิ่มชุดทดสอบการแก้ไขที่อยู่ ยอดรายได้สูง และเวลาที่บันทึกเพื่อการตรวจสอบย้อนหลัง",
+        en: "Customers may update their details without changing their address. I revised the API to retain the existing address when the field is omitted and remove it only on an explicit request. I added regression tests for both scenarios, large income values and audit timestamps.",
+        th: "เมื่อลูกค้าแก้ไขข้อมูลส่วนอื่นโดยไม่ได้ส่งที่อยู่มา ระบบต้องคงที่อยู่เดิมไว้ ผมจึงปรับ API ให้ลบที่อยู่เฉพาะเมื่อได้รับคำขอให้ลบอย่างชัดเจน พร้อมเพิ่มชุดทดสอบทั้งสองกรณี รวมถึงกรณีรายได้มูลค่าสูงและการบันทึกเวลาสำหรับตรวจสอบย้อนหลัง",
     },
     T {
-        en: "Built an API that accepts file generation requests from Azure Data Factory, detects duplicates and returns a job ID immediately. The service logs each stage so the team can track progress.",
-        th: "พัฒนา API รับคำขอสร้างไฟล์จาก Azure Data Factory ตรวจสอบคำขอซ้ำและส่ง job ID กลับทันที ระบบบันทึกแต่ละขั้นตอนลงใน log เพื่อให้ทีมติดตามความคืบหน้าได้",
+        en: "File generation can continue after the initial request. I developed an API that returns a job ID immediately, checks for duplicate submissions and logs each processing stage so the team can trace a failed request from Azure Data Factory.",
+        th: "งานสร้างไฟล์อาจใช้เวลานาน ผมจึงพัฒนา API ให้ส่งรหัสงานกลับไปยัง Azure Data Factory ทันทีและสร้างไฟล์ต่อในเบื้องหลัง ระบบตรวจสอบคำขอซ้ำและบันทึกแต่ละขั้นตอนเพื่อให้ทีมงานติดตามสาเหตุเมื่องานไม่สำเร็จ",
     },
 ];
 
 const BULLETS_1: &[T] = &[
     T {
-        en: "I lead the team responsible for pricing and payment tools. I built React and Next.js screens that show staff who is responsible for each group of orders.",
-        th: "นำทีมพัฒนาและสร้างเครื่องมือกำหนดราคา ตรวจสอบการชำระเงิน และติดตามคำสั่งซื้อด้วย React และ Next.js โดยแสดงผู้รับผิดชอบแต่ละกลุ่มคำสั่งซื้อให้ทีมงานเห็นได้ทันที",
+        en: "I lead the development of pricing and payment verification tools. I designed React and Next.js screens that enable operations staff to review grouped orders, identify the assigned employee and check the relevant fulfillment round.",
+        th: "ผมนำทีมพัฒนาเครื่องมือกำหนดราคาและตรวจสอบการชำระเงิน โดยออกแบบหน้าจอด้วย React และ Next.js ให้ฝ่ายปฏิบัติการตรวจสอบคำสั่งซื้อแบบกลุ่ม ระบุผู้รับผิดชอบ และติดตามรอบการดำเนินงานของแต่ละรายการได้",
     },
     T {
-        en: "Restricted transfers to the current owner. The API updates the order and its queue entry in one transaction and checks for duplicate requests.",
-        th: "จำกัดสิทธิ์การส่งต่อให้เฉพาะผู้รับผิดชอบปัจจุบัน โดยอัปเดตคำสั่งซื้อและคิวงานใน transaction เดียวกันและตรวจสอบคำขอซ้ำ",
+        en: "Staff rely on the work queue to identify who is responsible for each order. I restricted transfers to the current owner and updated the order and queue in one transaction. I tested repeated requests and rollback to verify that both records retained the same assignment.",
+        th: "พนักงานใช้คิวงานเพื่อดูว่าใครรับผิดชอบแต่ละคำสั่งซื้อ ผมจึงกำหนดให้เฉพาะผู้รับผิดชอบปัจจุบันส่งต่องานได้ และให้ระบบบันทึกคำสั่งซื้อกับคิวงานในธุรกรรมเดียวกัน ผมทดสอบการส่งคำขอซ้ำและการย้อนกลับเมื่อบันทึกไม่สำเร็จ เพื่อยืนยันว่าทั้งสองส่วนระบุผู้รับผิดชอบตรงกัน",
     },
     T {
         en: "Set individual expiry dates for unpaid packages and preserved the original QR payment details for staff to review.",
@@ -490,32 +490,32 @@ const BULLETS_1: &[T] = &[
         th: "เชื่อมการเข้าสู่ระบบแบบ SSO ระหว่าง System และ Audit พร้อมทดสอบการเข้าสู่ระบบ การออกจากระบบ และการตรวจสอบ session ของแต่ละแอป",
     },
     T {
-        en: "Aligned sitemap entries with the indexing rules for product and review pages. Added tests to catch cases where the sitemap listed a page marked noindex.",
-        th: "ปรับ sitemap ให้ใช้เกณฑ์เดียวกับหน้าสินค้าและหน้ารีวิวในการระบุหน้าที่ต้องการให้ระบบค้นหาจัดทำดัชนี เพิ่มชุดทดสอบเพื่อป้องกันไม่ให้หน้าที่กำหนด noindex ปรากฏใน sitemap",
+        en: "Search engines could receive conflicting instructions when the sitemap included pages marked noindex. I aligned the sitemap with the indexing rules for product and review pages across languages and added tests to detect any excluded page that reappears.",
+        th: "หาก sitemap ระบุหน้าที่ตั้งค่า noindex ไว้ เครื่องมือค้นหาจะได้รับข้อมูลที่ขัดแย้งกัน ผมจึงปรับการสร้าง sitemap ให้ใช้เกณฑ์เดียวกับหน้าสินค้าและหน้ารีวิวในแต่ละภาษา พร้อมเพิ่มชุดทดสอบเพื่อตรวจจับหน้าที่ถูกยกเว้นแต่ยังปรากฏใน sitemap",
     },
     T {
         en: "Updated page titles and main headings across languages so customers can identify the page and product in their selected language.",
         th: "ปรับชื่อหน้าเว็บและหัวข้อหลักให้ตรงกับภาษาและสินค้าที่ลูกค้ากำลังดู รวมถึงหน้าที่เปิดผ่าน URL ที่ไม่ได้ระบุภาษา",
     },
     T {
-        en: "Built a read-only order assistant using the OpenAI Responses API. The server retrieves relevant orders and checks the references in each structured response against those records.",
-        th: "พัฒนาผู้ช่วย AI สำหรับตรวจสอบคำสั่งซื้อผ่าน OpenAI Responses API โดยให้สิทธิ์อ่านข้อมูลเท่านั้น เซิร์ฟเวอร์ตรวจสอบเลขอ้างอิงในคำตอบ JSON กับข้อมูลคำสั่งซื้อต้นฉบับ",
+        en: "To help staff investigate order inquiries, I developed a read-only assistant using the OpenAI Responses API. The server retrieves relevant orders and queue entries, then verifies each reference in the response against the retrieved records.",
+        th: "ผมพัฒนาผู้ช่วย AI ด้วย OpenAI Responses API เพื่อให้พนักงานค้นข้อมูลประกอบการตอบข้อซักถามเกี่ยวกับคำสั่งซื้อ โดยจำกัดสิทธิ์ให้อ่านข้อมูลเท่านั้น เซิร์ฟเวอร์จะตรวจสอบเลขอ้างอิงในคำตอบกับคำสั่งซื้อและคิวงานที่ค้นพบ",
     },
     T {
-        en: "Kept the original search results visible so staff can review the records directly if the AI response fails validation.",
-        th: "ออกแบบให้พนักงานเปิดดูผลการค้นหาต้นฉบับได้แม้คำตอบของ AI ไม่ผ่านการตรวจสอบ จึงตรวจสอบคำสั่งซื้อต่อจากข้อมูลจริงได้ทันที",
+        en: "If the assistant cites an order that cannot be verified, staff can inspect the original search results and continue their review without relying on the generated answer.",
+        th: "หากผู้ช่วยอ้างถึงคำสั่งซื้อที่ตรวจสอบไม่ได้ พนักงานสามารถเปิดผลการค้นหาต้นฉบับและดำเนินการตรวจสอบต่อจากข้อมูลจริงได้โดยตรง",
     },
     T {
-        en: "Contributed to ERP services written in Go for managing multiple organizations, storing credentials separately for each organization and checking staff locations at clock-in.",
-        th: "ร่วมพัฒนาบริการ ERP ด้วย Go สำหรับหลายองค์กร รองรับการจัดเก็บข้อมูลลับแยกตามองค์กรและการตรวจสอบพื้นที่ลงเวลาทำงาน",
+        en: "Contributed to a Go-based ERP system that separates credentials by organization and checks whether employees are within an authorized branch area when recording attendance.",
+        th: "ร่วมพัฒนาระบบ ERP ด้วย Go เพื่อแยกข้อมูลรับรองของแต่ละองค์กรและตรวจสอบว่าพนักงานอยู่ในพื้นที่ของสาขาที่ได้รับอนุญาตขณะลงเวลาทำงาน",
     },
     T {
         en: "Implemented OpenID Connect sign-in and connected Next.js profiles, groups, and feeds to a Rust API. Developed storefront and catalog features for a separate marketplace.",
         th: "พัฒนาระบบสมาชิกด้วย OpenID Connect และเชื่อมหน้าโปรไฟล์ กลุ่ม และฟีดใน Next.js กับ API ที่เขียนด้วย Rust รวมถึงดูแลหน้าร้านและรายการสินค้าของ marketplace",
     },
     T {
-        en: "Added a PostgreSQL index for a production queue. I checked 18 query plans and confirmed that each used the new index.",
-        th: "เพิ่ม index สำหรับคิวงานบน PostgreSQL ใน production และตรวจสอบ query plan ทั้ง 18 กรณี ยืนยันว่าทุกกรณีใช้ index ใหม่",
+        en: "Added an index to a PostgreSQL work queue and examined 18 query plans from the production workload. All 18 used the new index.",
+        th: "เพิ่มดัชนีสำหรับคิวงานใน PostgreSQL และตรวจสอบแผนการประมวลผลคำสั่ง SQL จากระบบที่ใช้งานจริงจำนวน 18 กรณี ผลการตรวจสอบยืนยันว่าทั้ง 18 กรณีใช้ดัชนีใหม่",
     },
     T {
         en: "Maintained Linux servers running Nginx, PostgreSQL, and PM2. Applied security patches, tested database restores, and verified service health after cutovers.",
@@ -529,34 +529,34 @@ const BULLETS_1: &[T] = &[
 
 const BULLETS_2: &[T] = &[
     T {
-        en: "Built Python services and Angular forms for managing access requests.",
-        th: "พัฒนาบริการด้วย Python และส่วนติดต่อผู้ใช้ด้วย Angular สำหรับจัดการสิทธิ์การเข้าถึงระบบ",
+        en: "Translated business requirements for access requests into Angular forms and Python services that process submissions. Worked with the project team to investigate defects identified during testing.",
+        th: "วิเคราะห์ข้อกำหนดของกระบวนการขอสิทธิ์เข้าใช้งานระบบ พัฒนาหน้ารับคำขอด้วย Angular และบริการประมวลผลด้วย Python พร้อมร่วมวิเคราะห์ข้อผิดพลาดที่พบระหว่างการทดสอบกับทีมโครงการ",
     },
     T {
-        en: "Contributed to a Java digital signature system, investigated defects, and supported performance testing with LoadRunner.",
-        th: "ร่วมพัฒนาระบบลายมือชื่อดิจิทัลด้วย Java วิเคราะห์สาเหตุของข้อผิดพลาด และทดสอบประสิทธิภาพด้วย LoadRunner",
+        en: "Contributed to a Java application that signs documents and verifies signatures using multiple certificates. Investigated defects during acceptance testing and supported performance testing with LoadRunner.",
+        th: "ร่วมพัฒนาแอปพลิเคชัน Java สำหรับลงนามและตรวจสอบลายมือชื่อดิจิทัลในเอกสารด้วยใบรับรองหลายฉบับ วิเคราะห์ข้อผิดพลาดระหว่างการทดสอบและร่วมทดสอบประสิทธิภาพด้วย LoadRunner",
     },
 ];
 
 const BULLETS_3: &[T] = &[
     T {
-        en: "Developed Java and Spring Boot features and supported testing with Oracle, Docker, Podman, and GitLab.",
-        th: "พัฒนาฟังก์ชันด้วย Java และ Spring Boot พร้อมร่วมทดสอบระบบโดยใช้ Oracle, Docker, Podman และ GitLab",
+        en: "Developed Java and Spring Boot services backed by Oracle, prepared operational reports with JasperReports and tested application behavior against requirements agreed with the project owner. Used Docker and Podman to run application containers.",
+        th: "พัฒนาบริการด้วย Java และ Spring Boot เชื่อมต่อฐานข้อมูล Oracle จัดทำรายงานด้วย JasperReports และทดสอบการทำงานตามข้อกำหนดที่ตกลงร่วมกับเจ้าของโครงการ โดยใช้ Docker และ Podman สำหรับเรียกใช้งานแอปพลิเคชันในคอนเทนเนอร์",
     },
 ];
 
 const BULLETS_4: &[T] = &[
     T {
-        en: "Built Java web applications, backend services and stored procedures for insurance operations.",
-        th: "พัฒนาเว็บแอปพลิเคชันและระบบหลังบ้านด้วย Java รวมถึงเขียน stored procedure สำหรับงานภายใน",
+        en: "Developed Java web applications and database procedures for policy administration, account statements and transactions involving insurance partners.",
+        th: "พัฒนาเว็บแอปพลิเคชันด้วย Java และเขียน stored procedure สำหรับงานบริหารกรมธรรม์ การจัดทำรายการเดินบัญชี และการดำเนินงานร่วมกับคู่ค้าประกันภัย",
     },
     T {
         en: "Built the DMSPilot REST API to submit policies to the Office of Insurance Commission (OIC) in real time, using digital certificates and AES encryption.",
         th: "พัฒนา DMSPilot REST API สำหรับส่งข้อมูลกรมธรรม์ให้ คปภ. แบบเรียลไทม์ พร้อมจัดการใบรับรองและเข้ารหัสข้อมูลด้วย AES",
     },
     T {
-        en: "Developed TMB Tablet and internal tools for account statements, administration, partners and insurance agents using Java, Spring, SQL Server, DB2 and Informix.",
-        th: "พัฒนา TMB Tablet และระบบภายในสำหรับงานธุรการ รายการเดินบัญชี การจัดการคู่ค้าและตัวแทน ด้วย Java, Spring, SQL Server, DB2 และ Informix",
+        en: "Developed TMB Tablet features for insurance sales and agent licensing. The supporting services used Java and Spring with SQL Server, DB2 and Informix.",
+        th: "พัฒนาฟังก์ชันการขายประกันภัยและการจัดการใบอนุญาตตัวแทนใน TMB Tablet โดยใช้ Java และ Spring ร่วมกับ SQL Server, DB2 และ Informix สำหรับระบบสนับสนุน",
     },
 ];
 

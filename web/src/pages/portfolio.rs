@@ -27,14 +27,14 @@ fn current_roles() -> impl IntoView {
         .iter()
         .filter_map(|job| job.card.as_ref().map(|card| (job, card)))
         .map(|(job, card)| {
-            let year = job.start.year;
+            let start = job.start.label(Lang::En);
             view! {
                 <div class="current-role">
                     <img src=card.logo alt="" width="48" height="48"/>
                     <p class="current-company">
                         <span>{job.abbr.unwrap_or(job.short)}</span>
                         " "
-                        <time datetime=year.to_string()>{format!("Since {year}")}</time>
+                        <time datetime=format!("{}-{:02}", job.start.year, job.start.month)>{format!("Since {start}")}</time>
                     </p>
                     <p>{card.focus}</p>
                     <span>{job.role(Lang::En)}</span>
@@ -54,21 +54,14 @@ fn experience() -> impl IntoView {
     let jobs = JOBS
         .iter()
         .map(|job| {
-            let label = if job.part_time {
-                Some("Part-time")
-            } else if job.current() {
-                Some("Current")
-            } else {
-                None
-            };
+            let label = job.current().then_some("Current");
             view! {
                 <article class="job" id=job.key>
                     <p class="job-date">{job.period(Lang::En)}</p>
                     <div>
                         <div class="job-heading">
                             <h3>
-                                {job.short}
-                                {job.abbr.map(|abbr| view! { " " <span>{format!("({abbr})")}</span> })}
+                                {job.company.get(Lang::En)}
                             </h3>
                         </div>
                         <p class="job-role">{job.role(Lang::En)}</p>

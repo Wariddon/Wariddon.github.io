@@ -31,8 +31,8 @@ const LABELS: Labels = Labels {
         th: "งานปัจจุบัน",
     },
     projects: T {
-        en: "Personal projects",
-        th: "โปรเจกต์ส่วนตัว",
+        en: "Projects and technical writing",
+        th: "โครงการส่วนตัวและบทความเทคนิค",
     },
     earlier: T {
         en: "Previous roles",
@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=cc41bb68dde1",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=97683165486e",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=1222799c2595",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=347fb37263ac",
     }
 }
 
@@ -149,6 +149,9 @@ fn jobs(current: bool, lang: Lang) -> impl IntoView {
 fn header(lang: Lang) -> impl IntoView {
     let banking = T { en: "Since May 2024, I have been responsible for developing banking APIs with Java and Spring Boot. My responsibilities include defining how services process customer data, supporting the migration of SCB Connect through user acceptance testing and release, and investigating deployment issues on Kubernetes. I also automated monthly reporting for the compliance team, with separate notifications for missing data and delivery failures.", th: "ตั้งแต่เดือนพฤษภาคม 2024 ผมรับผิดชอบการพัฒนา API สำหรับบริการธนาคารด้วย Java และ Spring Boot โดยกำหนดหลักเกณฑ์การปรับปรุงข้อมูลลูกค้า ร่วมดำเนินการย้ายระบบ SCB Connect ตั้งแต่ขั้นตอนการทดสอบเพื่อรับมอบระบบจนถึงการเปิดใช้งานจริง และวิเคราะห์ปัญหาการนำบริการขึ้น Kubernetes นอกจากนี้ ผมพัฒนาระบบส่งรายงานรายเดือนให้ฝ่ายกำกับดูแล โดยแยกการแจ้งเตือนกรณีไม่มีข้อมูลออกจากกรณีส่งรายงานไม่สำเร็จ" };
     let consulting = T { en: "In June 2026, I assumed a part-time consulting role alongside my banking responsibilities. I lead the development team responsible for pricing, order management and payment verification. My work includes designing controls for order transfers, maintaining Linux servers and improving how search engines index a multilingual storefront. I also developed a read-only AI assistant that allows staff to verify each response against the underlying order records.", th: "ตั้งแต่เดือนมิถุนายน 2026 ผมรับหน้าที่ที่ปรึกษาด้านการพัฒนาระบบอีคอมเมิร์ซแบบพาร์ตไทม์ควบคู่กับงานธนาคาร โดยนำทีมพัฒนาระบบกำหนดราคา จัดการคำสั่งซื้อ และตรวจสอบการชำระเงิน ผมรับผิดชอบการออกแบบขั้นตอนควบคุมการส่งต่องาน ดูแลเซิร์ฟเวอร์ Linux และปรับปรุงการจัดทำดัชนีของหน้าร้านหลายภาษา รวมถึงพัฒนาผู้ช่วย AI ที่ให้พนักงานตรวจสอบคำตอบกับข้อมูลคำสั่งซื้อต้นทางได้โดยไม่มีสิทธิ์แก้ไขข้อมูลผ่านผู้ช่วย" };
+    let current_period = |key: &str| {
+        JOBS.iter().find(|job| job.key == key).expect("current role").period(lang)
+    };
     let other = match lang {
         Lang::En => view! { <a href="resume-th.html" hreflang="th" lang="th" aria-label="ดูเรซูเม่ภาษาไทย">"ภาษาไทย"</a> },
         Lang::Th => view! { <a href="resume.html" hreflang="en" lang="en" aria-label="English resume">"English"</a> },
@@ -167,9 +170,9 @@ fn header(lang: Lang) -> impl IntoView {
             <div class="summary">
                 <div><strong><a href="#earlier">{if lang == Lang::Th { "2018–2024 · จากประกันภัยสู่ระบบการเงิน" } else { "2018–2024 · Insurance, telecom and finance" }}</a></strong>
                     <p>{PERSON.summary.get(lang)}</p></div>
-                <div><strong><a href="#case-scb">{if lang == Lang::Th { "พ.ค. 2024–ปัจจุบัน · ระบบธนาคาร" } else { "May 2024–present · Banking systems" }}</a></strong>
+                <div><strong><a href="#case-scb">{current_period("experience-scb")}{if lang == Lang::Th { " · ระบบธนาคาร" } else { " · Banking systems" }}</a></strong>
                     <p>{banking.get(lang)}</p></div>
-                <div><strong><a href="#case-inblackm">{if lang == Lang::Th { "มิ.ย. 2026–ปัจจุบัน · ที่ปรึกษาอีคอมเมิร์ซ (พาร์ตไทม์)" } else { "June 2026–present · E-commerce consulting (part-time)" }}</a></strong>
+                <div><strong><a href="#case-inblackm">{current_period("experience-inblackm")}{if lang == Lang::Th { " · ที่ปรึกษาอีคอมเมิร์ซ (พาร์ตไทม์)" } else { " · E-commerce consulting (part-time)" }}</a></strong>
                     <p>{consulting.get(lang)}</p></div>
             </div>
             <div class="contacts">
@@ -220,7 +223,16 @@ fn sections(lang: Lang) -> impl IntoView {
     view! {
         <section id="experience"><h2>{l.current.get(lang)}</h2>{jobs(true, lang)}</section>
         <section id="earlier"><h2>{l.earlier.get(lang)}</h2>{jobs(false, lang)}</section>
-        <section id="projects"><h2>{l.projects.get(lang)}</h2>{projects}</section>
+        <section id="projects"><h2>{l.projects.get(lang)}</h2>{projects}
+            <article class="employment">
+                <h3><a href="workspace.html#kotlin-webflux-mono">"Kotlin, Spring WebFlux and Mono"</a></h3>
+                <p>{if lang == Lang::Th {
+                    "ผมจัดทำบทเรียนพร้อมตัวอย่างการค้นหาคำสั่งซื้อ เพื่ออธิบายการใช้ map สำหรับแปลงข้อมูล และ flatMap สำหรับเรียกบริการถัดไปแบบอะซิงโครนัส รวมถึงวิธีแยกกรณีไม่พบข้อมูลออกจากข้อผิดพลาดของระบบ"
+                } else {
+                    "I published a Kotlin example that uses an order lookup to explain when to transform a value with map and when to call another asynchronous service with flatMap. It also distinguishes missing records from service errors."
+                }}</p>
+            </article>
+        </section>
         <section id="skills"><h2>{l.skills.get(lang)}</h2><dl>{skills}</dl></section>
         <section id="education">
             <h2>{l.education.get(lang)}</h2>

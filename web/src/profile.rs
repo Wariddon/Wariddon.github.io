@@ -58,7 +58,7 @@ const MONTHS_TH: [&str; 12] = [
 ];
 
 impl Ym {
-    fn label(self, lang: Lang) -> String {
+    pub fn label(self, lang: Lang) -> String {
         if self.month == 0 {
             return self.year.to_string();
         }
@@ -204,7 +204,7 @@ pub const JOBS: &[Job] = &[
         key: "experience-tisco",
         company: T {
             en: "TISCO Financial Group",
-            th: "กลุ่มทิสโก้",
+            th: "กลุ่มทิสโก้ (TISCO Financial Group)",
         },
         short: "TISCO Financial Group",
         abbr: None,
@@ -298,8 +298,8 @@ pub const SKILLS: &[Skill] = &[
             en: "Backend",
             th: "ระบบหลังบ้าน (Backend)",
         },
-        en: &[Text("Java, Kotlin, Spring Boot, Spring Cloud Gateway, Spring WebFlux, Node.js, Express.js, Go, Python, Rust")],
-        th: &[Text("Java, Kotlin, Spring Boot, Spring Cloud Gateway, Spring WebFlux, Node.js, Express.js, Go, Python, Rust")],
+        en: &[Text("Java, Kotlin, Spring Boot, Spring Cloud Gateway, Spring WebFlux, Project Reactor (Mono), Node.js, Express.js, Go, Python, Rust")],
+        th: &[Text("Java, Kotlin, Spring Boot, Spring Cloud Gateway, Spring WebFlux, Project Reactor (Mono), Node.js, Express.js, Go, Python, Rust")],
     },
     Skill {
         name: T {
@@ -314,16 +314,16 @@ pub const SKILLS: &[Skill] = &[
             en: "Data and integration",
             th: "ข้อมูลและการเชื่อมต่อระบบ",
         },
-        en: &[Text("PostgreSQL, SQL Server, MySQL, Oracle, DB2, Redis, Kafka, REST and SOAP APIs")],
-        th: &[Text("PostgreSQL, SQL Server, MySQL, Oracle, DB2, Redis, Kafka, REST API และ SOAP API")],
+        en: &[Text("PostgreSQL, SQL Server, MySQL, Oracle, DB2, Informix, Redis, Kafka, REST, SOAP, OpenID Connect")],
+        th: &[Text("PostgreSQL, SQL Server, MySQL, Oracle, DB2, Informix, Redis, Kafka, REST, SOAP, OpenID Connect")],
     },
     Skill {
         name: T {
             en: "Cloud and delivery",
             th: "Cloud และ Deployment",
         },
-        en: &[Text("Azure Kubernetes Service (AKS), Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
-        th: &[Text("Azure Kubernetes Service (AKS), Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
+        en: &[Text("Azure AKS, Azure Data Factory, Blob Storage, Azure Managed Redis, Microsoft Entra Managed Identity, Amazon EKS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
+        th: &[Text("Azure AKS, Azure Data Factory, Blob Storage, Azure Managed Redis, Microsoft Entra Managed Identity, Amazon EKS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
     },
     Skill {
         name: T {
@@ -571,6 +571,25 @@ mod tests {
         assert_eq!(JOBS[3].period(Lang::En), "2022");
         assert_eq!(JOBS[4].period(Lang::Th), "2018 – 2022");
         assert_eq!(JOBS[1].role(Lang::Th), "Senior Tech Development Consultant · พาร์ตไทม์");
+    }
+
+    #[test]
+    fn resume_and_portfolio_share_the_same_roles() {
+        let expected = [
+            ("experience-scb", "Software Engineering, Full Stack Developer", false),
+            ("experience-inblackm", "Senior Tech Development Consultant", true),
+            ("experience-tisco", "Backend Developer", false),
+            ("experience-cat", "Programmer / Java Developer", false),
+            ("experience-thai-insurance", "Programmer", false),
+        ];
+        assert_eq!(JOBS.len(), expected.len());
+        for (job, (key, title, part_time)) in JOBS.iter().zip(expected) {
+            assert_eq!((job.key, job.role, job.part_time), (key, title, part_time));
+            for lang in [Lang::En, Lang::Th] {
+                assert!(job.role(lang).starts_with(title));
+                assert!(job.period(lang).starts_with(&job.start.label(lang)));
+            }
+        }
     }
 
     #[test]

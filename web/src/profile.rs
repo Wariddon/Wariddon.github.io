@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I’ve built software for banking, insurance and digital commerce since 2018. I design Java and Spring Boot APIs, migrate services to Kubernetes and lead a team building order and payment systems. My work also covers technical SEO, AI tools for order review and the Linux infrastructure behind these services.",
-        th: "ผมพัฒนาซอฟต์แวร์สำหรับธุรกิจธนาคาร ประกันภัย และอีคอมเมิร์ซมาตั้งแต่ปี 2018 งานหลักของผมคือออกแบบ API ด้วย Java และ Spring Boot ย้ายบริการขึ้น Kubernetes และนำทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน ผมยังดูแลเซิร์ฟเวอร์ Linux ปรับ Technical SEO ให้หน้าร้าน และพัฒนาเครื่องมือ AI เพื่อช่วยทีมตรวจสอบคำสั่งซื้อ",
+        en: "I’ve developed software for banking, insurance and e-commerce since 2018. I design banking APIs with Java and Spring Boot, migrate services to Kubernetes and lead a team building order and payment systems. I also manage Linux servers, improve technical SEO for a multilingual storefront and build AI tools for order review.",
+        th: "ผมพัฒนาซอฟต์แวร์ในธุรกิจธนาคาร ประกันภัย และอีคอมเมิร์ซมาตั้งแต่ปี 2018 งานหลักคือออกแบบ API สำหรับระบบธนาคารด้วย Java และ Spring Boot ย้ายบริการขึ้น Kubernetes และนำทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน นอกจากนี้ ผมดูแลเซิร์ฟเวอร์ Linux ปรับปรุง Technical SEO สำหรับหน้าร้านหลายภาษา และพัฒนาเครื่องมือ AI ช่วยตรวจสอบคำสั่งซื้อ",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -177,7 +177,7 @@ pub const JOBS: &[Job] = &[
         end: None,
         role: "Software Engineering, Full Stack Developer",
         part_time: false,
-        summary: "I develop Spring Boot APIs for banking services. I supported the SCB Connect migration, updated how services reconnect to Azure Managed Redis and automated monthly AML report delivery.",
+        summary: "I develop banking APIs with Spring Boot. I supported the SCB Connect migration, updated how services reconnect to Azure Managed Redis and automated monthly anti-money laundering (AML) reports.",
         bullets: BULLETS_0,
         card: Some(Card {
             logo: "assets/scb.png",
@@ -193,7 +193,7 @@ pub const JOBS: &[Job] = &[
         end: None,
         role: "Senior Tech Development Consultant",
         part_time: true,
-        summary: "I lead the team building pricing, order review and payment tools. I also work on technical SEO for the multilingual storefront, a read-only AI assistant for staff and the Linux services behind the platform.",
+        summary: "I lead the team that builds pricing and payment tools. I also manage Linux services, improve how search engines index our multilingual storefront and develop a read-only assistant for order reviews.",
         bullets: BULLETS_1,
         card: Some(Card {
             logo: "assets/inblackm.png",
@@ -244,7 +244,7 @@ pub const JOBS: &[Job] = &[
         end: Some(ym(2022, 0)),
         role: "Programmer",
         part_time: false,
-        summary: "I built a Java API for submitting insurance policies to the Office of Insurance Commission and worked on TMB Tablet and internal applications.",
+        summary: "I built a Java API for submitting insurance policies to the Office of Insurance Commission (OIC) and worked on TMB Tablet and internal applications.",
         bullets: BULLETS_4,
         card: None,
     },
@@ -261,16 +261,16 @@ pub const PROJECTS: &[Project] = &[
         name: "Git Deck",
         url: "https://github.com/Wariddon/git-deck",
         about: T {
-            en: "I developed a Windows workspace for managing multiple Git repositories. A local PowerShell service powers a browser view for monitoring the current branch and sorting pending work by date.",
-            th: "ผมพัฒนาแอปบน Windows สำหรับติดตามหลาย Git repository ผ่านเบราว์เซอร์จากหน้าเดียว โดยใช้ PowerShell ทำงานบนเครื่อง แสดง branch ปัจจุบันและจัดเรียงงานค้างจากแต่ละ repository ตามวันที่",
+            en: "I built a Windows tool that shows the current branch and pending changes across Git repositories in one browser view. A local PowerShell service collects the data so I can sort changes by date.",
+            th: "ผมพัฒนาเครื่องมือบน Windows สำหรับดูสถานะ Git หลาย repository ในหน้าเดียว โดยใช้ PowerShell ดึงข้อมูลจากเครื่องมาแสดงในเบราว์เซอร์ ผมจึงตรวจสอบ branch ปัจจุบันและเรียงงานที่ค้างอยู่ตามวันที่ได้",
         },
     },
     Project {
         name: "AI Deck",
         url: "https://github.com/Wariddon/ai-deck",
         about: T {
-            en: "I developed a Windows desktop app for Codex CLI and Claude Code. It resumes existing sessions, assigns implementation to one tool, and passes its diff and test results to the other for review.",
-            th: "ผมพัฒนาแอปบน Windows สำหรับดำเนินงานต่อจากบทสนทนาเดิมใน Codex CLI หรือ Claude Code เมื่อใช้ทั้งสองเครื่องมือ ผมให้เครื่องมือหนึ่งแก้ไขโค้ด แล้วส่ง diff และผลการทดสอบให้อีกเครื่องมือตรวจสอบ",
+            en: "I built a Windows app that lets me resume Codex CLI and Claude Code sessions. I can ask one tool to make a change and send the diff and test results to the other for review.",
+            th: "ผมพัฒนาแอปบน Windows สำหรับเปิดบทสนทนาเดิมใน Codex CLI และ Claude Code เพื่อทำงานต่อ โดยให้เครื่องมือหนึ่งแก้โค้ด แล้วส่ง diff และผลทดสอบให้อีกเครื่องมือช่วยตรวจทาน",
         },
     },
 ];
@@ -306,8 +306,8 @@ pub const SKILLS: &[Skill] = &[
             en: "Frontend",
             th: "หน้าเว็บ (Frontend)",
         },
-        en: &[Text("JavaScript, React, Next.js, Angular")],
-        th: &[Text("JavaScript, React, Next.js, Angular")],
+        en: &[Text("JavaScript, React, Next.js, Angular, Technical SEO")],
+        th: &[Text("JavaScript, React, Next.js, Angular, Technical SEO")],
     },
     Skill {
         name: T {
@@ -322,8 +322,8 @@ pub const SKILLS: &[Skill] = &[
             en: "Cloud and delivery",
             th: "Cloud และ Deployment",
         },
-        en: &[Text("Azure AKS, Azure Managed Redis, Blob Storage, Entra Managed Identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
-        th: &[Text("Azure AKS, Azure Managed Redis, Blob Storage, Entra Managed Identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
+        en: &[Text("Azure AKS, Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
+        th: &[Text("Azure AKS, Azure Managed Redis, Blob Storage, Microsoft Entra managed identity, AWS, Docker, Kubernetes, Jenkins, Argo CD, GitLab")],
     },
     Skill {
         name: T {
@@ -335,18 +335,18 @@ pub const SKILLS: &[Skill] = &[
     },
     Skill {
         name: T {
-            en: "Software delivery",
-            th: "กระบวนการพัฒนาและปล่อยระบบ",
+            en: "Development and release process",
+            th: "การพัฒนาและนำระบบขึ้นใช้งาน",
         },
         en: &[
-            Text("I agree on API behavior and edge cases, review regression tests, and check configuration and service health around a release. See my notes on "),
+            Text("I work with the team to define how APIs should handle unusual inputs, review regression tests and check service health before and after each release. See my notes on "),
             Link("workspace.html#sdlc-backend-delivery", "SDLC"),
             Text(" and a worked "),
             Link("workspace.html#tdd-address-patch", "TDD example"),
             Text("."),
         ],
         th: &[
-            Text("ผมตกลงพฤติกรรมของ API และเคสขอบกับทีม ตรวจชุดทดสอบ Regression และเช็ก Config กับสถานะบริการก่อนและหลังปล่อย ดูโน้ต "),
+            Text("ผมร่วมกับทีมกำหนดวิธีรับมือกับข้อมูลที่ผิดปกติใน API ทบทวนชุดทดสอบ Regression และตรวจการตั้งค่ากับสถานะของบริการก่อนและหลังนำระบบขึ้นใช้งาน อ่านบันทึกเรื่อง "),
             Link("workspace.html#sdlc-backend-delivery", "SDLC"),
             Text(" และ "),
             Link("workspace.html#tdd-address-patch", "ตัวอย่าง TDD พร้อมเฉลย"),
@@ -363,18 +363,18 @@ pub const SKILLS: &[Skill] = &[
     },
     Skill {
         name: T {
-            en: "AI development",
+            en: "AI-assisted development",
             th: "การใช้ AI ในงานพัฒนา",
         },
-        en: &[Text("Claude and OpenAI Codex for tracing requests, reviewing changes and drafting regression tests")],
+        en: &[Text("Claude and OpenAI Codex for debugging, code review, refactoring, SQL, regression tests and technical documentation")],
         th: &[Text("ใช้ Claude และ OpenAI Codex วิเคราะห์โค้ด ตรวจสอบข้อผิดพลาด ปรับโครงสร้างโค้ด เขียนชุดทดสอบและ SQL รวมถึงจัดทำเอกสารทางเทคนิค")],
     },
     Skill {
         name: T {
             en: "AI integration",
-            th: "การผสาน AI เข้ากับระบบ",
+            th: "การเชื่อมต่อระบบกับ AI",
         },
-        en: &[Text("OpenAI Responses API, server-side context retrieval, structured JSON output, evidence references and response validation")],
+        en: &[Text("OpenAI Responses API, server-side data retrieval, structured JSON responses and verification of order references")],
         th: &[Text("ดึงข้อมูลฝั่งเซิร์ฟเวอร์และตรวจสอบคำตอบรูปแบบ JSON จาก OpenAI Responses API เทียบกับข้อมูลต้นทาง")],
     },
 ];
@@ -439,8 +439,8 @@ pub const EDUCATION: &[Degree] = &[
 ];
 
 pub const TRAINING: T = T {
-    en: "Completed the KBTG Java and Go Bootcamp and additional coursework through FutureSkill, True Digital Academy, and Coursera.",
-    th: "ผ่านการอบรมหลักสูตร KBTG Java and Go Bootcamp และศึกษาต่อผ่าน FutureSkill, True Digital Academy และ Coursera",
+    en: "Completed the KBTG Java and Go Bootcamp and courses from FutureSkill, True Digital Academy and Coursera.",
+    th: "ผ่านการอบรมหลักสูตร KBTG Java and Go Bootcamp และเรียนหลักสูตรเพิ่มเติมจาก FutureSkill, True Digital Academy และ Coursera",
 };
 
 // Resume bullet points, in the same order as `JOBS`.
@@ -448,19 +448,19 @@ pub const TRAINING: T = T {
 const BULLETS_0: &[T] = &[
     T {
         en: "Developed Spring Boot banking APIs and supported the SCB Connect migration through testing and release. Investigated stalled AWS EKS rollouts using Kubernetes events and deployment settings.",
-        th: "พัฒนา API ธนาคารด้วย Spring Boot และร่วมย้าย SCB Connect ตั้งแต่การทดสอบ UAT จนถึงการนำขึ้น production วิเคราะห์ Kubernetes events และการตั้งค่า Deployment เพื่อหาสาเหตุที่ Pod ค้างหลัง deploy บน AWS EKS",
+        th: "พัฒนา API สำหรับระบบธนาคารด้วย Spring Boot และร่วมย้าย SCB Connect ตั้งแต่การทดสอบโดยผู้ใช้ (UAT) จนถึงการเปิดใช้งานจริง วิเคราะห์ Kubernetes events และการตั้งค่า Deployment เพื่อหาสาเหตุที่ Pod ค้างบน AWS EKS",
     },
     T {
         en: "Modernized Spring Boot and Spring Cloud services for Azure AKS, including gateway configuration, dependencies, and CI/CD settings.",
-        th: "อัปเกรด Spring Boot และ Spring Cloud พร้อมปรับ Gateway, library และ CI/CD pipeline ให้รองรับ Azure AKS",
+        th: "อัปเกรด Spring Boot และ Spring Cloud พร้อมปรับการตั้งค่า Gateway ไลบรารี และ CI/CD pipeline ให้รองรับ Azure Kubernetes Service (AKS)",
     },
     T {
-        en: "Integrated Azure Managed Redis using Entra Managed Identity and updated token renewal and connection pooling to refresh credentials on reconnect.",
-        th: "เชื่อมบริการกับ Azure Managed Redis ผ่าน Entra Managed Identity ปรับขั้นตอนต่ออายุ token และสลับ connection pool เพื่อให้บริการใช้ token ใหม่เมื่อเชื่อมต่ออีกครั้ง",
+        en: "Integrated Azure Managed Redis using Microsoft Entra managed identity and updated token renewal and connection pooling to refresh credentials on reconnect.",
+        th: "เชื่อมต่อ Azure Managed Redis ด้วย Managed Identity ของ Microsoft Entra ปรับวิธีต่ออายุ token และจัดการ connection pool เพื่อให้บริการใช้ token ล่าสุดเมื่อเชื่อมต่อใหม่",
     },
     T {
-        en: "Automated monthly AML report emails by retrieving files from Azure Blob Storage, sending ZIP attachments via SMTP, and notifying the team of missing data or delivery failures.",
-        th: "พัฒนาระบบส่งรายงาน AML รายเดือน โดยอ่านไฟล์จาก Azure Blob Storage จัดเป็นไฟล์แนบ ZIP และส่งอีเมลผ่าน SMTP พร้อมแจ้งทีมเมื่อไม่มีข้อมูลหรือส่งไม่สำเร็จ",
+        en: "Automated monthly anti-money laundering (AML) reports. The service retrieves files from Azure Blob Storage, emails ZIP attachments via SMTP and sends separate alerts for missing data and delivery failures.",
+        th: "พัฒนาระบบส่งรายงานการป้องกันและปราบปรามการฟอกเงิน (AML) รายเดือน โดยดึงไฟล์จาก Azure Blob Storage บีบอัดเป็น ZIP และส่งผ่าน SMTP พร้อมแยกการแจ้งเตือนกรณีไม่มีข้อมูลออกจากกรณีส่งอีเมลไม่สำเร็จ",
     },
     T {
         en: "Updated customer APIs to distinguish omitted addresses from requests to clear them. Added regression tests for address changes, large income values, and audit timestamps.",
@@ -479,7 +479,7 @@ const BULLETS_1: &[T] = &[
     },
     T {
         en: "Restricted handovers to current order owners and prevented duplicate transfers on retry. Set unpaid packages to expire individually and retained the original QR payment for staff review.",
-        th: "ตรวจสอบผู้รับผิดชอบคำสั่งซื้อก่อนส่งต่องานและป้องกันการส่งต่อซ้ำเมื่อระบบ retry กำหนดให้แพ็กเกจที่ยังไม่ชำระหมดอายุแยกกัน โดยยังเปิดดูรายการ QR เดิมได้",
+        th: "เพิ่มการตรวจสอบสิทธิ์ก่อนส่งต่อคำสั่งซื้อและป้องกันการส่งต่อซ้ำเมื่อระบบลองใหม่ กำหนดวันหมดอายุแยกตามแพ็กเกจที่ยังไม่ชำระเงิน และเก็บข้อมูลการชำระผ่าน QR เดิมไว้ให้พนักงานตรวจสอบ",
     },
     T {
         en: "Integrated staff SSO across System and Audit, including session verification, sign-in and sign-out, and regression testing.",
@@ -487,7 +487,7 @@ const BULLETS_1: &[T] = &[
     },
     T {
         en: "Aligned sitemap entries with the indexing rules for product and review pages. Added tests to catch cases where the sitemap listed a page marked noindex.",
-        th: "ปรับ sitemap ให้ใช้เกณฑ์เดียวกับหน้าสินค้าและหน้ารีวิวในการกำหนดว่าให้ระบบค้นหาจัดทำดัชนีหน้าใด พร้อมเพิ่มเทสต์ตรวจกรณีที่ sitemap มีหน้าที่กำหนด noindex",
+        th: "ปรับ sitemap ให้ใช้เกณฑ์เดียวกับหน้าสินค้าและหน้ารีวิวในการระบุหน้าที่ต้องการให้ระบบค้นหาจัดทำดัชนี เพิ่มชุดทดสอบเพื่อป้องกันไม่ให้หน้าที่กำหนด noindex ปรากฏใน sitemap",
     },
     T {
         en: "Updated page titles and main headings across languages so customers can identify the page and product in their selected language.",
@@ -495,14 +495,14 @@ const BULLETS_1: &[T] = &[
     },
     T {
         en: "Built a read-only order assistant using the OpenAI Responses API. The server retrieves relevant orders and checks the references in each structured response against those records.",
-        th: "พัฒนาผู้ช่วยค้นหาคำสั่งซื้อแบบอ่านอย่างเดียวด้วย OpenAI Responses API โดยให้เซิร์ฟเวอร์ค้นข้อมูลและตรวจสอบรายการที่ AI อ้างถึงในคำตอบรูปแบบ JSON กับข้อมูลต้นทาง",
+        th: "พัฒนาผู้ช่วย AI สำหรับตรวจสอบคำสั่งซื้อผ่าน OpenAI Responses API โดยให้สิทธิ์อ่านข้อมูลเท่านั้น เซิร์ฟเวอร์ตรวจสอบเลขอ้างอิงในคำตอบ JSON กับข้อมูลคำสั่งซื้อต้นฉบับ",
     },
     T {
-        en: "Kept the original search results available when an AI response fails validation, so staff can review the order directly without relying on an unverified answer.",
+        en: "Kept the original search results visible so staff can review the records directly if the AI response fails validation.",
         th: "ออกแบบให้พนักงานเปิดดูผลการค้นหาต้นฉบับได้แม้คำตอบของ AI ไม่ผ่านการตรวจสอบ จึงตรวจสอบคำสั่งซื้อต่อจากข้อมูลจริงได้ทันที",
     },
     T {
-        en: "Contributed to Go ERP services for multi-tenant administration, tenant secret storage, and attendance geofencing.",
+        en: "Contributed to ERP services written in Go for managing multiple organizations, storing credentials separately for each organization and checking staff locations at clock-in.",
         th: "ร่วมพัฒนาบริการ ERP ด้วย Go สำหรับหลายองค์กร รองรับการจัดเก็บข้อมูลลับแยกตามองค์กรและการตรวจสอบพื้นที่ลงเวลาทำงาน",
     },
     T {
@@ -525,7 +525,7 @@ const BULLETS_1: &[T] = &[
 
 const BULLETS_2: &[T] = &[
     T {
-        en: "Developed Python backend services and Angular interfaces for access governance workflows.",
+        en: "Built Python services and Angular forms for managing access requests.",
         th: "พัฒนาบริการด้วย Python และส่วนติดต่อผู้ใช้ด้วย Angular สำหรับจัดการสิทธิ์การเข้าถึงระบบ",
     },
     T {
@@ -543,15 +543,15 @@ const BULLETS_3: &[T] = &[
 
 const BULLETS_4: &[T] = &[
     T {
-        en: "Developed Java web applications, backend services, stored procedures and database-driven business workflows.",
+        en: "Built Java web applications, backend services and stored procedures for insurance operations.",
         th: "พัฒนาเว็บแอปพลิเคชันและระบบหลังบ้านด้วย Java รวมถึงเขียน stored procedure สำหรับงานภายใน",
     },
     T {
-        en: "Developed the DMSPilot REST API for real-time policy submission to OIC, including certificate handling and AES encryption.",
+        en: "Built the DMSPilot REST API to submit policies to the Office of Insurance Commission (OIC) in real time, using digital certificates and AES encryption.",
         th: "พัฒนา DMSPilot REST API สำหรับส่งข้อมูลกรมธรรม์ให้ คปภ. แบบเรียลไทม์ พร้อมจัดการใบรับรองและเข้ารหัสข้อมูลด้วย AES",
     },
     T {
-        en: "Developed TMB Tablet and internal administrative, statement, partner, and agent systems using Java, Spring, SQL Server, DB2, and Informix.",
+        en: "Developed TMB Tablet and internal tools for account statements, administration, partners and insurance agents using Java, Spring, SQL Server, DB2 and Informix.",
         th: "พัฒนา TMB Tablet และระบบภายในสำหรับงานธุรการ รายการเดินบัญชี การจัดการคู่ค้าและตัวแทน ด้วย Java, Spring, SQL Server, DB2 และ Informix",
     },
 ];

@@ -66,7 +66,7 @@ pub fn page(base: &str) -> Meta {
         },
         "resume-th" => Meta {
             title: "เรซูเม่ภาษาไทย | Wariddon Rattanamalee",
-            description: "ประวัติการทำงานและทักษะของ Wariddon Rattanamalee พร้อมดาวน์โหลดเรซูเม่ภาษาไทย",
+            description: "ประสบการณ์ของ Wariddon Rattanamalee ด้านระบบธนาคารและการชำระเงิน การนำทีมพัฒนา Technical SEO และ AI พร้อมเรซูเม่ภาษาไทยในรูปแบบ PDF",
             path: "resume-th.html",
             share: share("เรซูเม่ภาษาไทยของ Wariddon Rattanamalee", "ประสบการณ์พัฒนาซอฟต์แวร์สำหรับธนาคารและแพลตฟอร์มดิจิทัล"),
             styles: &["styles.css?v=forest", "materials.css?v=forest", "resume.css?v=1", "reading.css?v=forest", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],
@@ -76,7 +76,7 @@ pub fn page(base: &str) -> Meta {
         },
         "presentation" => Meta {
             title: "Slides | Wariddon Rattanamalee",
-            description: "See my software engineering work in a short seven-slide deck or the full 26-slide presentation.",
+            description: "Browse my 7-slide introduction or the full 26-slide presentation, including examples of my engineering work.",
             path: "presentation.html",
             share: share("Slides · Wariddon Rattanamalee", "Software engineering experience across banking and digital platforms."),
             styles: &["styles.css?v=forest", "materials.css?v=slide-zoom", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],
@@ -85,11 +85,11 @@ pub fn page(base: &str) -> Meta {
             noindex: false,
         },
         "video" => Meta {
-            title: "Career video | Wariddon Rattanamalee",
+            title: "Video introduction | Wariddon Rattanamalee",
             description: "Watch my 45-second introduction or the full 2:21 video on banking, commerce and AI integration. English narration and captions.",
             path: "video.html",
             share: Some(Share {
-                title: "Career video | Wariddon Rattanamalee",
+                title: "Video introduction | Wariddon Rattanamalee",
                 description: "An English introduction to my software engineering work. Watch the 45-second highlights or the full 2:21 video.",
                 image: Some("https://wariddon.github.io/assets/video/poster.jpg?v=20261212-motion"),
                 image_alt: ALT,
@@ -100,8 +100,8 @@ pub fn page(base: &str) -> Meta {
             noindex: false,
         },
         "interview" => Meta {
-            title: "Interview | Wariddon Rattanamalee",
-            description: "Watch my introduction, browse seven slides and explore examples of banking automation and AI-assisted order review.",
+            title: "Interview overview | Wariddon Rattanamalee",
+            description: "Watch my introduction, browse the short presentation and see how I automated compliance reports and built an AI assistant for order review.",
             path: "interview.html",
             share: share("Interview · Wariddon Rattanamalee", "Career video, slides, project examples and resume in one place."),
             styles: &["styles.css?v=forest", "interview.css?v=20261105-interview-ready", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],
@@ -110,8 +110,8 @@ pub fn page(base: &str) -> Meta {
             noindex: false,
         },
         "workspace" => Meta {
-            title: "Workspace · Engineering notes | Wariddon",
-            description: "My notes on coding, debugging, running servers, and preparing for technical interviews. Browse English categories and read Thai lessons with English and Thai titles.",
+            title: "Workspace | Wariddon Rattanamalee",
+            description: "Search programming lessons in English or Thai. Read explanations in Thai and practice with worked examples, code and interview questions.",
             path: "workspace.html",
             share: share("Workspace · Engineering notes", "Lessons on programming, systems, delivery and interview preparation. English titles, Thai lessons."),
             styles: &["styles.css?v=forest", "materials.css?v=forest", "library.css?v=code-colors", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors", "workspace.css?v=ranked"],
@@ -121,7 +121,7 @@ pub fn page(base: &str) -> Meta {
         },
         "todo" => Meta {
             title: "Work journal | Wariddon",
-            description: "Private work journal. Unlock with a PIN.",
+            description: "A private monthly work journal. Enter your PIN to view your entries.",
             path: "todo.html",
             share: None,
             styles: &["styles.css?v=forest", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors", "todo.css?v=head2"],

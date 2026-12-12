@@ -44,7 +44,7 @@ fn current_roles() -> impl IntoView {
         .collect_view();
     view! {
         <aside class="current" aria-label="Current engineering roles">
-            <p class="eyebrow">"Current roles"</p>
+            <p class="eyebrow">"Current positions"</p>
             {cards}
         </aside>
     }
@@ -75,8 +75,8 @@ fn experience() -> impl IntoView {
                         <p>{job.summary}</p>
                         {(job.key == "experience-inblackm").then(|| view! {
                             <div class="work-detail">
-                                <p><strong>"Technical SEO"</strong>"I aligned sitemap rules with which product and review pages search engines can index, and updated titles and headings for each language."</p>
-                                <p><strong>"Order review"</strong>"I added checks for order ownership and duplicate handovers. Staff can open the records cited by the AI assistant."</p>
+                                <p><strong>"Technical SEO"</strong>"I made the sitemap follow the same indexing rules as the product and review pages. I also updated page titles and headings for each language."</p>
+                                <p><strong>"Order review"</strong>"I added ownership checks and prevented duplicate handovers on retry. Staff can review the original records behind an AI response."</p>
                             </div>
                         })}
                     </div>
@@ -91,9 +91,9 @@ fn experience() -> impl IntoView {
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">"Experience"</p>
-                        <h2 id="experience-title">"Where I’ve worked"</h2>
+                        <h2 id="experience-title">"Work history"</h2>
                     </div>
-                    <p>"I started in insurance software in 2018. Today I work on banking services and advise a commerce platform’s development team."</p>
+                    <p>"I began my career in insurance in 2018. I now work in banking and consult part time for InblackM."</p>
                 </div>
                 <div class="experience-list">{jobs}</div>
             </div>
@@ -130,19 +130,19 @@ fn hero() -> impl IntoView {
                         <br/>
                         <span>"Rattanamalee"</span>
                     </h1>
-                    <p class="intro">"I build banking APIs with Java and Spring Boot and lead a team developing order and payment systems. My recent work includes multilingual SEO and an AI assistant that helps staff verify orders."</p>
+                    <p class="intro">"I build banking APIs with Java and Spring Boot. I also lead a team developing order and payment systems. My recent work includes technical SEO for a multilingual storefront and an AI assistant for order review."</p>
                     <div class="hero-actions">
                         <a class="button primary" href="resume.html">
                             "View resume "
-                            <span aria-hidden="true">"↗"</span>
+                            <span aria-hidden="true">"→"</span>
                         </a>
                         <a class="button secondary" href="video-short.html">
-                            "Watch intro · 45s "
+                            "Watch intro · 0:45 "
                             <span aria-hidden="true">"▷"</span>
                         </a>
                     </div>
                     <details class="install-guide" id="install">
-                        <summary>"Install app"</summary>
+                        <summary>"Install as an app"</summary>
                         <p>
                             <strong>"iPhone or iPad"</strong>
                             " · In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown."
@@ -211,16 +211,16 @@ fn approach() -> impl IntoView {
             <section class="section wrap" id="approach" aria-labelledby="approach-title">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">"Engineering practice"</p>
+                        <p class="eyebrow">"Development and testing"</p>
                         <h2 id="approach-title">"How I use AI"</h2>
                     </div>
-                    <p>"I use Claude and Codex to trace requests across services and draft regression tests. I review each change and check it against the original problem."</p>
+                    <p>"I use Claude and Codex to trace requests across services and draft regression tests. I review the code and verify the fix against the original failure."</p>
                 </div>
                 <div class="ai-contexts">
                     <div>
                         <span class="small-label company-label">"SCB"</span>
-                        <h3>"Tracing a failed reconnect"</h3>
-                        <p>"When a Redis connection is renewed, does it use a fresh token? I trace how the gateway obtains credentials and test the reconnect path."</p>
+                        <h3>"Renewing Redis credentials"</h3>
+                        <p>"I traced how the gateway renews its access token and tested whether new Redis connections use the latest credentials."</p>
                     </div>
                     <div>
                         <span class="small-label company-label">"InblackM"</span>
@@ -233,7 +233,7 @@ fn approach() -> impl IntoView {
                         <span>"01"</span>
                         <div>
                             <h3>"Reproduce"</h3>
-                            <p>"I capture the failing case and the expected result."</p>
+                            <p>"I reproduce the problem and record what should happen."</p>
                         </div>
                     </li>
                     <li>
@@ -254,7 +254,7 @@ fn approach() -> impl IntoView {
                         <span>"04"</span>
                         <div>
                             <h3>"Test"</h3>
-                            <p>"I rerun the original case and test the edge cases."</p>
+                            <p>"I rerun the failing case and check for regressions."</p>
                         </div>
                     </li>
                 </ol>
@@ -268,15 +268,15 @@ fn toolkit() -> impl IntoView {
                 <div class="wrap section">
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">"Toolkit & education"</p>
-                            <h2>"Tools I work with"</h2>
+                            <p class="eyebrow">"Skills and education"</p>
+                            <h2>"Technical skills"</h2>
                         </div>
                     </div>
                     <fieldset class="role-choice wrap">
-                        <legend>"Show first"</legend>
+                        <legend>"Skill order"</legend>
                         <label>
                             <input type="radio" name="role" checked=true/>
-                            " Default"
+                            " Default order"
                         </label>
                         " "
                         <label>
@@ -328,29 +328,29 @@ fn toolkit() -> impl IntoView {
 fn career_video() -> impl IntoView {
     view! {
             <section class="career-film wrap" aria-labelledby="career-film-title">
-                <a class="career-film-image" href="video.html" aria-label="Watch highlights in English">
-                    <img src="assets/video/poster.jpg?v=20261212-motion" width="1280" height="720" alt="Career video introducing banking APIs and tools for reviewing orders." loading="lazy"/>
+                <a class="career-film-image" href="video-short.html" aria-label="Watch the 45-second introduction in English">
+                    <img src="assets/video/poster.jpg?v=20261212-motion" width="1280" height="720" alt="Video introduction introducing banking APIs and tools for reviewing orders." loading="lazy"/>
                     <span class="career-film-play">
                         <Icon name="play" size=18/>
-                        "Watch video "
-                        <span>"00:45"</span>
+                        "Watch highlights "
+                        <span>"0:45"</span>
                     </span>
                 </a>
                 <div class="career-film-copy">
-                    <p class="eyebrow">"Career video"</p>
-                    <h2 id="career-film-title">"My work in 45 seconds"</h2>
-                    <p>"See how I handle banking integrations and order reviews, or watch the full 2:21 introduction for my earlier work in insurance and telecom."</p>
+                    <p class="eyebrow">"Video introduction"</p>
+                    <h2 id="career-film-title">"My current roles in 45 seconds"</h2>
+                    <p>"The short video covers my work at SCB and InblackM. The full version also covers my earlier roles in insurance, telecom and access management."</p>
                     <div class="career-film-bottom">
                         <a class="text-link" href="video-short.html">
                             "Watch highlights "
-                            <span aria-hidden="true">"↗"</span>
+                            <span aria-hidden="true">"→"</span>
                         </a>
                         <a class="text-link" href="video.html">"Full video · 2:21"</a>
                         <a class="text-link" href="interview.html">
-                            "Interview mode "
-                            <span aria-hidden="true">"↗"</span>
+                            "Interview overview "
+                            <span aria-hidden="true">"→"</span>
                         </a>
-                        <span>"English narration · Captions available"</span>
+                        <span>"English audio and captions"</span>
                     </div>
                 </div>
             </section>
@@ -361,7 +361,7 @@ fn contact() -> impl IntoView {
     view! {
             <section class="contact-section" id="contact" aria-labelledby="contact-title">
                 <div class="wrap section">
-                    <p class="eyebrow">"Contact"</p>
+                    <p class="eyebrow">"Job opportunities"</p>
                     <h2 id="contact-title">"Contact me"</h2>
                     <p class="contact-intro">"I’m interested in backend and full-stack engineering roles, particularly in banking, payments and commerce."</p>
                     <a class="email-link" href="mailto:wrd8856@hotmail.com">
@@ -377,14 +377,14 @@ fn contact() -> impl IntoView {
                         </a>
                         <a href="resume.html">
                             <Icon name="report" kind="inline-icon" size=16/>
-                            "Resume ↗"
+                            "Resume"
                         </a>
                         <a href="presentation.html">
                             <Icon name="play" kind="inline-icon" size=16/>
-                            "Slides ↗"
+                            "Slides"
                         </a>
-                        <a href="video.html">"Career video ↗"</a>
-                        <a href="interview.html">"Interview mode ↗"</a>
+                        <a href="video.html">"Video introduction"</a>
+                        <a href="interview.html">"Interview overview"</a>
                         <span id="copy-status" role="status" aria-live="polite"/>
                     </div>
                 </div>
@@ -397,7 +397,7 @@ pub fn render() -> String {
         <main id="main">
             <div class="section-links wrap">
                 <a href="#experience">"Experience"</a>
-                <a href="#approach">"AI workflow"</a>
+                <a href="#approach">"How I use AI"</a>
                 <a href="#contact">"Contact"</a>
             </div>
             {hero()}

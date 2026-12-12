@@ -27,7 +27,7 @@ const LABELS: Labels = Labels {
         th: "หัวข้อเรซูเม่",
     },
     current: T {
-        en: "Current experience",
+        en: "Current roles",
         th: "งานปัจจุบัน",
     },
     projects: T {
@@ -35,8 +35,8 @@ const LABELS: Labels = Labels {
         th: "โปรเจกต์ส่วนตัว",
     },
     earlier: T {
-        en: "Earlier roles",
-        th: "ประสบการณ์ก่อนหน้า",
+        en: "Previous roles",
+        th: "ประสบการณ์ที่ผ่านมา",
     },
     skills: T {
         en: "Technical skills",
@@ -59,16 +59,16 @@ const LABELS: Labels = Labels {
         th: "ดาวน์โหลด PDF",
     },
     open: T {
-        en: "Open PDF ↗",
-        th: "เปิด PDF ↗",
+        en: "View PDF",
+        th: "ดู PDF",
     },
     back: T {
         en: "Back to portfolio",
-        th: "กลับหน้าผลงาน",
+        th: "กลับหน้า Portfolio",
     },
     slides: T {
-        en: "Open the slides →",
-        th: "เปิดสไลด์แนะนำตัวภาษาอังกฤษ →",
+        en: "View slides →",
+        th: "ดูสไลด์ภาษาอังกฤษ →",
     },
 };
 
@@ -96,9 +96,9 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
     let sections: &[(&str, &[T])] = if job.key == "experience-inblackm" {
         let th = lang == Lang::Th;
         &[
-            (if th { "ทีมและระบบคำสั่งซื้อ" } else { "Team and order management" }, &job.bullets[..3]),
+            (if th { "การนำทีมและการจัดการคำสั่งซื้อ" } else { "Team and order management" }, &job.bullets[..3]),
             ("Technical SEO", &job.bullets[3..5]),
-            (if th { "AI สำหรับตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[5..7]),
+            (if th { "AI ช่วยตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[5..7]),
             (if th { "ระบบหลังบ้านและโครงสร้างพื้นฐาน" } else { "Backend and infrastructure" }, &job.bullets[7..]),
         ]
     } else {

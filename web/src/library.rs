@@ -143,11 +143,11 @@ fn search_form(query: &str, total: usize) -> String {
                 <button type="submit">"Search"</button>
             </div>
             <div class="ws-search-tools">
-                <label><input type="checkbox" name="full" value="1" id="ws-full"/>"Include text & code"</label>
+                <label><input type="checkbox" name="full" value="1" id="ws-full"/>"Search lesson text and code"</label>
                 <button type="button" id="ws-reset" hidden>"Clear filters"</button>
             </div>
             <p id="search-status" class="search-status" role="status" aria-live="polite">
-                {format!("{total} lessons · English / ไทย")}
+                {format!("{total} lessons · Search in English or Thai")}
             </p>
         </form>
     }
@@ -221,7 +221,7 @@ const TECHS: &[(&str, &str, &[&str])] = &[
     ("api", "APIs", &["api", "apis", "rest", "graphql", "grpc", "http", "webhook", "protobuf"]),
     ("data", "Databases", &["sql", "postgresql", "postgres", "mysql", "oracle", "redis", "scylladb", "database", "databases", "db2"]),
     ("queue", "Kafka & queues", &["kafka", "queue", "rabbitmq", "consumer", "producer"]),
-    ("ops", "Cloud & ops", &["docker", "kubernetes", "k8s", "aks", "eks", "azure", "aws", "nginx", "linux", "pm2", "cloudflare", "deploy", "deployment"]),
+    ("ops", "Cloud & operations", &["docker", "kubernetes", "k8s", "aks", "eks", "azure", "aws", "nginx", "linux", "pm2", "cloudflare", "deploy", "deployment"]),
     ("ai", "AI & LLMs", &["ai", "llm", "llms", "rag", "claude", "codex", "openai", "embedding", "embeddings", "prompt"]),
     ("security", "Security", &["security", "jwt", "oauth", "auth", "authentication", "turnstile", "xss", "csrf", "tls"]),
 ];
@@ -248,7 +248,7 @@ fn filters(area_counts: &[usize; 3], tech_counts: &[usize]) -> String {
     let button = |kind: &str, id: &str, label: &str, count: Option<usize>| {
         let pressed = if id.is_empty() { "true" } else { "false" };
         let count = count.map_or(String::new(), |n| format!(" <small>{n}</small>"));
-        format!(r#"<button type="button" data-{kind}="{id}" aria-pressed="{pressed}">{label}{count}</button>"#)
+        format!(r#"<button type="button" data-{kind}="{id}" data-label="{label}" aria-pressed="{pressed}">{label}{count}</button>"#)
     };
     let areas: String = AREAS
         .iter()
@@ -263,9 +263,9 @@ fn filters(area_counts: &[usize; 3], tech_counts: &[usize]) -> String {
         .collect();
     format!(
         r#"<div class="ws-filters" id="ws-filters" hidden>
-      <div class="ws-filter-row" role="group" aria-label="Area"><span class="ws-filter-label">Area</span>{}{areas}</div>
+      <div class="ws-filter-row" role="group" aria-label="Lesson type"><span class="ws-filter-label">Lesson type</span>{}{areas}</div>
       <div class="ws-filter-row" role="group" aria-label="Technology"><span class="ws-filter-label">Technology</span>{}{techs}</div>
-      <div class="ws-filter-row" role="group" aria-label="Sort"><span class="ws-filter-label">Sort</span>{}{}{}</div>
+      <div class="ws-filter-row" role="group" aria-label="Sort order"><span class="ws-filter-label">Sort by</span>{}{}{}</div>
     </div>"#,
         button("area", "", "All", None),
         button("tech", "", "All", None),
@@ -325,7 +325,7 @@ pub fn render(query: Option<&str>) -> String {
             .replacen(
                 "</summary>",
                 &format!(
-                    r#"<span class="lesson-seq" title="Lesson {seq} of {} in the order added">#{seq}</span></summary>"#,
+                    r#"<span class="lesson-seq" title="Library entry {seq} of {}">#{seq}</span></summary>"#,
                     library.lessons.len()
                 ),
                 1,
@@ -354,7 +354,7 @@ pub fn render(query: Option<&str>) -> String {
         );
         let order = match recent {
             Some(r) => format!(
-                r#"<p class="topic-order">Read lessons 1 → {count} in order · Added {}</p>"#,
+                r#"<p class="topic-order">{count} lessons · Added {}</p>"#,
                 short_date(&library.recent[r].date)
             ),
             None => String::new(),
@@ -364,7 +364,7 @@ pub fn render(query: Option<&str>) -> String {
             r##"#main:has(#shelf-{i}:target,#shelf-{i} :target) .ws-topics a[href="#shelf-{i}"],"##
         ));
         let intro = TOPIC_INTROS.get(i).copied().unwrap_or("");
-        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="read-topic" href="#read-{i}">Read topic</a><a class="show-all" href="#all">All lessons</a></header><p class="topic-intro" lang="th">{intro}</p>{order}{}</section>"##, lessons[i]));
+        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="read-topic" href="#read-{i}">Read all</a><a class="show-all" href="#all">All lessons</a></header><p class="topic-intro" lang="th">{intro}</p>{order}{}</section>"##, lessons[i]));
     }
     let mut directory = String::new();
     let paths: &[(&str, &[usize])] = &[
@@ -396,7 +396,7 @@ pub fn render(query: Option<&str>) -> String {
     if !needle.is_empty() {
         groups = groups.replace("href=\"#", "href=\"workspace.html#");
     }
-    groups.push_str(r#"<p class="no-results" id="no-results" hidden>No lessons match this search or filter. Try fewer words, or choose All.</p>"#);
+    groups.push_str(r#"<p class="no-results" id="no-results" hidden>No matching lessons. Try a shorter search or clear the filters.</p>"#);
 
     groups.push_str(r#"<div class="ws-pager" id="ws-pager" role="navigation" aria-label="Lesson pages" hidden></div>"#);
     if total == 0 {
@@ -435,12 +435,12 @@ pub fn render(query: Option<&str>) -> String {
     <div role="navigation" class="ws-topics learning-paths" aria-label="Browse lessons">
       <div class="catalog-bar"><details class="topic-picker"><summary>Browse by topic</summary><div class="path-list">{directory}</div></details><a class="ws-all" href="workspace.html">All {total} lessons</a></div>
     </div>
-    <details class="search-options"><summary>Filters and sort</summary>{filters}</details>
+    <details class="search-options"><summary>Filter and sort</summary>{filters}</details>
     {recent}
   </header>
   <div class="results ws-center" id="all"><a id="ws-read-match" hidden></a>{groups}</div>
   <aside class="ws-block ws-right" aria-label="Topics and lessons on this page"><button type="button" class="ws-resizer" data-side="right" aria-label="Resize or collapse the side panel" title="Drag to resize · click to collapse or expand"><span aria-hidden="true"></span></button><div class="ws-scroll">
-    <section class="ws-onpage" id="ws-onpage" aria-labelledby="onpage-heading" hidden><h2 id="onpage-heading">On this page</h2><ol></ol></section>
+    <section class="ws-onpage" id="ws-onpage" aria-labelledby="onpage-heading" hidden><h2 id="onpage-heading">Lessons on this page</h2><ol></ol></section>
   </div></aside>
 </main>
 "##

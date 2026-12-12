@@ -16,17 +16,17 @@ const CASES: &[Case] = &[
         image: "assets/project-previews/scb-report-flow.svg?v=dark-artwork",
         alt: "Illustrated report delivery flow with separate ZIP, no-data and failure paths.",
         label: "SCB",
-        title: "Monthly AML report delivery",
-        text: "I automated monthly anti-money laundering (AML) reports with Spring Boot and Azure Blob Storage. The team receives a ZIP file when reports are available, a notice when there is no data, or an alert if delivery fails.",
-        link: ("index.html#experience-scb", "SCB experience"),
+        title: "Automating monthly AML reports",
+        text: "I built a Spring Boot service that retrieves anti-money laundering (AML) reports from Azure Blob Storage and emails them as a ZIP file. It sends different notices for months with no data and for failed deliveries.",
+        link: ("index.html#experience-scb", "My work at SCB"),
     },
     Case {
         image: "assets/project-previews/handover-flow.svg?v=dark-artwork",
         alt: "Order handover workflow: check owner, check status, then save the order and queue together.",
         label: "InblackM · Part-time",
-        title: "Handing over an order",
-        text: "I added an ownership check before each handover. The order and its queue entry update in one transaction, and a retry won’t repeat a completed transfer.",
-        link: ("index.html#experience-inblackm", "InblackM experience"),
+        title: "Transferring order ownership",
+        text: "I added a check so only the current owner can transfer an order. The system updates the order and its queue entry in one transaction and prevents duplicate transfers on retry.",
+        link: ("index.html#experience-inblackm", "My work at InblackM"),
     },
     Case {
         image: "assets/project-previews/assistant-flow.svg?v=dark-artwork",
@@ -34,7 +34,7 @@ const CASES: &[Case] = &[
         label: "InblackM · AI integration",
         title: "Checking order references in AI responses",
         text: "I built a read-only assistant with the OpenAI Responses API. The server checks each order reference against the search results. Staff can still open the original records if a check fails.",
-        link: ("index.html#experience-inblackm", "InblackM experience"),
+        link: ("index.html#experience-inblackm", "My work at InblackM"),
     },
 ];
 

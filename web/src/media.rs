@@ -47,9 +47,9 @@ pub fn slides(short: bool) -> String {
     let full_count = FULL.len();
     let full_active = if short { "" } else { "aria-current=page" };
     format!(
-        r##"<main class="wrap native-deck" id="main"><div role="navigation" class="tools" aria-label="Slide decks">
-<h1>Slides</h1><a {short_active} href="presentation-short.html">Short · 7</a>
-<a {full_active} href="presentation.html">Full · {full_count}</a><a href="#overview">All slides</a>
+        r##"<main class="wrap native-deck" id="main"><div role="navigation" class="tools" aria-label="Presentation options">
+<h1>Slides</h1><a {short_active} href="presentation-short.html">7 slides</a>
+<a {full_active} href="presentation.html">{full_count} slides</a><a href="#overview">Overview</a>
 <a download href="assets/Wariddon_Rattanamalee_Presentation{pdf}.pdf{pdf_revision}"><span class="wide-only">Download </span>PDF</a>{powerpoint}
 <label><input type="checkbox" id="present" aria-label="Presentation mode"><span class="present-start">Present</span><span class="present-end">Exit presentation</span></label></div>
 <div class="sheets">{sections}</div><section id="overview"><h2>All slides</h2><div class="previews">{overview}</div></section></main>"##
@@ -104,8 +104,8 @@ pub fn film(slug: &str) -> String {
         let active = if path == slug {
             start = time;
             let (heading, company, description) = match (short, c.key) {
-                (true, "overview") => ("My current work", "Bangkok, Thailand", "I develop banking APIs at SCB and lead a team building pricing and payment tools at InblackM."),
-                (true, "ai") => ("A read-only order assistant", "InblackM", "I built an assistant that checks order references against the original records."),
+                (true, "overview") => ("My work at SCB and InblackM", "Bangkok, Thailand", "I develop banking APIs at SCB. At InblackM, I lead a team building tools for pricing, orders and payments."),
+                (true, "ai") => ("A read-only order assistant", "InblackM", "I built an AI assistant that checks order references against the original records. It can read orders but cannot modify them."),
                 (true, "closing") => ("Thank you for your time", "Wariddon Rattanamalee", "I welcome questions about my work in banking and digital commerce."),
                 _ => (c.heading, c.company, c.description),
             };
@@ -151,13 +151,13 @@ pub fn film(slug: &str) -> String {
     let short_active = if short { "aria-current=page" } else { "" };
     let full_active = if short { "" } else { "aria-current=page" };
     format!(
-        r#"<main id="main" class="wrap native-film"><div role="navigation" class="tools" aria-label="Video length"><h1>Career video</h1>
-<a {short_active} href="video-short.html">Highlights · 0:45</a><a {full_active} href="video.html">Full · 2:21</a></div>
-<div class="film-layout"><div>{video}<details><summary>English transcript</summary>{text}</details>
+        r#"<main id="main" class="wrap native-film"><div role="navigation" class="tools" aria-label="Choose a video"><h1>Video introduction</h1>
+<a {short_active} href="video-short.html">Highlights · 0:45</a><a {full_active} href="video.html">Full video · 2:21</a></div>
+<div class="film-layout"><div>{video}<details><summary>Read the English transcript</summary>{text}</details>
 <div role="navigation" class="tools" aria-label="Downloads"><a download href="assets/video/{stem}.mp4?v=20261212-script">Download MP4</a>
-<a download href="assets/video/{stem}.srt?v=20261212-script">Subtitles</a><a href="assets/video/{transcript}.txt?v=20261212-script">Transcript</a></div>
-<p>Synthetic English narration · <a href="https://github.com/Wariddon/Wariddon.github.io/blob/main/assets/video/VOICE-CREDITS.md">Credits</a></p></div>
-<aside><h2>Chapters</h2><div role="navigation" class="chapter-links">{list}</div>{related}<p class="film-more"><a href="interview.html">Interview mode →</a></p></aside></div></main>"#
+<a download href="assets/video/{stem}.srt?v=20261212-script">Captions (SRT)</a><a href="assets/video/{transcript}.txt?v=20261212-script">Transcript (TXT)</a></div>
+<p>AI-generated English narration · <a href="https://github.com/Wariddon/Wariddon.github.io/blob/main/assets/video/VOICE-CREDITS.md">Voice credits</a></p></div>
+<aside><h2>Chapters</h2><div role="navigation" class="chapter-links">{list}</div>{related}<p class="film-more"><a href="interview.html">Interview overview →</a></p></aside></div></main>"#
     )
 }
 
@@ -166,10 +166,10 @@ pub fn interview() -> String {
     let cases = crate::pages::interview::cases();
     format!(
         r##"<main id="main" class="wrap native-interview">
-<div role="navigation" class="tools"><h1>Interview</h1><a href="#film">Career video</a><a href="presentation-short.html">Slides</a>
+<div role="navigation" class="tools"><h1>Interview overview</h1><a href="#film">Introduction</a><a href="presentation-short.html">Slides</a>
 <a href="#work">Project examples</a><a href="resume.html">Resume</a></div>
 <section id="film">{video}</section>
-<div role="navigation" class="tools" id="slides"><a href="presentation-short.html">Open the 7 slides →</a></div>
+<div role="navigation" class="tools" id="slides"><a href="presentation-short.html">View the 7-slide presentation →</a></div>
 <section id="work"><h2>Project examples</h2>{cases}</section>
 <div role="navigation" class="tools" id="resume"><a href="resume.html">English resume</a><a href="resume-th.html" lang="th" hreflang="th">เรซูเม่ภาษาไทย</a><a href="index.html#contact">Contact</a></div></main>"##
     )
@@ -181,11 +181,11 @@ pub fn subtitle(slug: &str) -> Option<String> {
         return Some("Slides · Short deck".into());
     }
     if slug == "video-short" {
-        return Some("Career video · Highlights".into());
+        return Some("Video introduction · Highlights".into());
     }
     let (label, key) = match slug.strip_prefix("video-short-") {
-        Some(key) => ("Career video highlights", key),
-        None => ("Career video", slug.strip_prefix("video-")?),
+        Some(key) => ("Video highlights", key),
+        None => ("Video introduction", slug.strip_prefix("video-")?),
     };
     let chapter = CHAPTERS.iter().find(|c| c.key == key)?;
     Some(format!("{label} · {}", chapter_title(slug.starts_with("video-short-"), chapter)))

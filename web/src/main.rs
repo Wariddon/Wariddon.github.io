@@ -36,15 +36,15 @@ fn Header(active: String, slug: String, light: bool) -> impl IntoView {
         <nav class="site-links" aria-label="Main navigation">{links}</nav>
         <div class="profiles"><a href="https://github.com/Wariddon">"GitHub ↗"</a><a href="https://www.linkedin.com/in/rtnmlwrd/">"LinkedIn ↗"</a></div>
         <div class="rail-actions">
-            <a class="appearance-toggle" href=filename(&slug,!light) aria-label=theme title=theme><span aria-hidden="true">"◐"</span><span>{theme}</span></a>
+            <a class="appearance-toggle" href=filename(&slug,!light) aria-label=format!("Switch to {}", theme.to_lowercase()) title=theme><span aria-hidden="true">"◐"</span><span>{theme}</span></a>
             // Desktop sidebar collapse: a checkbox styled by CSS (works without
             // JavaScript); the Rust client (web/client) remembers it and the width.
-            <input type="checkbox" id="rail-toggle" class="rail-toggle-input" aria-label="Collapse menu"/>
+            <input type="checkbox" id="rail-toggle" class="rail-toggle-input" aria-label="Compact navigation"/>
             <label class="rail-toggle" for="rail-toggle" title="Collapse or expand the menu">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg>
             </label>
         </div>
-        <button type="button" class="rail-resizer" aria-label="Resize menu" title="Drag to resize the menu"></button>
+        <button type="button" class="rail-resizer" aria-label="Resize menu" title="Drag to adjust the menu width"></button>
     </header>}
 }
 
@@ -188,7 +188,7 @@ fn outputs() -> Vec<(String, String)> {
 <html lang="en"><head><meta charset="utf-8"><title>Slides | Wariddon Rattanamalee</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="https://wariddon.github.io/presentation.html">
 <meta http-equiv="refresh" content="0; url=presentation.html"></head>
-<body><p><a href="presentation.html">Open the slides</a></p></body></html>
+<body><p><a href="presentation.html">View the English slides</a></p></body></html>
 "#,
         ),
     ));

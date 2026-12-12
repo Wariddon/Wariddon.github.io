@@ -235,9 +235,9 @@ impl Catalog {
             n.set_hidden(!matched.is_empty());
             if matched.is_empty() {
                 n.set_text_content(Some(if self.full.checked() {
-                    "Try fewer words or clear the filters."
+                    "Try a shorter search or clear the filters."
                 } else {
-                    "Try fewer words or select “Include text & code” to search inside lessons."
+                    "Try a shorter search or turn on “Search lesson text and code”."
                 }));
             }
         }
@@ -258,7 +258,7 @@ impl Catalog {
                 let _ = link.set_attribute("href", &format!("#{}", lesson.topic.replacen("shelf-", "read-", 1)));
                 let title = lesson.el.query_selector("summary small").ok().flatten()
                     .and_then(|node| node.text_content()).unwrap_or_default();
-                link.set_text_content(Some(&format!("Read topic · {title} →")));
+                link.set_text_content(Some(&format!("Read all · {title} →")));
             }
         }
         // Avoid forcing layout during input. The scroll handler tracks later movement.
@@ -294,8 +294,14 @@ impl Catalog {
                 scope.push(name.text_content().unwrap_or_default());
             }
         }
-        for value in [&v.area, &v.tech] {
-            if !value.is_empty() { scope.push(value.clone()); }
+        for (attr, value) in [("data-area", &v.area), ("data-tech", &v.tech)] {
+            if value.is_empty() { continue; }
+            if let Some(label) = self.filters.iter()
+                .find(|button| button.get_attribute(attr).as_deref() == Some(value.as_str()))
+                .and_then(|button| button.get_attribute("data-label"))
+            {
+                scope.push(label);
+            }
         }
         if let Some(reset) = by_id("ws-reset") { set_hidden(&reset, scope.is_empty()); }
         if q.is_empty() && scope.is_empty() {

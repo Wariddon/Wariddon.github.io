@@ -72,10 +72,10 @@ pub fn film_slug(short: bool) -> &'static str {
 
 fn player(stem: &str, start: f64) -> String {
     format!(
-        r#"<div class="native-player"><video id="experience-video" controls playsinline preload="metadata" poster="assets/video/poster.jpg?v=20261212-motion">
-<source type="video/mp4" src="assets/video/{stem}.mp4?v=20261212-motion#t={start}">
-<source type="video/webm" src="assets/video/{stem}.webm?v=20261212-motion#t={start}">
-<track kind="captions" srclang="en" label="English" src="assets/video/{stem}.vtt?v=20261212-motion" default>
+        r#"<div class="native-player"><video id="experience-video" controls playsinline preload="metadata" poster="assets/video/poster.jpg?v=20261212-review">
+<source type="video/mp4" src="assets/video/{stem}.mp4?v=20261212-review#t={start}">
+<source type="video/webm" src="assets/video/{stem}.webm?v=20261212-review#t={start}">
+<track kind="captions" srclang="en" label="English" src="assets/video/{stem}.vtt?v=20261212-review" default>
 </video></div>"#
     )
 }
@@ -135,8 +135,8 @@ pub fn film(slug: &str) -> String {
         r#"<main id="main" class="wrap native-film"><div role="navigation" class="tools" aria-label="Video length"><h1>Career video</h1>
 <a {short_active} href="video-short.html">Highlights · 0:45</a><a {full_active} href="video.html">Full · 2:21</a></div>
 <div class="film-layout"><div>{video}<details><summary>English transcript</summary>{text}</details>
-<div role="navigation" class="tools" aria-label="Downloads"><a download href="assets/video/{stem}.mp4?v=20261212-motion">Download MP4</a>
-<a download href="assets/video/{stem}.srt?v=20261212-motion">Subtitles</a><a href="assets/video/{transcript}.txt?v=20261212-motion">Transcript</a></div>
+<div role="navigation" class="tools" aria-label="Downloads"><a download href="assets/video/{stem}.mp4?v=20261212-review">Download MP4</a>
+<a download href="assets/video/{stem}.srt?v=20261212-review">Subtitles</a><a href="assets/video/{transcript}.txt?v=20261212-review">Transcript</a></div>
 <p>Synthetic English narration · <a href="https://github.com/Wariddon/Wariddon.github.io/blob/main/assets/video/VOICE-CREDITS.md">Credits</a></p></div>
 <aside><h2>Chapters</h2><div role="navigation" class="chapter-links">{list}</div>{related}<p class="film-more"><a href="interview.html">Interview mode →</a></p></aside></div></main>"#
     )

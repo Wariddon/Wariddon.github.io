@@ -24,22 +24,22 @@ I also work on technical SEO
 for our multilingual storefront.
 
 6
-00:00:27,393 --> 00:00:30,383
+00:00:27,393 --> 00:00:30,180
 Before transferring
 an order, we check its owner
 
 7
-00:00:30,383 --> 00:00:33,248
+00:00:30,180 --> 00:00:33,248
 and update the queue
 in the same transaction.
 
 8
-00:00:33,808 --> 00:00:37,412
+00:00:33,808 --> 00:00:37,320
 I also built an AI assistant
 that checks its answers
 
 9
-00:00:37,412 --> 00:00:39,906
+00:00:37,320 --> 00:00:39,906
 against the original order records.
 
 10

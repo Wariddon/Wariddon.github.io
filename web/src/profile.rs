@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I started in insurance in 2018 and moved to telecom in 2022. From 2023 to 2024, I worked on access requests and digital signatures in financial services.",
-        th: "ผมเริ่มพัฒนาระบบประกันภัยในปี 2018 และย้ายไปทำงานด้านโทรคมนาคมในปี 2022 ช่วงปี 2023–2024 ผมพัฒนาระบบขอสิทธิ์เข้าใช้งานและร่วมทำระบบลายมือชื่อดิจิทัลในธุรกิจการเงิน",
+        en: "I have developed software since 2018, starting with insurance applications and later building Java services for telecom. In financial services, I developed tools for access requests and contributed to a digital signature system.",
+        th: "ผมเริ่มพัฒนาซอฟต์แวร์ในปี 2018 จากระบบประกันภัย ก่อนพัฒนาบริการด้วย Java ในธุรกิจโทรคมนาคม ต่อมาผมพัฒนาระบบขอสิทธิ์เข้าใช้งานและร่วมพัฒนาระบบลายมือชื่อดิจิทัลในธุรกิจการเงิน",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -193,7 +193,7 @@ pub const JOBS: &[Job] = &[
         end: None,
         role: "Senior Tech Development Consultant",
         part_time: true,
-        summary: "I coordinate work on order and payment tools, maintain Linux servers and help improve the online store’s visibility in search results.",
+        summary: "I coordinate work on order and payment tools and maintain Linux servers. I also work on technical SEO and use Playwright to test staff tools.",
         bullets: BULLETS_1,
         card: Some(Card {
             logo: "assets/inblackm.png",
@@ -490,12 +490,20 @@ const BULLETS_1: &[T] = &[
         th: "ร่วมพัฒนาระบบให้พนักงานใช้บัญชีเดียวเข้าได้หลายระบบ (SSO) และตรวจสอบการเข้าและออกจากแต่ละระบบ",
     },
     T {
-        en: "Worked with the team to keep pages marked noindex out of the multilingual store’s sitemap.",
-        th: "ร่วมปรับ sitemap ของร้านค้าหลายภาษาให้ตัดหน้าที่ระบุ noindex ออก",
+        en: "Updated product page titles and headings for each language.",
+        th: "ปรับชื่อและหัวข้อหน้าสินค้าให้ตรงกับภาษาในแต่ละหน้าของร้าน",
     },
     T {
-        en: "Revised product page titles and headings in each language.",
-        th: "ปรับชื่อหน้าและหัวข้อของหน้าสินค้าในแต่ละภาษา",
+        en: "Checked that each language’s sitemap lists eligible product pages and excludes pages marked noindex.",
+        th: "ตรวจว่า sitemap ของแต่ละภาษามีหน้าสินค้าที่ต้องการให้แสดงในผลค้นหา และไม่รวมหน้าที่ระบุ noindex",
+    },
+    T {
+        en: "Used Playwright with mock orders to check that staff could claim an order and return it to the queue.",
+        th: "ใช้ Playwright ทดสอบการรับงานและคืนงานเข้าคิวด้วยคำสั่งซื้อจำลอง",
+    },
+    T {
+        en: "Checked mobile and desktop layouts for clipped text, horizontal scrolling and buttons that were too small to tap.",
+        th: "ตรวจหน้าจอมือถือและเดสก์ท็อปเพื่อหาข้อความที่ถูกตัด เนื้อหาที่ล้นจอ และปุ่มที่เล็กเกินไป",
     },
     T {
         en: "Helped build a read-only order assistant using the OpenAI Responses API.",

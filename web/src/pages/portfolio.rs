@@ -68,7 +68,8 @@ fn experience() -> impl IntoView {
                         <p>{job.summary}</p>
                         {(job.key == "experience-inblackm").then(|| view! {
                             <div class="work-detail">
-                                <p><strong>"Technical SEO"</strong>"I worked on sitemap rules for product and review pages and revised titles and headings for the multilingual storefront."</p>
+                                <p><strong>"Technical SEO"</strong>"I updated product page titles across languages and checked that each sitemap excluded pages marked noindex."</p>
+                                <p><strong>"Playwright"</strong>"I used mock orders to test how staff claim and return work to the queue. I also checked for clipped text and horizontal scrolling on mobile and desktop layouts."</p>
                                 <p><strong>"Order review"</strong>"I worked on ownership checks for order transfers and on a read-only assistant that helps staff look up order records."</p>
                             </div>
                         })}

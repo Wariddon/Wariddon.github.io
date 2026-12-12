@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=962a5d5acee6",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=6fc83eec6659",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=7d844dde349b",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=2774f9f709bd",
     }
 }
 
@@ -99,9 +99,10 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
             (if th { "คำสั่งซื้อและการชำระเงิน" } else { "Orders and payments" }, &job.bullets[..3]),
             (if th { "การเข้าสู่ระบบของพนักงาน" } else { "Staff single sign-on" }, &job.bullets[3..4]),
             ("Technical SEO", &job.bullets[4..6]),
-            (if th { "AI ช่วยตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[6..8]),
-            (if th { "ระบบ ERP และระบบสมาชิก" } else { "ERP and member services" }, &job.bullets[8..10]),
-            (if th { "ฐานข้อมูล เซิร์ฟเวอร์ และความปลอดภัย" } else { "Databases and server security" }, &job.bullets[10..]),
+            (if th { "การทดสอบด้วย Playwright" } else { "Browser testing with Playwright" }, &job.bullets[6..8]),
+            (if th { "AI ช่วยตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[8..10]),
+            (if th { "ระบบ ERP และระบบสมาชิก" } else { "ERP and member services" }, &job.bullets[10..12]),
+            (if th { "ฐานข้อมูล เซิร์ฟเวอร์ และความปลอดภัย" } else { "Databases and server security" }, &job.bullets[12..]),
         ]
     } else if job.key == "experience-scb" {
         &[
@@ -120,7 +121,9 @@ fn job(job: &'static Job, lang: Lang) -> impl IntoView {
             ("experience-scb", 2) => Some("case-reports"),
             ("experience-inblackm", 0) => Some("case-orders"),
             ("experience-inblackm", 1) => Some("case-sso"),
-            ("experience-inblackm", 3) => Some("case-assistant"),
+            ("experience-inblackm", 2) => Some("case-seo"),
+            ("experience-inblackm", 3) => Some("case-playwright"),
+            ("experience-inblackm", 4) => Some("case-assistant"),
             _ => None,
         };
         let heading = (!title.is_empty()).then(|| view! { <h4 id=anchor>{title.to_owned()}</h4> });
@@ -147,8 +150,8 @@ fn jobs(current: bool, lang: Lang) -> impl IntoView {
 }
 
 fn header(lang: Lang) -> impl IntoView {
-    let banking = T { en: "I develop banking APIs with Java and Spring Boot. I also help test the SCB Connect migration and develop the service that sends monthly anti-money laundering reports.", th: "ผมพัฒนา API สำหรับงานธนาคารด้วย Java และ Spring Boot ร่วมทดสอบการย้ายระบบ SCB Connect และพัฒนาส่วนส่งรายงานป้องกันการฟอกเงินประจำเดือน" };
-    let consulting = T { en: "In my part-time consulting role, I coordinate work on order and payment systems and maintain Linux servers.", th: "ในงานที่ปรึกษาพาร์ตไทม์ ผมประสานงานกับทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน และดูแลเซิร์ฟเวอร์ Linux" };
+    let banking = T { en: "I develop banking APIs with Java and Spring Boot, test migrations to Kubernetes and investigate startup failures. I also helped build a service that emails monthly anti-money laundering reports.", th: "ผมพัฒนา API ธนาคารด้วย Java และ Spring Boot ร่วมทดสอบการย้ายระบบบน Kubernetes และหาสาเหตุเมื่อบริการเริ่มทำงานไม่ได้ รวมถึงร่วมพัฒนาระบบส่งรายงานป้องกันการฟอกเงินประจำเดือนทางอีเมล" };
+    let consulting = T { en: "I coordinate development of order and payment tools, build staff interfaces with React and Next.js and maintain Linux servers. I also work on technical SEO and test staff workflows with Playwright.", th: "ผมประสานงานกับทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน พัฒนาหน้าจอด้วย React และ Next.js ดูแลเซิร์ฟเวอร์ Linux ปรับ Technical SEO และใช้ Playwright ทดสอบขั้นตอนการทำงานของพนักงาน" };
     let current_period = |key: &str| {
         JOBS.iter().find(|job| job.key == key).expect("current role").period(lang)
     };
@@ -167,14 +170,6 @@ fn header(lang: Lang) -> impl IntoView {
                 <h1>{PERSON.name}</h1>
                 <p>{PERSON.location.get(lang)}</p>
             </div>
-            <div class="summary">
-                <div><strong><a href="#earlier">{if lang == Lang::Th { "2018–2024 · ประกันภัย โทรคมนาคม และการเงิน" } else { "2018–2024 · Insurance, telecom and finance" }}</a></strong>
-                    <p>{PERSON.summary.get(lang)}</p></div>
-                <div><strong><a href="#case-scb">{current_period("experience-scb")}{if lang == Lang::Th { " · ระบบธนาคาร" } else { " · Banking systems" }}</a></strong>
-                    <p>{banking.get(lang)}</p></div>
-                <div><strong><a href="#case-inblackm">{current_period("experience-inblackm")}{if lang == Lang::Th { " · ที่ปรึกษาอีคอมเมิร์ซ (พาร์ตไทม์)" } else { " · E-commerce consulting (part-time)" }}</a></strong>
-                    <p>{consulting.get(lang)}</p></div>
-            </div>
             <div class="contacts">
                 <div class="cv-actions">
                     {other}
@@ -187,6 +182,14 @@ fn header(lang: Lang) -> impl IntoView {
                     <a href=PERSON.github>"GitHub"</a>
                     <a href=PERSON.linkedin>"LinkedIn"</a>
                 </div>
+            </div>
+            <div class="summary">
+                <div><strong><a href="#earlier">{if lang == Lang::Th { "2018–2024 · ประกันภัย โทรคมนาคม และการเงิน" } else { "2018–2024 · Insurance, telecom and finance" }}</a></strong>
+                    <p>{PERSON.summary.get(lang)}</p></div>
+                <div><strong><a href="#case-scb">{current_period("experience-scb")}{if lang == Lang::Th { " · ระบบธนาคาร" } else { " · Banking systems" }}</a></strong>
+                    <p>{banking.get(lang)}</p></div>
+                <div><strong><a href="#case-inblackm">{current_period("experience-inblackm")}{if lang == Lang::Th { " · ที่ปรึกษาอีคอมเมิร์ซ (พาร์ตไทม์)" } else { " · E-commerce consulting (part-time)" }}</a></strong>
+                    <p>{consulting.get(lang)}</p></div>
             </div>
         </header>
     }

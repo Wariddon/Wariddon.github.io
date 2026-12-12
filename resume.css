@@ -29,3 +29,30 @@ html[lang=th] .cv :is(p,li,dd){line-height:1.8}
   .cv #education h2 { grid-column:1/-1; }
   .cv #education article + article { margin-top:0; }
 }
+
+@media screen {
+  #resume-main .intro { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; border-top:3px solid var(--teal); padding-inline:0; }
+  #resume-main .cv-identity h1 { font:700 clamp(1.8rem,3.2vw,2.8rem)/1.14 Cambria, Georgia, serif; letter-spacing:-.025em; margin:4px 0; }
+  #resume-main .intro .contacts { grid-column:auto; margin:0; padding:0; border:0; }
+  #resume-main .summary { grid-column:1/-1; grid-row:auto; max-width:none; margin:0; display:grid; gap:16px; border-inline-start:0; border-top:1px solid var(--line); padding:16px 0 0; }
+  #resume-main .summary > div { margin:0; min-width:0; }
+  #resume-main .summary p { margin:.45em 0 0; line-height:1.62; }
+  #resume-main .summary a { text-decoration:none; text-wrap:pretty; }
+  #resume-main .summary a:is(:hover,:focus-visible) { text-decoration:underline; }
+  #resume-main .employment h4 { margin:1.1rem 0 .25rem; color:var(--teal); font-size:1rem; line-height:1.5; }
+  #resume-main .employment ul { margin-top:.3rem; }
+  #resume-main .employment li { margin-block:.3rem; }
+  #resume-main .employment header span, #resume-main #education span { font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted); }
+  #resume-main #education article { padding-inline:0; border:0; border-radius:0; background:none; }
+  #resume-main #education header { display:flex; flex-wrap:wrap; gap:2px 12px; }
+  #resume-main #education article p { color:var(--muted); }
+  #resume-main .cv-content h2 { font-size:clamp(1.3rem,1.8vw,1.7rem); letter-spacing:normal; margin-bottom:.4em; }
+}
+@media screen and (min-width:900px) {
+  #resume-main .intro { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:20px; }
+  #resume-main .contacts, #resume-main .contacts > div { justify-content:end; }
+  #resume-main .summary { grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(22px,3vw,52px); row-gap:0; }
+  @supports (grid-template-rows:subgrid) {
+    #resume-main .summary > div { display:grid; grid-row:span 2; grid-template-rows:subgrid; }
+  }
+}

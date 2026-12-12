@@ -1,7 +1,11 @@
-I build banking APIs and tools that help staff review orders and track payments.
+I’m a software engineer based in Bangkok, working in banking and digital commerce.
 
-At SCB, I work as a full-stack developer. I build APIs with Java and Spring Boot and helped migrate SCB Connect.
+At Siam Commercial Bank, I develop banking APIs with Java and Spring Boot. I also worked on the SCB Connect migration.
 
-At InblackM, I build pricing and order management tools. Before a handover, the system checks who owns the order and updates the order and queue together.
+At InblackM, I lead a team building tools for pricing, orders and payments. I also work on technical SEO for our multilingual storefront.
 
-I use Claude and Codex to investigate issues and draft tests. I review the code and run the tests myself. Thank you for your time.
+Before transferring an order, we check its owner and update the queue in the same transaction.
+
+I also built an AI assistant that checks its answers against the original order records.
+
+Thank you for your time. I look forward to our conversation.

@@ -91,7 +91,7 @@ pub fn page(base: &str) -> Meta {
             share: Some(Share {
                 title: "Career video | Wariddon Rattanamalee",
                 description: "An English introduction to my software engineering work. Watch the 45-second highlights or the full 2:21 video.",
-                image: Some("https://wariddon.github.io/assets/video/poster.jpg?v=20261202-api"),
+                image: Some("https://wariddon.github.io/assets/video/poster.jpg?v=20261212-motion"),
                 image_alt: ALT,
             }),
             styles: &["styles.css?v=forest", "video.css?v=compact-captions", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],

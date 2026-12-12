@@ -1,118 +1,173 @@
 1
-00:00:00,135 --> 00:00:08,862
-I develop banking APIs and build tools that help
-staff review orders, check payments and resolve
-problems with transactions.
+00:00:00,450 --> 00:00:03,276
+I’m a software engineer based in Bangkok.
 
 2
-00:00:09,735 --> 00:00:13,431
-I began my career in insurance in 2018.
+00:00:03,566 --> 00:00:07,562
+Since 2018, I’ve worked
+on systems that handle insurance
 
 3
-00:00:13,751 --> 00:00:18,706
-Since then, I have worked in telecom, access
-management and banking.
+00:00:07,562 --> 00:00:11,130
+policies, banking transactions
+and online orders.
 
 4
-00:00:20,335 --> 00:00:26,593
-At Thai Insurance, I built an API to submit
-policy data to the regulator.
+00:00:11,690 --> 00:00:17,193
+At Thai Insurance, I built a service that
+submitted policy data to the regulator.
 
 5
-00:00:26,913 --> 00:00:29,382
-I handled certificates and encryption.
+00:00:17,483 --> 00:00:20,700
+I was responsible for
+handling digital certificates
 
 6
-00:00:30,135 --> 00:00:36,575
-I also worked on TMB Tablet and built internal
-tools for insurance agents and business
-partners.
+00:00:20,700 --> 00:00:23,538
+and encrypting the data
+before transmission.
 
 7
-00:00:37,402 --> 00:00:44,202
-At CAT Telecom, I developed Java and Spring Boot
-services and tested them against business
-requirements.
+00:00:24,098 --> 00:00:26,791
+At CAT Telecom, I developed Java services
 
 8
-00:00:45,035 --> 00:00:52,717
-At TISCO, I built Python services and Angular
-screens for access requests and worked on
-digital signatures.
+00:00:26,791 --> 00:00:29,878
+and tested them against
+business requirements.
 
 9
-00:00:53,468 --> 00:00:57,091
-At SCB, I work as a full-stack developer.
+00:00:30,168 --> 00:00:32,709
+I then joined TISCO, where I built tools
 
 10
-00:00:57,411 --> 00:01:00,977
-I build banking APIs with Java and Spring Boot.
+00:00:32,709 --> 00:00:36,712
+for managing access requests
+and worked on digital signatures.
 
 11
-00:01:01,735 --> 00:01:08,538
-During the SCB Connect migration, I updated the
-gateway and investigated issues found in
-acceptance testing.
+00:00:37,272 --> 00:00:41,415
+Today, I work as a full-stack
+developer at Siam Commercial Bank.
 
 12
-00:01:09,368 --> 00:01:14,159
-I changed how the gateway renews Redis tokens
-and manages connections.
+00:00:41,705 --> 00:00:45,408
+I design banking APIs
+with Java and Spring Boot.
 
 13
-00:01:14,479 --> 00:01:18,979
-The gateway now reconnects with fresh
-credentials after a token expires.
+00:00:45,408 --> 00:00:48,802
+I also worked on the SCB
+Connect migration.
 
 14
-00:01:19,835 --> 00:01:28,123
-For monthly AML reports, I added separate
-notices for months with no data and alerts for
-failed email delivery.
+00:00:49,362 --> 00:00:54,397
+One problem involved the credentials
+our gateway used to reconnect to Redis.
 
 15
-00:01:28,968 --> 00:01:37,081
-At InblackM, I advise the development team and
-build tools for pricing and order review with
-React and Next.js.
+00:00:54,687 --> 00:00:57,214
+I changed the way it renews its token,
 
 16
-00:01:37,935 --> 00:01:41,826
-Before a handover, we check the order's owner
-and status.
+00:00:57,214 --> 00:01:00,339
+so each new connection
+uses valid credentials.
 
 17
-00:01:42,146 --> 00:01:45,791
-We then update the order and queue in one
-transaction.
+00:01:00,899 --> 00:01:04,787
+I also automated monthly
+reports for the compliance team.
 
 18
-00:01:46,635 --> 00:01:49,950
-I use Claude and Codex to investigate issues.
+00:01:05,077 --> 00:01:08,871
+The system distinguishes a month
+with no data from an email
 
 19
-00:01:50,270 --> 00:01:55,469
-I trace each request from the staff interface to
-the service that processes it.
+00:01:08,871 --> 00:01:12,535
+delivery failure, so the team
+knows when to investigate.
 
 20
-00:01:56,235 --> 00:01:59,342
-I review each code change and run the tests.
+00:01:13,095 --> 00:01:16,237
+Alongside my banking
+role, I lead development
 
 21
-00:01:59,662 --> 00:02:05,820
-I also built an order assistant that checks its
-answers against the original records.
+00:01:16,237 --> 00:01:18,959
+work at InblackM on a part-time basis.
 
 22
-00:02:06,568 --> 00:02:14,290
-I studied computer science at Burapha University
-and earned an MBA in finance and banking.
+00:01:19,249 --> 00:01:23,733
+My team builds tools for pricing,
+order management and payment review.
 
 23
-00:02:15,135 --> 00:02:17,068
-Thank you for your time.
+00:01:24,293 --> 00:01:29,116
+For example, before staff can transfer
+an order, the system checks who owns it.
 
 24
-00:02:17,388 --> 00:02:20,858
-I'd be happy to discuss any of these projects.
+00:01:29,406 --> 00:01:34,569
+I made sure the order and its queue entry
+are updated in a single transaction.
+
+25
+00:01:35,129 --> 00:01:39,761
+I also work on technical SEO
+for our multilingual storefront.
+
+26
+00:01:40,051 --> 00:01:43,215
+I aligned the sitemap
+with the rules that determine
+
+27
+00:01:43,215 --> 00:01:46,255
+which product pages search
+engines should index.
+
+28
+00:01:46,815 --> 00:01:50,427
+I built an AI assistant
+to help staff review orders.
+
+29
+00:01:50,717 --> 00:01:54,140
+It checks each reference
+against the original records.
+
+30
+00:01:54,140 --> 00:01:58,324
+If a check fails, staff can still
+inspect those records directly.
+
+31
+00:01:58,884 --> 00:02:03,664
+I use Claude and Codex to trace
+problems and draft regression tests.
+
+32
+00:02:03,954 --> 00:02:08,097
+I review the changes and run
+the tests before accepting a fix.
+
+33
+00:02:08,657 --> 00:02:11,953
+My background combines
+a degree in computer science
+
+34
+00:02:11,953 --> 00:02:14,989
+with a master's degree
+in finance and banking.
+
+35
+00:02:15,549 --> 00:02:17,818
+Thank you for your time. I’d be pleased
+
+36
+00:02:17,818 --> 00:02:20,670
+to discuss any of these
+projects in more detail.

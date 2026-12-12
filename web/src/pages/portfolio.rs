@@ -329,7 +329,7 @@ fn career_video() -> impl IntoView {
     view! {
             <section class="career-film wrap" aria-labelledby="career-film-title">
                 <a class="career-film-image" href="video.html" aria-label="Watch highlights in English">
-                    <img src="assets/video/poster.jpg?v=20261202-film" width="1280" height="720" alt="Career video introducing banking APIs and tools for reviewing orders." loading="lazy"/>
+                    <img src="assets/video/poster.jpg?v=20261212-motion" width="1280" height="720" alt="Career video introducing banking APIs and tools for reviewing orders." loading="lazy"/>
                     <span class="career-film-play">
                         <Icon name="play" size=18/>
                         "Watch video "

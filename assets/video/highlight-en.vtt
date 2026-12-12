@@ -1,39 +1,50 @@
 WEBVTT
 
 1
-00:00:00.135 --> 00:00:06.607
-I build banking APIs and tools that help staff
-review orders and track payments.
+00:00:00.450 --> 00:00:05.950
+I’m a software engineer based in Bangkok,
+working in banking and digital commerce.
 
 2
-00:00:07.735 --> 00:00:11.529
-At SCB, I work as a full-stack developer.
+00:00:06.510 --> 00:00:12.099
+At Siam Commercial Bank, I develop
+banking APIs with Java and Spring Boot.
 
 3
-00:00:11.849 --> 00:00:17.976
-I build APIs with Java and Spring Boot and
-helped migrate SCB Connect.
+00:00:12.389 --> 00:00:15.959
+I also worked on the SCB
+Connect migration.
 
 4
-00:00:18.735 --> 00:00:23.308
-At InblackM, I build pricing and order
-management tools.
+00:00:16.519 --> 00:00:21.708
+At InblackM, I lead a team building
+tools for pricing, orders and payments.
 
 5
-00:00:23.628 --> 00:00:30.213
-Before a handover, the system checks who owns
-the order and updates the order and queue
-together.
+00:00:21.998 --> 00:00:26.833
+I also work on technical SEO
+for our multilingual storefront.
 
 6
-00:00:31.835 --> 00:00:36.754
-I use Claude and Codex to investigate issues and
-draft tests.
+00:00:27.393 --> 00:00:30.383
+Before transferring
+an order, we check its owner
 
 7
-00:00:37.074 --> 00:00:40.606
-I review the code and run the tests myself.
+00:00:30.383 --> 00:00:33.248
+and update the queue
+in the same transaction.
 
 8
-00:00:40.926 --> 00:00:42.760
-Thank you for your time.
+00:00:33.808 --> 00:00:37.412
+I also built an AI assistant
+that checks its answers
+
+9
+00:00:37.412 --> 00:00:39.906
+against the original order records.
+
+10
+00:00:40.466 --> 00:00:44.170
+Thank you for your time. I look
+forward to our conversation.

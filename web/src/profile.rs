@@ -108,8 +108,8 @@ pub const PERSON: Person = Person {
         th: "กรุงเทพฯ / นนทบุรี",
     },
     summary: T {
-        en: "I’ve worked in software engineering since 2018, across insurance, banking and e-commerce. I design banking APIs with Java and Spring Boot, migrate services to Kubernetes and lead a team building order and payment systems. I also manage Linux servers, improve technical SEO for a multilingual storefront and build AI tools for order review.",
-        th: "ผมเริ่มพัฒนาซอฟต์แวร์ในปี 2018 มีประสบการณ์ทั้งด้านประกันภัย ธนาคาร และอีคอมเมิร์ซ ปัจจุบันผมออกแบบ API สำหรับระบบธนาคารด้วย Java และ Spring Boot ย้ายบริการขึ้น Kubernetes และนำทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน นอกจากนี้ ผมดูแลเซิร์ฟเวอร์ Linux ปรับหน้าร้านหลายภาษาให้เครื่องมือค้นหาจัดทำดัชนีได้ถูกต้อง (Technical SEO) และพัฒนาเครื่องมือ AI ช่วยตรวจสอบคำสั่งซื้อ",
+        en: "I started in insurance, building a Java service to submit policy data to the regulator. I moved into telecom in 2022, then developed access request tools and worked on digital signatures in financial services from 2023 to 2024.",
+        th: "ผมเริ่มงานในปี 2018 โดยพัฒนาระบบส่งข้อมูลกรมธรรม์ให้ คปภ. ด้วย Java ต่อมาในปี 2022 ผมย้ายไปพัฒนาระบบโทรคมนาคม จากนั้นในปี 2023–2024 ผมพัฒนาระบบขอสิทธิ์เข้าใช้งานและร่วมพัฒนาระบบลายมือชื่อดิจิทัลในธุรกิจการเงิน",
     },
     email: "wrd8856@hotmail.com",
     phone: "099-323-2150",
@@ -474,12 +474,16 @@ const BULLETS_0: &[T] = &[
 
 const BULLETS_1: &[T] = &[
     T {
-        en: "Led the development team and built React and Next.js tools for pricing, payments and order review. Staff can see who is responsible for each group of orders.",
+        en: "I lead the team responsible for pricing and payment tools. I built React and Next.js screens that show staff who is responsible for each group of orders.",
         th: "นำทีมพัฒนาและสร้างเครื่องมือกำหนดราคา ตรวจสอบการชำระเงิน และติดตามคำสั่งซื้อด้วย React และ Next.js โดยแสดงผู้รับผิดชอบแต่ละกลุ่มคำสั่งซื้อให้ทีมงานเห็นได้ทันที",
     },
     T {
-        en: "Restricted handovers to current order owners and prevented duplicate transfers on retry. Set unpaid packages to expire individually and retained the original QR payment for staff review.",
-        th: "เพิ่มการตรวจสอบสิทธิ์ก่อนส่งต่อคำสั่งซื้อและป้องกันการส่งต่อซ้ำเมื่อระบบลองใหม่ กำหนดวันหมดอายุแยกตามแพ็กเกจที่ยังไม่ชำระเงิน และเก็บข้อมูลการชำระผ่าน QR เดิมไว้ให้พนักงานตรวจสอบ",
+        en: "Restricted transfers to the current owner. The API updates the order and its queue entry in one transaction and checks for duplicate requests.",
+        th: "จำกัดสิทธิ์การส่งต่อให้เฉพาะผู้รับผิดชอบปัจจุบัน โดยอัปเดตคำสั่งซื้อและคิวงานใน transaction เดียวกันและตรวจสอบคำขอซ้ำ",
+    },
+    T {
+        en: "Set individual expiry dates for unpaid packages and preserved the original QR payment details for staff to review.",
+        th: "กำหนดวันหมดอายุแยกตามแพ็กเกจที่ยังไม่ชำระเงิน และเก็บข้อมูลการชำระผ่าน QR เดิมไว้ให้พนักงานตรวจสอบ",
     },
     T {
         en: "Implemented single sign-on (SSO) for staff across System and Audit. Added regression tests for sign-in, session validation and sign-out.",

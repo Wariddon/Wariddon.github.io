@@ -12,3 +12,11 @@
 /* Thai: Tahoma headings and roomier line height. */
 html[lang=th] .cv :is(h2,h3){line-height:1.45;letter-spacing:normal;font-family:Tahoma,sans-serif}
 html[lang=th] .cv :is(p,li,dd){line-height:1.8}
+
+.cv .intro .summary > div + div { margin-block-start: 1em; }
+.cv .intro .summary > div > p { margin: .2em 0 0; font-size: .96em; line-height: 1.55; }
+.cv .intro .summary strong { font-size: .94em; }
+.cv .intro .summary strong a { text-decoration: underline; text-decoration-thickness: 1px; }
+.cv .employment h4[id] { scroll-margin-top: 6rem; }
+.cv .employment h4:target { text-decoration: underline; text-underline-offset: .22em; }
+.cv .intro .summary strong a { overflow-wrap: normal; word-break: normal; text-wrap: balance; }

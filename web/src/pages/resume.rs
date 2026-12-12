@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=199726a80855",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=ac4f041e25bb",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=b0610d730872",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=6653f123c1bb",
     }
 }
 
@@ -93,24 +93,42 @@ fn rich(pieces: &'static [Piece]) -> impl IntoView {
 fn job(job: &'static Job, lang: Lang) -> impl IntoView {
     // Job titles stay in English; mark them so screen readers switch voice.
     let role_lang = (lang == Lang::Th && !job.part_time).then_some("en");
+    let th = lang == Lang::Th;
     let sections: &[(&str, &[T])] = if job.key == "experience-inblackm" {
-        let th = lang == Lang::Th;
         &[
-            (if th { "การนำทีมและการจัดการคำสั่งซื้อ" } else { "Team and order management" }, &job.bullets[..3]),
-            ("Technical SEO", &job.bullets[3..5]),
-            (if th { "AI ช่วยตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[5..7]),
-            (if th { "ระบบหลังบ้านและโครงสร้างพื้นฐาน" } else { "Backend and infrastructure" }, &job.bullets[7..]),
+            (if th { "การนำทีมและการจัดการคำสั่งซื้อ" } else { "Team leadership and order management" }, &job.bullets[..3]),
+            (if th { "การเข้าสู่ระบบของพนักงาน" } else { "Staff single sign-on" }, &job.bullets[3..4]),
+            ("Technical SEO", &job.bullets[4..6]),
+            (if th { "AI ช่วยตรวจสอบคำสั่งซื้อ" } else { "AI for order review" }, &job.bullets[6..8]),
+            (if th { "ระบบ ERP และระบบสมาชิก" } else { "ERP and member services" }, &job.bullets[8..10]),
+            (if th { "ฐานข้อมูล เซิร์ฟเวอร์ และความปลอดภัย" } else { "Database performance and server security" }, &job.bullets[10..]),
+        ]
+    } else if job.key == "experience-scb" {
+        &[
+            (if th { "การย้ายระบบ SCB Connect และการนำบริการขึ้น Kubernetes" } else { "SCB Connect migration and Kubernetes deployments" }, &job.bullets[..2]),
+            (if th { "การต่ออายุสิทธิ์เชื่อมต่อ Redis" } else { "Redis authentication and reconnection" }, &job.bullets[2..3]),
+            (if th { "ระบบส่งรายงาน AML รายเดือน" } else { "Monthly AML reporting" }, &job.bullets[3..4]),
+            (if th { "การแก้ไขข้อมูลลูกค้าผ่าน API" } else { "Customer data updates" }, &job.bullets[4..5]),
+            (if th { "การสร้างไฟล์ผ่าน Azure Data Factory" } else { "File generation with Azure Data Factory" }, &job.bullets[5..]),
         ]
     } else {
         &[("", job.bullets)]
     };
-    let groups = sections.iter().map(|&(title, items)| {
-        let heading = (!title.is_empty()).then(|| view! { <h4>{title.to_owned()}</h4> });
+    let groups = sections.iter().enumerate().map(|(i, &(title, items))| {
+        let anchor = match (job.key, i) {
+            ("experience-scb", 1) => Some("case-redis"),
+            ("experience-scb", 2) => Some("case-reports"),
+            ("experience-inblackm", 0) => Some("case-orders"),
+            ("experience-inblackm", 1) => Some("case-sso"),
+            ("experience-inblackm", 3) => Some("case-assistant"),
+            _ => None,
+        };
+        let heading = (!title.is_empty()).then(|| view! { <h4 id=anchor>{title.to_owned()}</h4> });
         let bullets = items.iter().map(|b| view! { <li>{b.get(lang)}</li> }).collect_view();
         view! { {heading}<ul>{bullets}</ul> }
     }).collect_view();
     view! {
-        <article class="employment">
+        <article class="employment" id=job.key.replace("experience-", "case-").replace("thai-insurance", "insurance")>
             <header>
                 <h3>{job.company.get(lang)}</h3>
                 <span>{job.period(lang)}</span>
@@ -144,7 +162,14 @@ fn header(lang: Lang) -> impl IntoView {
                 <h1>{PERSON.name}</h1>
                 <p>{PERSON.location.get(lang)}</p>
             </div>
-            <p class="summary">{PERSON.summary.get(lang)}</p>
+            <div class="summary">
+                <div><strong><a href="#earlier">{if lang == Lang::Th { "2018–2024 · จากประกันภัยสู่ระบบการเงิน" } else { "2018–2024 · Insurance, telecom and finance" }}</a></strong>
+                    <p>{PERSON.summary.get(lang)}</p></div>
+                <div><strong><a href="#case-scb">{if lang == Lang::Th { "พ.ค. 2024–ปัจจุบัน · ระบบธนาคาร" } else { "May 2024–present · Banking systems" }}</a></strong>
+                    <p>{if lang == Lang::Th { "ผมพัฒนา API ธนาคารด้วย Java และ Spring Boot ร่วมย้ายบริการขึ้น Kubernetes และพัฒนาระบบส่งรายงานป้องกันการฟอกเงินรายเดือนที่แจ้งทีมเมื่อไม่มีข้อมูลหรือส่งอีเมลไม่สำเร็จ" } else { "I develop banking APIs with Java and Spring Boot and helped migrate services to Kubernetes. I automated monthly anti-money laundering reports so the compliance team knows when a month has no data or a delivery fails." }}</p></div>
+                <div><strong><a href="#case-inblackm">{if lang == Lang::Th { "มิ.ย. 2026–ปัจจุบัน · ที่ปรึกษาอีคอมเมิร์ซ (พาร์ตไทม์)" } else { "June 2026–present · E-commerce consulting (part-time)" }}</a></strong>
+                    <p>{if lang == Lang::Th { "ควบคู่กับงานธนาคาร ผมนำทีมพัฒนาเครื่องมือจัดการคำสั่งซื้อและการชำระเงิน ดูแลเซิร์ฟเวอร์ Linux ปรับการจัดทำดัชนีของหน้าร้านหลายภาษา และพัฒนาผู้ช่วย AI ที่ให้พนักงานตรวจสอบคำตอบกับคำสั่งซื้อต้นฉบับได้" } else { "Alongside my banking role, I lead a team building order and payment tools. I manage Linux servers and improve search indexing for a multilingual storefront. I also built an AI assistant that lets staff verify answers against order records." }}</p></div>
+            </div>
             <div class="contacts">
                 <div class="cv-actions">
                     {other}
@@ -192,8 +217,8 @@ fn sections(lang: Lang) -> impl IntoView {
         .collect_view();
     view! {
         <section id="experience"><h2>{l.current.get(lang)}</h2>{jobs(true, lang)}</section>
-        <section id="projects"><h2>{l.projects.get(lang)}</h2>{projects}</section>
         <section id="earlier"><h2>{l.earlier.get(lang)}</h2>{jobs(false, lang)}</section>
+        <section id="projects"><h2>{l.projects.get(lang)}</h2>{projects}</section>
         <section id="skills"><h2>{l.skills.get(lang)}</h2><dl>{skills}</dl></section>
         <section id="education">
             <h2>{l.education.get(lang)}</h2>
@@ -208,8 +233,8 @@ pub fn render(lang: Lang) -> String {
     let l = &LABELS;
     let nav = [
         ("experience", l.current),
-        ("projects", l.projects),
         ("earlier", l.earlier),
+        ("projects", l.projects),
         ("skills", l.skills),
         ("education", l.education),
     ]

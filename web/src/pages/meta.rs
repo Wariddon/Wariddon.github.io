@@ -66,7 +66,7 @@ pub fn page(base: &str) -> Meta {
         },
         "resume-th" => Meta {
             title: "เรซูเม่ภาษาไทย | Wariddon Rattanamalee",
-            description: "ประสบการณ์ของ Wariddon Rattanamalee ด้านระบบธนาคารและการชำระเงิน การบริหารทีมพัฒนา การปรับปรุงเว็บไซต์ด้าน SEO และการใช้ AI ตรวจสอบคำสั่งซื้อ พร้อมเรซูเม่ภาษาไทยในรูปแบบ PDF",
+            description: "ประสบการณ์ของ Wariddon Rattanamalee ด้านระบบธนาคารและการชำระเงิน การดูแลงานของทีมพัฒนา การปรับปรุงเว็บไซต์ด้าน SEO และการใช้ AI ตรวจสอบคำสั่งซื้อ พร้อมเรซูเม่ภาษาไทยในรูปแบบ PDF",
             path: "resume-th.html",
             share: share("เรซูเม่ภาษาไทยของ Wariddon Rattanamalee", "ประสบการณ์พัฒนาซอฟต์แวร์สำหรับธนาคารและแพลตฟอร์มดิจิทัล"),
             styles: &["styles.css?v=forest", "materials.css?v=forest", "resume.css?v=career2", "reading.css?v=forest", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],
@@ -101,7 +101,7 @@ pub fn page(base: &str) -> Meta {
         },
         "interview" => Meta {
             title: "Interview overview | Wariddon Rattanamalee",
-            description: "Watch my introduction, browse the short presentation and see how I automated compliance reports and built an AI assistant for order review.",
+            description: "Watch my introduction, browse the short presentation and read about my work on AML report delivery and AI-assisted order review.",
             path: "interview.html",
             share: share("Interview · Wariddon Rattanamalee", "Career video, slides, project examples and resume in one place."),
             styles: &["styles.css?v=forest", "interview.css?v=20261105-interview-ready", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors"],

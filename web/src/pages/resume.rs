@@ -75,8 +75,8 @@ const LABELS: Labels = Labels {
 /// The PDF exported from Word for each language (the `v` busts caches).
 fn pdf(lang: Lang) -> &'static str {
     match lang {
-        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=1222799c2595",
-        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=347fb37263ac",
+        Lang::En => "assets/Wariddon_Rattanamalee_Resume.pdf?v=30bcd3c7a79b",
+        Lang::Th => "assets/Wariddon_Rattanamalee_Resume_TH.pdf?v=39854e3802ef",
     }
 }
 
@@ -147,8 +147,8 @@ fn jobs(current: bool, lang: Lang) -> impl IntoView {
 }
 
 fn header(lang: Lang) -> impl IntoView {
-    let banking = T { en: "Since May 2024, I have been responsible for developing banking APIs with Java and Spring Boot. My responsibilities include defining how services process customer data, supporting the migration of SCB Connect through user acceptance testing and release, and investigating deployment issues on Kubernetes. I also automated monthly reporting for the compliance team, with separate notifications for missing data and delivery failures.", th: "ตั้งแต่เดือนพฤษภาคม 2024 ผมรับผิดชอบการพัฒนา API สำหรับบริการธนาคารด้วย Java และ Spring Boot โดยกำหนดหลักเกณฑ์การปรับปรุงข้อมูลลูกค้า ร่วมดำเนินการย้ายระบบ SCB Connect ตั้งแต่ขั้นตอนการทดสอบเพื่อรับมอบระบบจนถึงการเปิดใช้งานจริง และวิเคราะห์ปัญหาการนำบริการขึ้น Kubernetes นอกจากนี้ ผมพัฒนาระบบส่งรายงานรายเดือนให้ฝ่ายกำกับดูแล โดยแยกการแจ้งเตือนกรณีไม่มีข้อมูลออกจากกรณีส่งรายงานไม่สำเร็จ" };
-    let consulting = T { en: "In June 2026, I assumed a part-time consulting role alongside my banking responsibilities. I lead the development team responsible for pricing, order management and payment verification. My work includes designing controls for order transfers, maintaining Linux servers and improving how search engines index a multilingual storefront. I also developed a read-only AI assistant that allows staff to verify each response against the underlying order records.", th: "ตั้งแต่เดือนมิถุนายน 2026 ผมรับหน้าที่ที่ปรึกษาด้านการพัฒนาระบบอีคอมเมิร์ซแบบพาร์ตไทม์ควบคู่กับงานธนาคาร โดยนำทีมพัฒนาระบบกำหนดราคา จัดการคำสั่งซื้อ และตรวจสอบการชำระเงิน ผมรับผิดชอบการออกแบบขั้นตอนควบคุมการส่งต่องาน ดูแลเซิร์ฟเวอร์ Linux และปรับปรุงการจัดทำดัชนีของหน้าร้านหลายภาษา รวมถึงพัฒนาผู้ช่วย AI ที่ให้พนักงานตรวจสอบคำตอบกับข้อมูลคำสั่งซื้อต้นทางได้โดยไม่มีสิทธิ์แก้ไขข้อมูลผ่านผู้ช่วย" };
+    let banking = T { en: "Since May 2024, my primary focus has been backend development for banking services using Java and Spring Boot. I support the SCB Connect migration, help test service changes and work on automated delivery of monthly anti-money laundering reports.", th: "ตั้งแต่เดือนพฤษภาคม 2024 ผมทำงานด้านระบบหลังบ้านสำหรับบริการธนาคารเป็นหลัก โดยใช้ Java และ Spring Boot ร่วมดำเนินการย้ายระบบ SCB Connect ทดสอบการเปลี่ยนแปลงของบริการ และพัฒนาส่วนส่งรายงานด้านการป้องกันการฟอกเงินประจำเดือน" };
+    let consulting = T { en: "Since June 2026, I have also worked part time as a technical consultant in e-commerce. I coordinate development work on order and payment tools, maintain Linux servers and contribute to technical SEO and an AI assistant for reviewing orders.", th: "ตั้งแต่เดือนมิถุนายน 2026 ผมรับงานที่ปรึกษาด้านเทคโนโลยีแบบพาร์ตไทม์ควบคู่กับงานธนาคาร โดยดูแลงานของทีมพัฒนาระบบคำสั่งซื้อและการชำระเงิน ดูแลเซิร์ฟเวอร์ Linux และร่วมปรับปรุงเว็บไซต์ด้าน Technical SEO รวมถึงพัฒนาผู้ช่วย AI สำหรับตรวจสอบคำสั่งซื้อ" };
     let current_period = |key: &str| {
         JOBS.iter().find(|job| job.key == key).expect("current role").period(lang)
     };

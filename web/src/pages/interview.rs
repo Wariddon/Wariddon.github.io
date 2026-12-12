@@ -16,8 +16,8 @@ const CASES: &[Case] = &[
         image: "assets/project-previews/scb-report-flow.svg?v=dark-artwork",
         alt: "The service emails a ZIP file, notifies the team if there is no data or alerts them if delivery fails.",
         label: "SCB",
-        title: "Automating monthly AML reports",
-        text: "I built a Spring Boot service that retrieves anti-money laundering (AML) reports from Azure Blob Storage and emails them as a ZIP file. The compliance team receives a notice when there is no data for the month and a separate alert if delivery fails.",
+        title: "Monthly AML report delivery",
+        text: "Contributed to monthly anti-money laundering (AML) report delivery. The service retrieves files from Azure Blob Storage and sends a ZIP attachment. It distinguishes a month with no data from an email delivery failure.",
         link: ("index.html#experience-scb", "My work at SCB"),
     },
     Case {
@@ -25,7 +25,7 @@ const CASES: &[Case] = &[
         alt: "Order handover workflow: check owner, check status, then save the order and queue together.",
         label: "InblackM · Part-time",
         title: "Transferring order ownership",
-        text: "I restricted order transfers to the current owner. The system updates the order and its queue entry in one transaction. I also added a check to prevent duplicate transfers when a request is retried.",
+        text: "Worked on checks for order ownership and status before a transfer. The order and its queue entry are updated together to keep staff assignments consistent.",
         link: ("index.html#experience-inblackm", "My work at InblackM"),
     },
     Case {
@@ -33,7 +33,7 @@ const CASES: &[Case] = &[
         alt: "Read-only assistant workflow: retrieve records, validate the answer and show the evidence.",
         label: "InblackM · AI integration",
         title: "Checking order references in AI responses",
-        text: "I built a read-only assistant with the OpenAI Responses API. The server checks each order reference against the search results. Staff can still open the original records if a check fails.",
+        text: "Contributed to a read-only order assistant using the OpenAI Responses API. The service checks order references against retrieved records. Staff can review the source records directly.",
         link: ("index.html#experience-inblackm", "My work at InblackM"),
     },
 ];

@@ -100,7 +100,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "Engineering experience",
         company: "Software Engineer · Bangkok",
         heading: "My engineering background",
-        description: "Since 2018, I’ve built software for insurance, banking and commerce. Today I develop banking APIs and lead a team working on order and payment systems.",
+        description: "I have worked in software development since 2018. I develop banking APIs and coordinate work on e-commerce systems in a part-time consulting role.",
         links: &[("index.html#experience", "View work history")],
     },
     Chapter {
@@ -133,7 +133,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "SCB Connect and banking APIs",
         company: "SCB · Software Engineering, Full Stack Developer",
         heading: "Banking APIs and the SCB Connect migration",
-        description: "I design banking APIs with Java and Spring Boot. I supported the SCB Connect migration from acceptance testing through release.",
+        description: "I develop banking APIs with Java and Spring Boot and support testing for the SCB Connect migration.",
         links: &[("index.html#experience-scb", "My work at SCB")],
     },
     Chapter {
@@ -142,7 +142,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "Redis and AML reporting",
         company: "Siam Commercial Bank",
         heading: "Access token renewal and monthly reports",
-        description: "I updated the gateway to use the latest token when reconnecting to Redis. For monthly anti-money laundering reports, I added separate notifications for months with no data and for delivery failures.",
+        description: "I worked on Redis token renewal and on monthly AML report delivery, including separate notifications for missing data and delivery failures.",
         links: &[("index.html#experience-scb", "My work at SCB")],
     },
     Chapter {
@@ -151,7 +151,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "InblackM · Orders and SEO",
         company: "InblackM · Senior Tech Development Consultant (part-time)",
         heading: "Order handovers and technical SEO",
-        description: "I lead a team building pricing and payment tools. I designed the order transfer process to update the order and its queue entry together. I also updated the sitemap for our multilingual storefront to exclude pages marked noindex.",
+        description: "I coordinate development work on pricing and payment tools. My work also includes order transfers and sitemap rules for a multilingual storefront.",
         links: &[("index.html#experience-inblackm", "My work at InblackM")],
     },
     Chapter {
@@ -160,7 +160,7 @@ pub const CHAPTERS: &[Chapter] = &[
         title: "AI and order review",
         company: "InblackM · AI integration",
         heading: "Verifying order references",
-        description: "I built a read-only assistant for order review. The server checks each reference against the original records. I also use Claude and Codex to trace issues and draft regression tests.",
+        description: "I contributed to a read-only assistant for order review. I also use Claude and Codex to investigate defects and draft regression tests.",
         links: &[
             ("index.html#approach", "How I use AI"),
             ("index.html#experience-inblackm", "My work at InblackM"),

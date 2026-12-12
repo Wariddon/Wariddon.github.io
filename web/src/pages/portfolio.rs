@@ -68,8 +68,8 @@ fn experience() -> impl IntoView {
                         <p>{job.summary}</p>
                         {(job.key == "experience-inblackm").then(|| view! {
                             <div class="work-detail">
-                                <p><strong>"Technical SEO"</strong>"I updated the sitemap to exclude product and review pages marked noindex. I also revised titles and headings in each language."</p>
-                                <p><strong>"Order review"</strong>"I added checks to prevent duplicate order transfers. I also built an AI assistant that lets staff verify each answer against the original orders."</p>
+                                <p><strong>"Technical SEO"</strong>"I worked on sitemap rules for product and review pages and revised titles and headings for the multilingual storefront."</p>
+                                <p><strong>"Order review"</strong>"I worked on ownership checks for order transfers and on a read-only assistant that helps staff look up order records."</p>
                             </div>
                         })}
                     </div>
@@ -123,7 +123,7 @@ fn hero() -> impl IntoView {
                         <br/>
                         <span>"Rattanamalee"</span>
                     </h1>
-                    <p class="intro">"I build banking APIs with Java and Spring Boot. I also lead a team developing order and payment systems. My recent work includes technical SEO for a multilingual storefront and an AI assistant for order review."</p>
+                    <p class="intro">"I develop banking APIs with Java and Spring Boot. In a part-time consulting role, I coordinate development work on e-commerce systems, including order management and payment verification."</p>
                     <div class="hero-actions">
                         <a class="button primary" href="resume.html">
                             "View resume "
@@ -213,12 +213,12 @@ fn approach() -> impl IntoView {
                     <div>
                         <span class="small-label company-label">"SCB"</span>
                         <h3>"Renewing Redis credentials"</h3>
-                        <p>"I traced how the gateway renews its access token and tested whether new Redis connections use the latest credentials."</p>
+                        <p>"I traced how the gateway renews its access token and opens a new connection to Azure Managed Redis."</p>
                     </div>
                     <div>
                         <span class="small-label company-label">"InblackM"</span>
                         <h3>"Verifying order references"</h3>
-                        <p>"I built a read-only assistant for order review. The server checks each order reference against the original records, which staff can still inspect if a check fails."</p>
+                        <p>"I worked on a read-only assistant for order review. Staff can compare order references in the response with the original records."</p>
                     </div>
                 </div>
                 <ol class="workflow">

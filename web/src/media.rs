@@ -104,8 +104,8 @@ pub fn film(slug: &str) -> String {
         let active = if path == slug {
             start = time;
             let (heading, company, description) = match (short, c.key) {
-                (true, "overview") => ("My work at SCB and InblackM", "Bangkok, Thailand", "I develop banking APIs at SCB. At InblackM, I lead a team building tools for pricing, orders and payments."),
-                (true, "ai") => ("A read-only order assistant", "InblackM", "I built an AI assistant that checks order references against the original records. It can read orders but cannot modify them."),
+                (true, "overview") => ("My work at SCB and InblackM", "Bangkok, Thailand", "I develop banking APIs at SCB. My part-time consulting work at InblackM covers pricing, orders and payments."),
+                (true, "ai") => ("A read-only order assistant", "InblackM", "I contributed to an assistant that checks order references against the original records. It can read orders but cannot modify them."),
                 (true, "closing") => ("Thank you for your time", "Wariddon Rattanamalee", "I welcome questions about my work in banking and digital commerce."),
                 _ => (c.heading, c.company, c.description),
             };

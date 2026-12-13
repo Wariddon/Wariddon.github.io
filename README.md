@@ -4,7 +4,7 @@
 
 ## ติดตั้งบนหน้าจอหลัก
 
-เปิด [วิธีติดตั้ง](https://wariddon.github.io/index.html#install) ใน Chrome บน Android หรือ Safari บน iPhone แล้วเลือกติดตั้งผ่านเมนูของเบราว์เซอร์ แอปเปิดที่หน้า Portfolio และใช้ไอคอน WR ทุกหน้าอ้างถึง `assets/pwa/app.webmanifest` เดียวกัน เว็บใช้การเชื่อมต่ออินเทอร์เน็ตเมื่อเปิดหน้าและซิงก์รายการ To-do
+เปิด [วิธีติดตั้ง](https://wariddon.github.io/index.html#install) ใน Chrome บน Android หรือ Safari บน iPhone แล้วเลือกติดตั้งผ่านเมนูของเบราว์เซอร์ แอปเปิดที่หน้า Portfolio และใช้ไอคอน WR ทุกหน้าอ้างถึง `assets/pwa/app.webmanifest` เดียวกัน เว็บใช้การเชื่อมต่ออินเทอร์เน็ตเมื่อเปิดหน้าและซิงก์รายการใน MyNote
 
 ## เว็บนี้ใช้ Rust อย่างไร
 
@@ -55,7 +55,7 @@ git status --short
 | `web/src/main.rs` | `main` เลือก serve/export/check, `route` รับ URL, `render` ประกอบหน้า, `outputs` สร้างไฟล์ |
 | `web/src/nav.rs` | ชื่อหน้า ป้ายเมนู และรูปทรงไอคอน |
 | `web/src/profile.rs` | ประวัติงาน โปรเจกต์ ทักษะ การศึกษา (อังกฤษ + ไทย) |
-| `web/src/pages/` | หน้าแรก เรซูเม่ Interview Work journal และ `<head>` ของทุกหน้า |
+| `web/src/pages/` | หน้าแรก เรซูเม่ Interview MyNote และ `<head>` ของทุกหน้า |
 | `web/client/` | โค้ดฝั่งเบราว์เซอร์ (Rust → Wasm): ค้นหา เมนู แผงด้านขวา |
 | `web/src/library.rs`, `web/content/library.json` | หมวด บทเรียน ค้นหาฝั่ง Axum และลิงก์ดาวน์โหลดโค้ด |
 | `web/src/media.rs`, `web/src/data.rs` | สไลด์ วิดีโอ ช่วงเวลา บทถอดเสียง และหน้า Interview |
@@ -102,9 +102,9 @@ fn filename(slug: &str, light: bool) -> String {
 © 2026 Wariddon Rattanamalee. All rights reserved.
 
 
-### To-do List
+### MyNote
 
-เปิด [สมุดบันทึกงาน](https://wariddon.github.io/todo.html) แล้วใส่ PIN เพื่อดูหรือเพิ่มงานจากมือถือและคอม รายการอยู่ในฐานข้อมูลออนไลน์ชุดเดียวกัน เลือก **Done** สำหรับงานที่เสร็จแล้ว หรือ **To do** สำหรับงานที่วางแผนไว้ เมื่อเว้นวันที่ว่าง ระบบใช้วันที่ขณะบันทึกตาม UTC+7 เลือกเดือนย้อนหลังได้จาก **Monthly log** และกด **Lock journal** เมื่อใช้งานเสร็จ
+เลือก [MyNote](https://wariddon.github.io/todo.html) แล้วใส่ PIN เพื่อดูหรือเพิ่มงานจากมือถือและคอม รายการอยู่ในฐานข้อมูลออนไลน์ชุดเดียวกัน เลือก **Done** สำหรับงานที่เสร็จแล้ว หรือ **To do** สำหรับงานที่วางแผนไว้ เมื่อเว้นวันที่ว่าง ระบบใช้วันที่ขณะบันทึกตาม UTC+7 เลือกเดือนย้อนหลังได้จาก **Monthly log** และกด **Lock journal** เมื่อใช้งานเสร็จ
 
 หน้า GitHub Pages ฝังฟอร์ม HTML จากบริการออนไลน์ ตัวบริการตรวจ PIN ฝั่งเซิร์ฟเวอร์และเข้ารหัสข้อความงานก่อนเก็บใน D1
 เลือก **Type** ตอนเพิ่มรายการ หรือกด **••• → Entry type → Save type** เพื่อจัดหมวดรายการเดิม ประเภทของงานรายเดือนใช้ร่วมกันทุกเดือน เลือก **All types** หรือชื่อหมวดแล้วกด **View month** เพื่อกรองตาราง

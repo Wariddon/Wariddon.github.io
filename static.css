@@ -168,7 +168,8 @@ body .tools h1 { letter-spacing:-.025em; }
   body .site-header { min-height:58px; backdrop-filter:none; transform:none; }
   body .site-header .profiles { display:none; }
   body .site-header nav.site-links { position:fixed; inset:auto 0 0; display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr)); width:100%; gap:0; background:var(--surface);
+    grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(max-content,1fr);
+    width:100%; gap:0; background:var(--surface);
     padding:5px 3px calc(5px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); border-radius:0; }
   body .site-header nav.site-links a {flex-direction:column; gap:4px; font-size:clamp(.75rem,3vw,.82rem); min-height:52px; padding:4px 0; }
   body .site-header .small-label-nav { display:inline; }
@@ -194,9 +195,6 @@ body .tools h1 { letter-spacing:-.025em; }
 @media screen and (max-width:880px) {
   body .cv .intro { display:flex; flex-direction:column; gap:12px; }
   .cv .intro .summary { order:1; }
-}
-@media screen and (max-width:999px) {
-  body .site-header nav.site-links { grid-template-columns:repeat(5,minmax(0,1fr)); }
 }
 @media screen and (max-width:360px) {
   .hero-main .eyebrow { font-size:.74rem; }

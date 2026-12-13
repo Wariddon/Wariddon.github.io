@@ -120,7 +120,7 @@ pub fn page(base: &str) -> Meta {
             noindex: false,
         },
         "todo" => Meta {
-            title: "Work journal | Wariddon",
+            title: "MyNote | Wariddon",
             description: "A private monthly work journal. Enter your PIN to view your entries.",
             path: "todo.html",
             share: None,

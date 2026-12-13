@@ -189,9 +189,10 @@ const TOPIC_INTROS: &[&str] = &[
     "ตามคำขอจองห้องจาก Nuxt ผ่าน Go ลง PostgreSQL โดยแยกกฎเวลาและการจองออกมาทดสอบได้ ก่อนลองทั้งระบบผ่านหน้าเว็บ",
     "เริ่มจากสิ่งที่อยู่ใน image ของ BookRoom แล้วตามไปว่า Kubernetes จัดการ config และข้อมูลถาวรอย่างไร ก่อนนำ image เดิมผ่าน pipeline ไปใช้งานจริง",
     "ลองเขียนระบบร้านค้าด้วย Java 17 ตั้งแต่สร้างตะกร้า คิดค่าส่ง ไปจนถึงทดสอบการออกใบเสร็จเมื่อได้รับแจ้งชำระเงินซ้ำ",
+    "ลองทดสอบเว็บแจ้งซ่อมด้วย Playwright และ TypeScript ตั้งแต่กรอกฟอร์มไปจนถึงอ่าน trace และเทียบภาพหน้าจอ ดาวน์โหลด Desk Lab ในบทแรกเพื่อฝึกทั้ง 13 เคส",
 ];
 
-const COURSES: &[usize] = &[32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
+const COURSES: &[usize] = &[33, 32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
 fn area(shelf: usize) -> &'static str {
@@ -370,7 +371,7 @@ pub fn render(query: Option<&str>) -> String {
     let paths: &[(&str, &[usize])] = &[
         ("Programming foundations", &[0, 32, 1, 2, 3, 4, 5, 6]),
         ("Languages and web projects", &[24, 14, 15, 22, 16, 21, 27, 29, 30]),
-        ("Architecture and delivery", &[7, 18, 8, 9, 11, 25, 31]),
+        ("Architecture and delivery", &[7, 18, 8, 9, 33, 11, 25, 31]),
         ("Security and privacy", &[10, 28]),
         ("AI and engineering notes", &[19, 12, 20, 13]),
         ("Interview practice", &[17, 23, 26]),

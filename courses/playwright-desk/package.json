@@ -1,0 +1,14 @@
+{
+  "name": "desk-playwright-lab",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "playwright test --workers=2 --grep-invert @visual",
+    "report": "playwright show-report",
+    "visual": "playwright test --grep @visual",
+    "all": "playwright test --workers=2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

@@ -228,11 +228,29 @@ fn course_code(shelf: usize) -> String {
                 r#"<p class="topic-code" lang="th"><b>โค้ดของคอร์ส</b> <a href="{REPO}/tree/main/{dir}">github.com/Wariddon/Wariddon.github.io/{dir}</a><br>ในเครื่อง: <code>git clone {REPO}.git</code> แล้วเปิด <code>Wariddon.github.io/{dir}</code>{note}</p>"#
             )
         }
-        None if COURSES.contains(&shelf) => {
+        // Cloudflare (25) is a course too, but it is listed with the topics.
+        None if COURSES.contains(&shelf) || shelf == 25 => {
             r#"<p class="topic-code" lang="th"><b>โค้ดของคอร์ส</b> คอร์สนี้ไม่มีโปรเจกต์แยก โค้ดตัวอย่างอยู่ในเนื้อหาของแต่ละบท</p>"#.to_string()
         }
         None => String::new(),
     }
+}
+
+/// The same pointer at the top of every lesson of a course with a project, so a
+/// reader who lands on one lesson (search, a shared link) also sees where the code is.
+fn lesson_code(shelf: usize, html: &str) -> String {
+    let Some((_, dir, _)) = COURSE_CODE.iter().find(|(s, _, _)| *s == shelf) else {
+        return html.to_string();
+    };
+    let Some(start) = html.find(r#"class="answer""#) else {
+        return html.to_string();
+    };
+    let at = start + html[start..].find('>').unwrap() + 1;
+    format!(
+        r#"{}<p class="lesson-code" lang="th"><b>โค้ดของคอร์ส</b> <a href="{REPO}/tree/main/{dir}">{dir}</a> บน GitHub</p>{}"#,
+        &html[..at],
+        &html[at..]
+    )
 }
 
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
@@ -372,7 +390,7 @@ pub fn render(query: Option<&str>) -> String {
                 ),
                 1,
             );
-        lessons[i].push_str(&crate::highlight::apply(&downloads(&marked)).replacen("<summary>", &summary, 1));
+        lessons[i].push_str(&crate::highlight::apply(&downloads(&lesson_code(i, &marked))).replacen("<summary>", &summary, 1));
         lessons[i].push('\n');
         counts[i] += 1;
     }

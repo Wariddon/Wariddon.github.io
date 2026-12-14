@@ -322,6 +322,7 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 #main[data-topic] #all .entry .answer {max-width:82ch;line-height:1.7;padding-inline:4px}
 #main[data-topic] #all .lesson-neighbors {display:none}
 .topic-intro{display:none}#main[data-topic] .topic-intro,.lesson-group:target .topic-intro{display:block;max-width:75ch;line-height:1.75;margin:12px 4px;color:var(--ink)}
+.topic-code{display:none}#main[data-topic] .topic-code,.lesson-group:target .topic-code{display:block;max-width:75ch;line-height:1.7;margin:0 4px 14px;padding:10px 14px;border:1px solid var(--line,#d6ddd9);border-left:4px solid var(--accent,#1f7a5a);border-radius:8px;overflow-wrap:anywhere}.topic-code b{margin-right:6px}.topic-code code{font-size:.88em}
 
 /* Keep long examples inside the reader on narrow screens. */
 @media screen and (max-width:999px) {
@@ -353,7 +354,7 @@ details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 .ws-search-tools button { background:none; color:var(--teal); border:0; font:inherit; cursor:pointer; }
 #main .lesson-search .search-status { margin-top:0; overflow-wrap:anywhere; }
 #main[data-mode=search][data-sort] #all .lesson-group:not([hidden]) { display:contents !important; }
-#main[data-mode=search] #all :is(.topic-head,.topic-intro,.topic-order,.lesson-seq,.lesson-number) { display:none !important; }
+#main[data-mode=search] #all :is(.topic-head,.topic-intro,.topic-code,.topic-order,.lesson-seq,.lesson-number) { display:none !important; }
 #main[data-mode=search] #all .entry > summary { display:flex; align-items:center; padding:13px 6px; gap:12px; }
 #main[data-mode=search] #all .entry > summary > span:first-of-type { flex:1; min-width:0; }
 #main[data-mode=search] #all .entry > summary small[lang=en] {

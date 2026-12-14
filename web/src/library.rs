@@ -196,6 +196,45 @@ const TOPIC_INTROS: &[&str] = &[
 
 const COURSES: &[usize] = &[35, 34, 33, 32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
+const REPO: &str = "https://github.com/Wariddon/Wariddon.github.io";
+
+/// Where each course's runnable code lives in this repository: (topic, folder, note).
+/// Courses not listed here keep their examples inside the lessons.
+const COURSE_CODE: &[(usize, &str, &str)] = &[
+    (14, "courses/go-shop", ""),
+    (15, "courses/rust-shop", ""),
+    (19, "courses/llm-practice", ""),
+    (20, "courses/agent-memory", ""),
+    (22, "web", "โค้ดของเว็บนี้เอง (Rust)"),
+    (23, "courses/node-interview", ""),
+    (26, "courses/python-interview", ""),
+    (27, "courses/next-basics", ""),
+    (28, "courses/crypto-rsa-pqc", ""),
+    (29, "courses/nuxt-fullstack", ""),
+    (30, "courses/nuxt-go-booking", ""),
+    (31, "courses/nuxt-go-booking", "โปรเจกต์เดียวกับคอร์ส Nuxt + Go: ไฟล์ของคอร์สนี้อยู่ใน deploy/ และ Dockerfile"),
+    (33, "courses/playwright-desk", "หรือดาวน์โหลด <a href=\"courses/playwright-desk.zip\">playwright-desk.zip</a>"),
+    (34, "courses/spring-webflux-booking", ""),
+    (35, "courses/nuxt-go-booking", "โปรเจกต์เดียวกับคอร์ส Nuxt + Go: ไฟล์ของคอร์สนี้อยู่ใน compose.kafka.yaml, backend/cmd/relay และ backend/cmd/notifier"),
+];
+
+/// The "code for this course" line under a course's intro: a link to the folder
+/// and how to get it, or a plain note that the code is inside each lesson.
+fn course_code(shelf: usize) -> String {
+    match COURSE_CODE.iter().find(|(s, _, _)| *s == shelf) {
+        Some((_, dir, note)) => {
+            let note = if note.is_empty() { String::new() } else { format!("<br>{note}") };
+            format!(
+                r#"<p class="topic-code" lang="th"><b>โค้ดของคอร์ส</b> <a href="{REPO}/tree/main/{dir}">github.com/Wariddon/Wariddon.github.io/{dir}</a><br>ในเครื่อง: <code>git clone {REPO}.git</code> แล้วเปิด <code>Wariddon.github.io/{dir}</code>{note}</p>"#
+            )
+        }
+        None if COURSES.contains(&shelf) => {
+            r#"<p class="topic-code" lang="th"><b>โค้ดของคอร์ส</b> คอร์สนี้ไม่มีโปรเจกต์แยก โค้ดตัวอย่างอยู่ในเนื้อหาของแต่ละบท</p>"#.to_string()
+        }
+        None => String::new(),
+    }
+}
+
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
 fn area(shelf: usize) -> &'static str {
     if COURSES.contains(&shelf) {
@@ -367,7 +406,8 @@ pub fn render(query: Option<&str>) -> String {
             r##"#main:has(#shelf-{i}:target,#shelf-{i} :target) .ws-topics a[href="#shelf-{i}"],"##
         ));
         let intro = TOPIC_INTROS.get(i).copied().unwrap_or("");
-        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="read-topic" href="#read-{i}">Read full topic</a><a class="show-all" href="#all">All lessons</a></header><p class="topic-intro" lang="th">{intro}</p>{order}{}</section>"##, lessons[i]));
+        let code = course_code(i);
+        groups.push_str(&format!(r##"<section class="lesson-group" id="shelf-{i}"><header class="topic-head"><h2>{title}</h2><small data-total="{count}">{count}</small><a class="read-topic" href="#read-{i}">Read full topic</a><a class="show-all" href="#all">All lessons</a></header><p class="topic-intro" lang="th">{intro}</p>{code}{order}{}</section>"##, lessons[i]));
     }
     let mut directory = String::new();
     let paths: &[(&str, &[usize])] = &[

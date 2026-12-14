@@ -53,8 +53,15 @@ const bookingSelect = `
 // CreateBooking ไม่ต้องเช็คก่อนว่าว่างไหม: ใส่เลย แล้วให้ EXCLUDE constraint ตัดสิน
 // (เช็คก่อนแล้วค่อยใส่ = race condition: สอง request เช็คผ่านพร้อมกันแล้วใส่ทั้งคู่)
 func (s *Store) CreateBooking(ctx context.Context, roomID int, userID int64, title string, start, end time.Time) (Booking, error) {
+	// การจองกับ event อยู่ใน transaction เดียว: สำเร็จพร้อมกัน หรือไม่เกิดทั้งคู่
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return Booking{}, err
+	}
+	defer tx.Rollback(ctx) // หลัง Commit แล้วไม่มีผล
+
 	var id int64
-	err := s.pool.QueryRow(ctx,
+	err = tx.QueryRow(ctx,
 		`INSERT INTO bookings (room_id, user_id, title, during) VALUES ($1, $2, $3, tstzrange($4, $5, '[)')) RETURNING id`,
 		roomID, userID, title, start, end).Scan(&id)
 	switch pgCode(err) {
@@ -64,6 +71,12 @@ func (s *Store) CreateBooking(ctx context.Context, roomID int, userID int64, tit
 		return Booking{}, ErrNotFound // ไม่มีห้องนี้
 	}
 	if err != nil {
+		return Booking{}, err
+	}
+	if err := addBookingEvent(ctx, tx, id, "booking.created"); err != nil {
+		return Booking{}, err
+	}
+	if err := tx.Commit(ctx); err != nil {
 		return Booking{}, err
 	}
 	return s.GetBooking(ctx, id)
@@ -102,12 +115,20 @@ func (s *Store) UpcomingForUser(ctx context.Context, userID int64, now time.Time
 // CancelBooking ไม่ลบแถวทิ้ง แค่ประทับเวลายกเลิก: เก็บประวัติไว้ และช่วงเวลานั้นว่างทันที
 // (EXCLUDE มี WHERE cancelled_at IS NULL)
 func (s *Store) CancelBooking(ctx context.Context, id int64) error {
-	tag, err := s.pool.Exec(ctx, `UPDATE bookings SET cancelled_at = now() WHERE id = $1 AND cancelled_at IS NULL`, id)
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback(ctx)
+	tag, err := tx.Exec(ctx, `UPDATE bookings SET cancelled_at = now() WHERE id = $1 AND cancelled_at IS NULL`, id)
 	if err != nil {
 		return err
 	}
 	if tag.RowsAffected() == 0 {
 		return ErrNotFound
 	}
-	return nil
+	if err := addBookingEvent(ctx, tx, id, "booking.cancelled"); err != nil {
+		return err
+	}
+	return tx.Commit(ctx)
 }

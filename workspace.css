@@ -190,9 +190,9 @@ html[data-theme=dark] .lesson-figure {
   .lesson-figure figcaption::before { content:"ปัดซ้าย–ขวาเพื่อดูรูปทั้งหมด · "; color:var(--teal,#09674e); font-weight:600; }
 }
 /* JVM topic tables: wrap the first column so answers keep a readable width. */
-details:is([data-shelf="21"],[data-shelf="34"]) .lesson-table td:first-child { white-space:normal; }
-details:is([data-shelf="21"],[data-shelf="34"]) .lesson-table :is(td,th) { min-width:7.5em; }
-details[data-shelf="34"] .lesson-table td code { overflow-wrap:anywhere; }
+details:is([data-shelf="21"],[data-shelf="34"],[data-shelf="35"]) .lesson-table td:first-child { white-space:normal; }
+details:is([data-shelf="21"],[data-shelf="34"],[data-shelf="35"]) .lesson-table :is(td,th) { min-width:7.5em; }
+details:is([data-shelf="34"],[data-shelf="35"]) .lesson-table td code { overflow-wrap:anywhere; }
 details[data-shelf="21"] .answer > details.solution { margin:8px 0; }
 /* "เพิ่มล่าสุด" block under search, ใหม่ badge in the topic list, reading order under a topic title. */
 .ws-recent { margin-top:14px; padding:12px 14px; border:1px solid var(--line,#d5ded8); border-radius:8px; background:var(--surface,#fff); }

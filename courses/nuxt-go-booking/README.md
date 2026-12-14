@@ -72,12 +72,35 @@ kubectl apply -k deploy/k8s/overlays/local
 - `deploy/k8s/base`: Deployment + probe, Service, PDB, HPA, Gateway API, NetworkPolicy
 - `deploy/k8s/overlays/{local,aws,azure}`: ส่วนที่ต่างกันในแต่ละที่ · `deploy/aws.md`, `deploy/azure.md`: ขั้นตอนบน cloud (ยังไม่ได้รันบนบัญชีจริง)
 
+## Kafka: event การจอง (คอร์ส Kafka with Go)
+
+```powershell
+# เพิ่ม Kafka 4 (KRaft) + relay + notifier ทับบนระบบเดิม
+$env:SEED_PASSWORD = "bookroom-demo-123"
+docker compose -f compose.yaml -f compose.kafka.yaml up -d --build
+```
+
+```
+POST /api/bookings ──▶ bookings + outbox (transaction เดียว)
+relay   : outbox ──▶ topic bookroom.bookings (3 partition, key = room_id)
+notifier: consumer group bookroom-notifier ──▶ notifications (กันซ้ำด้วย processed_events)
+          ข้อความเสีย ──▶ bookroom.bookings.dlq
+```
+
+- `backend/internal/store/outbox.go`: เขียน event ใน transaction เดียวกับการจอง, `FOR UPDATE SKIP LOCKED` ให้ relay หลายตัวไม่ชนกัน
+- `backend/cmd/relay`: producer (idempotent, acks=all) · `backend/cmd/notifier`: consumer (commit เอง, retry, DLQ, ปิดอย่างนุ่มนวล)
+- `backend/internal/events`: รูปแบบ event และการต่อ Kafka จาก env (`KAFKA_BROKERS`, `KAFKA_TLS`, `KAFKA_SASL_MECHANISM`,
+  `KAFKA_USERNAME`, `KAFKA_PASSWORD`, `KAFKA_LOG_LEVEL`) ใช้ได้ทั้งบนเครื่อง, Amazon MSK และ Azure Event Hubs
+- โปรแกรมบนเครื่องต่อ Kafka ที่ `localhost:29092` ส่วน container ใน compose ใช้ `kafka:9092`
+
 ## โครงสร้าง
 
 ```
 backend/                         Go
   cmd/api/main.go                เริ่มระบบ: config → DB pool → migrate → seed → HTTP server + graceful shutdown
   cmd/devdb/main.go              PostgreSQL สำหรับพัฒนาโดยไม่ต้องมี Docker
+  cmd/relay, cmd/notifier        outbox → Kafka และ Kafka consumer (คอร์ส Kafka)
+  internal/events                รูปแบบ event + การต่อ Kafka
   internal/config                อ่าน env
   internal/store                 SQL ทั้งหมด + migration (embed) + แปลง error ของ Postgres
   internal/booking               กฎการจอง (pure function) + unit test

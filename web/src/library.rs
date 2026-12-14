@@ -191,9 +191,10 @@ const TOPIC_INTROS: &[&str] = &[
     "ลองเขียนระบบร้านค้าด้วย Java 17 ตั้งแต่สร้างตะกร้า คิดค่าส่ง ไปจนถึงทดสอบการออกใบเสร็จเมื่อได้รับแจ้งชำระเงินซ้ำ",
     "ลองทดสอบเว็บแจ้งซ่อมด้วย Playwright และ TypeScript ตั้งแต่กรอกฟอร์มไปจนถึงอ่าน trace และเทียบภาพหน้าจอ ดาวน์โหลด Desk Lab ในบทแรกเพื่อฝึกทั้ง 13 เคส",
     "ตามคำขอจองห้องผ่าน event loop ของ WebFlux ลง PostgreSQL ด้วย R2DBC แล้ววัดผลจริงว่า operator, backpressure, retry และการ block thread เปลี่ยนเวลาตอบอย่างไร ก่อนทดสอบและนำขึ้น container",
+    "ตามการจองหนึ่งครั้งจากตาราง outbox ผ่าน Kafka ไปถึงการแจ้งเตือน แล้วลองทำให้ระบบพังทีละจุด ทั้งส่งซ้ำ ข้อความเสีย consumer หยุด และ deploy ใหม่ เพื่อดูว่าไม่มี event ไหนหาย",
 ];
 
-const COURSES: &[usize] = &[34, 33, 32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
+const COURSES: &[usize] = &[35, 34, 33, 32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
 /// The filter "Area" of a topic: courses, essentials (topics 0-6) or systems.
 fn area(shelf: usize) -> &'static str {

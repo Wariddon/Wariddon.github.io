@@ -192,9 +192,10 @@ const TOPIC_INTROS: &[&str] = &[
     "ลองทดสอบเว็บแจ้งซ่อมด้วย Playwright และ TypeScript ตั้งแต่กรอกฟอร์มไปจนถึงอ่าน trace และเทียบภาพหน้าจอ ดาวน์โหลด Desk Lab ในบทแรกเพื่อฝึกทั้ง 13 เคส",
     "ตามคำขอจองห้องผ่าน event loop ของ WebFlux ลง PostgreSQL ด้วย R2DBC แล้ววัดผลจริงว่า operator, backpressure, retry และการ block thread เปลี่ยนเวลาตอบอย่างไร ก่อนทดสอบและนำขึ้น container",
     "ตามการจองหนึ่งครั้งจากตาราง outbox ผ่าน Kafka ไปถึงการแจ้งเตือน แล้วลองทำให้ระบบพังทีละจุด ทั้งส่งซ้ำ ข้อความเสีย consumer หยุด และ deploy ใหม่ เพื่อดูว่าไม่มี event ไหนหาย",
+    "ระบบรับออเดอร์ใช้ Connection Pool เพื่อเชื่อมต่อฐานข้อมูล เก็บงานรอส่งด้วย Outbox Pattern และใช้ Circuit Breaker เพื่อพักการส่งเมื่อปลายทางมีปัญหา ลองทำให้คำยืนยันหายแล้วดูว่าทำไมผู้รับจึงสร้างการแจ้งเตือนเพียงครั้งเดียว",
 ];
 
-const COURSES: &[usize] = &[35, 34, 33, 32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
+const COURSES: &[usize] = &[36, 35, 34, 33, 32, 24, 23, 26, 27, 28, 29, 30, 31, 17, 14, 15, 16, 21, 22, 18, 19, 20];
 
 const REPO: &str = "https://github.com/Wariddon/Wariddon.github.io";
 
@@ -216,6 +217,7 @@ const COURSE_CODE: &[(usize, &str, &str)] = &[
     (33, "courses/playwright-desk", "หรือดาวน์โหลด <a href=\"courses/playwright-desk.zip\">playwright-desk.zip</a>"),
     (34, "courses/spring-webflux-booking", ""),
     (35, "courses/nuxt-go-booking", "โปรเจกต์เดียวกับคอร์ส Nuxt + Go: ไฟล์ของคอร์สนี้อยู่ใน compose.kafka.yaml, backend/cmd/relay และ backend/cmd/notifier"),
+    (36, "courses/backend-reliability", "ใช้ Python 3.10 ขึ้นไป เปิดโฟลเดอร์นี้แล้วรัน <code>python -B lab.py</code> ได้เลย"),
 ];
 
 /// The "code for this course" line under a course's intro: a link to the folder
@@ -431,7 +433,7 @@ pub fn render(query: Option<&str>) -> String {
     let paths: &[(&str, &[usize])] = &[
         ("Programming foundations", &[0, 32, 1, 2, 3, 4, 5, 6]),
         ("Languages and web projects", &[24, 14, 15, 22, 16, 21, 27, 29, 30]),
-        ("Architecture and delivery", &[7, 18, 8, 9, 33, 11, 25, 31]),
+        ("Architecture and delivery", &[7, 18, 36, 8, 9, 33, 11, 25, 31]),
         ("Security and privacy", &[10, 28]),
         ("AI and engineering notes", &[19, 12, 20, 13]),
         ("Interview practice", &[17, 23, 26]),

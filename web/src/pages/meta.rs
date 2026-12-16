@@ -121,10 +121,10 @@ pub fn page(base: &str) -> Meta {
         },
         "todo" => Meta {
             title: "MyNote | Wariddon",
-            description: "A private monthly work journal. Enter your PIN to view your entries.",
+            description: "A private notepad and monthly log. Enter your PIN to open MyNote.",
             path: "todo.html",
             share: None,
-            styles: &["styles.css?v=forest", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors", "todo.css?v=head2"],
+            styles: &["styles.css?v=forest", "portfolio-ui.css?v=black", "site-shell.css?v=code-colors", "todo.css?v=pad1"],
             scripts: &[],
             resume_alternates: false,
             noindex: true,

@@ -9,7 +9,7 @@ const validDate = date => /^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date
 const digest = async text => b64(await crypto.subtle.digest("SHA-256", utf8.encode(text)));
 
 function page(body, theme, status = 200) {
-  return new Response(`<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Work journal</title><style>
+  return new Response(`<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyNote</title><style>
   *{box-sizing:border-box}html{color-scheme:dark;--bg:#0e0e0e;--ink:#f2f2f2;--muted:#babfbc;--line:#424943;--accent:#9be1be;--on:#112a24}html[data-theme=light]{color-scheme:light;--bg:#f4f8f5;--ink:#192e27;--muted:#476055;--line:#a7b8ad;--accent:#135c4c;--on:#fff}
   body{margin:0;padding:8px 4px 20px;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}h2{font-size:1.25rem;margin:0 0 12px}p{margin:6px 0 12px}.note,time{color:var(--muted)}label{display:grid;gap:4px}input,textarea,select,button{font:inherit;border-radius:7px;padding:9px 11px;min-height:44px}input,textarea,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:100%;min-width:0}textarea{resize:vertical}button{border:0;background:var(--accent);color:var(--on);cursor:pointer;font-weight:600}.quiet{background:transparent;color:var(--ink);border:1px solid var(--line)}.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.editor,.unlock{display:grid;gap:12px;align-content:start}.unlock{max-width:320px}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,48px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}ul{list-style:none;padding:0}li{border-top:1px solid var(--line);padding:12px 0}li p{white-space:pre-wrap;overflow-wrap:anywhere}.msg{font-weight:600}@media(max-width:720px){.columns{display:block}section+section{margin-top:26px}}
   body:has(.pin-screen){padding:0}
@@ -83,6 +83,58 @@ function page(body, theme, status = 200) {
   @supports selector(:has(*)){
     .monthly-log:not(:has(.check-cell input[checked]:not(:checked),.check-cell input:not([checked]):checked)) .check-actions{display:none}
   }
+  body:has(.pad){padding:0}
+  .pad{--paper:#151617;--edge:#303333;--pick:#1c332d;--rule:#292c2c;--danger:#ffada4;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;min-height:310px}
+  [data-theme=light] .pad{--paper:#fff;--edge:#d4dfd8;--pick:#d8eee5;--rule:#e7efeb;--danger:#942e23}
+  .padbar,.tabs,.tools,.foot,.shelf-title,.pager{display:flex;align-items:center;gap:8px}
+  .padbar,.foot,.shelf-title,.pager{justify-content:space-between}
+  .padbar{padding:6px 14px;border-bottom:1px solid var(--edge)}
+  .pad button,.tabs button,.tabs strong,.shelf-title{font-size:14px;font-weight:600}
+  .tabs strong,.tabs button,.subtle{padding:10px;color:var(--muted);background:none;border:none;display:inline-flex;align-items:center;gap:7px}
+  .tabs strong{position:relative;color:var(--accent)}
+  .tabs strong:after{content:"";position:absolute;inset:auto 6px -7px;height:2px;background:var(--accent)}
+  .pad button:hover,.tabs button:hover{background:var(--pick);color:var(--accent)}
+  .pad button:focus-visible,.tabs button:focus-visible,#list-toggle:focus-visible+.show-list{outline:2px solid var(--accent);outline-offset:-2px}
+  .pad-layout{display:grid;grid-template-columns:clamp(224px,24vw,310px) minmax(0,1fr);min-height:0}
+  .library{overflow:auto;border-right:1px solid var(--edge);padding:10px}
+  .library .show-list{display:none;cursor:pointer}
+  .shelf-title{color:var(--muted);padding:0 6px 6px}
+  .pad .new{color:var(--accent);font-size:15px}
+  .pad .preview{background:none;width:100%;text-align:left;padding:12px;display:grid;gap:4px;min-width:0;color:var(--ink);margin-bottom:3px}
+  .preview span,.preview small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .preview span{font-size:16px}
+  .preview small,.preview time,.foot,.empty{font-size:13px;color:var(--muted);font-weight:400}
+  .pad .preview[aria-current]{background:var(--pick);box-shadow:inset 3px 0 var(--accent);color:var(--accent)}
+  .empty{padding:12px 6px}
+  .sheet{background:var(--paper);display:flex;flex-direction:column;min-height:0}
+  .sheet textarea{flex:1;width:100%;padding:0 clamp(16px,3.4vw,58px);margin:18px 0 0;border:none;border-radius:0;outline:none;font:17px/34px system-ui,sans-serif;resize:none;tab-size:4;background:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px) local;caret-color:var(--accent)}
+  .sheet textarea:focus-visible{box-shadow:inset 2px 0 var(--accent)}
+  .sheet textarea::placeholder{color:var(--muted)}
+  .foot{padding:5px 14px;min-height:54px;border-top:1px solid var(--edge);flex-wrap:wrap}
+  .pad .danger{color:var(--danger)}
+  .pad .save{padding-inline:20px}
+  .pad .save:hover{background:var(--accent);color:var(--on);filter:brightness(.93)}
+  .pad .alert{color:var(--danger);padding:8px 16px;margin:0;font-size:14px}
+  .pad .saved{color:var(--accent)}
+  .mobile-new,#list-toggle{display:none}
+  @media(max-width:680px){
+    #list-toggle{display:block;position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+    .show-list:before{content:"＋";margin-right:6px}
+    #list-toggle:checked+.show-list:before{content:"−"}
+  }
+  .journal-bar{padding:4px 2px 6px;gap:4px}
+  @media(max-width:680px){
+    .padbar{padding:6px}.tabs,.tools{gap:2px}.tabs button,.tabs strong,.tools button,.pad .save{padding-inline:9px}
+    .pad-layout{display:flex;flex-direction:column;position:relative}
+    .library{flex:none;border:0;padding:0;display:flex;align-items:center;justify-content:space-between;max-height:44px}
+    .library .show-list{display:block;font-size:14px;font-weight:600;padding:10px 14px;color:var(--accent)}
+    #list-toggle:not(:checked)~.items{display:none}
+    .items{position:absolute;inset:44px 0 0;z-index:1;background:var(--bg);overflow:auto;padding:8px}
+    .shelf-title{display:none}.mobile-new{display:inline-flex}.sheet{flex:1}
+    .sheet textarea{margin-top:8px;font-size:16px;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+    .foot{padding:3px 10px;gap:2px}.foot button{padding:6px}
+  }
+  @media(max-width:385px){.tabs svg,.tools svg{display:none}.tabs button,.tabs strong,.tools button,.pad .save{padding-inline:6px}.padbar{padding-inline:3px}}
   </style></head><body>${body}</body></html>`, {status, headers:{
     "content-type":"text/html; charset=utf-8","cache-control":"no-store","referrer-policy":"same-origin",
     "content-security-policy":`default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'self' ${PORTFOLIO}`,
@@ -90,7 +142,7 @@ function page(body, theme, status = 200) {
   }});
 }
 const hidden = (name,value) => `<input type="hidden" name="${name}" value="${esc(value)}">`;
-function gate(theme, message = "", status = 200) {
+function gate(theme, message = "", status = 200, recovery = "") {
   const pinError = status === 401 && message.startsWith("Incorrect PIN");
   const feedback = message ? `<p id="pin-message" class="pin-message" role="alert">${esc(message)}</p>` : "";
   return page(`<main class="pin-screen"><div class="pin-card">
@@ -99,10 +151,10 @@ function gate(theme, message = "", status = 200) {
       <span class="book-owner">Wariddon<br>Rattanamalee</span>
     </div></div>
     <form method="post" action="/unlock" class="pin-form" aria-labelledby="pin-title">
-      ${hidden("theme",theme)}<h2 id="pin-title">Work journal</h2>
-      <div><label for="journal-pin">8-digit PIN</label>
-      <input id="journal-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{8}" minlength="8" maxlength="8" required placeholder="────────" ${pinError?'aria-invalid="true"':''} ${message?'aria-describedby="pin-message"':''}>${feedback}</div>
-      <button type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Unlock journal</button>
+      ${hidden("theme",theme)}${recovery?hidden("recovery",recovery):""}<h2 id="pin-title">MyNote</h2>
+      <div><label for="journal-pin">4-digit PIN</label>
+      <input id="journal-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4}" minlength="4" maxlength="4" required placeholder="────" ${pinError?'aria-invalid="true"':''} ${message?'aria-describedby="pin-message"':''}>${feedback}</div>
+      <button type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Unlock MyNote</button>
     </form></div></main>`, theme, status);
 }
 async function verify(pin, verifier) {
@@ -124,8 +176,8 @@ async function decrypt(row,key) {
   const [iv,ct]=row.body.split(".");
   return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(iv),additionalData:utf8.encode(row.id)},key,bytes(ct)));
 }
-async function allowance(db,bucket,limit,now) {
-  const result=await db.prepare("INSERT INTO attempts VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=CASE WHEN until_time<=? THEN 1 ELSE count+1 END, until_time=CASE WHEN until_time<=? THEN excluded.until_time ELSE until_time END WHERE until_time<=? OR count<? RETURNING count").bind(bucket,now+300,now,now,now,limit).first();
+async function allowance(db,bucket,limit,now,window) {
+  const result=await db.prepare("INSERT INTO attempts VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=CASE WHEN until_time<=? THEN 1 ELSE count+1 END, until_time=CASE WHEN until_time<=? THEN excluded.until_time ELSE until_time END WHERE until_time<=? OR count<? RETURNING count").bind(bucket,now+window,now,now,now,limit).first();
   return !!result;
 }
 const monthPattern = /^\d{4}-(0[1-9]|1[012])$/;
@@ -243,7 +295,7 @@ async function journal(env,token,theme,month,message="",filter="") {
         <button class="quiet" type="button" popovertarget="${menu}" popovertargetaction="hide">Close</button></div></div>
       </td></tr>`;
   }));
-  return page(`<main class="monthly-log"><div class="journal-bar"><h1>Monthly log</h1>${op("/lock","","Lock journal")}</div>
+  return page(`<main class="monthly-log"><div class="journal-bar"><nav class="tabs">${op("/notes","",pen+"Notepad")}<strong>Monthly log</strong></nav>${op("/lock","","Lock")}</div>
     ${message ? `<p class="msg" role="status">${esc(message)}</p>` : ""}
     <div class="journal-tools"><form method="post" action="/view" class="month-picker">
       ${hidden("token",token)}${hidden("theme",theme)}
@@ -265,12 +317,109 @@ async function journal(env,token,theme,month,message="",filter="") {
     </table><form method="post" id="checks" action="/checks">${auth}
       <div class="check-actions"><span>Unsaved changes</span><button>Save changes</button></div></form></main>`,theme);
 }
+const icon = d => `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`;
+const pen = icon("M4 4h11M4 9h6M4 14h3M18 7l3 3-10 10-4 1 1-4z");
+const lock = icon("M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3");
+const noteTime = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"});
+const noteSize = 16000;
+const pageSize = 24;
+const plain = f => (f.get("text")||"").replace(/\r\n?/g,"\n");
+const noteHash = (token,text) => digest(token+"\n"+text);
+
+async function notepad(env,token,theme,selected="",offset=0,notice="",draft=null) {
+  const db=env.DB, key=await cryptKey(env);
+  const {results}=await db.prepare("SELECT id,preview,updated FROM notes ORDER BY updated DESC,id LIMIT ? OFFSET ?").bind(pageSize+1,offset).all();
+  if(offset && !results.length) return notepad(env,token,theme,selected,0,notice,draft);
+  const active=selected || results[0]?.id;
+  const row=active && active!=="new" ? await db.prepare("SELECT * FROM notes WHERE id=?").bind(active).first() : null;
+  const id=row?.id || uid();
+  const original=row ? await decrypt(row,key) : "";
+  const previews=await Promise.all(results.slice(0,pageSize).map(async item=>{
+    const snippet=await decrypt({id:item.id+"/preview",body:item.preview},key);
+    const [title,...rest]=snippet.split("\n");
+    return `<button class="preview" name="go" value="${item.id}" ${item.id===id?'aria-current="page"':""}>
+      <span>${esc(title)}</span>${rest.length?`<small>${esc(rest.join(" "))}</small>`:""}<time>${noteTime.format(item.updated)}</time></button>`;
+  }));
+  const add=`<button class="new subtle" name="go" value="new">＋ New note</button>`;
+  return page(`<main><form class="pad" action="/write" method="post">
+    ${hidden("token",token)}${hidden("theme",theme)}${hidden("id",id)}${hidden("version",row?.version||0)}
+    ${hidden("original",await noteHash(token,original))}${hidden("offset",offset)}
+    <div class="padbar"><nav class="tabs"><strong>${pen}Notepad</strong><button name="go" value="monthly">Monthly log</button></nav>
+      <div class="tools"><button class="subtle" name="go" value="lock">${lock}Lock</button><button class="save" name="go" value="save">Save</button></div>
+    </div>
+    <div class="pad-layout">
+      <aside class="library" aria-label="Saved notes">
+        <input type="checkbox" id="list-toggle" aria-controls="note-list"><label class="show-list" for="list-toggle">Notes</label>
+        <div class="mobile-new">${add}</div>
+        <div class="items" id="note-list"><div class="shelf-title">Notes${add}</div>
+          ${previews.join("") || '<p class="empty">The first line becomes the note title.</p>'}
+          <div class="pager">${offset?'<button class="subtle" name="go" value="newer">Newer</button>':""}
+          ${results.length>pageSize?'<button class="subtle" name="go" value="older">Older</button>':""}</div>
+        </div>
+      </aside>
+      <section class="sheet" aria-label="Note editor">
+        ${notice && notice!=="Saved"?`<p class="alert" role="alert">${esc(notice)}</p>`:""}
+        <textarea name="text" maxlength="${noteSize}" aria-label="Note text" placeholder="Start writing…" spellcheck="true">
+${esc(draft??original)}</textarea>
+        <div class="foot"><span role="status">${row?`<span class="saved">${notice==="Saved"?"Saved · ":""}</span>${noteTime.format(row.updated)}`:"New note"} · UTC+7</span>
+          ${row?'<button name="go" value="delete" class="subtle danger">Delete</button>':""}</div>
+      </section>
+    </div></form></main>`,theme);
+}
+
+async function writeNote(env,token,theme,f) {
+  const db=env.DB, id=f.get("id"), version=Number(f.get("version"));
+  const offset=Number(f.get("offset")||0), go=f.get("go")||"save", text=plain(f);
+  if(!idPattern.test(id)||!Number.isSafeInteger(version)||version<0||!Number.isSafeInteger(offset)||offset<0||text.length>noteSize)
+    return page("Invalid note.",theme,400);
+  const conflict=()=>notepad(env,token,theme,"new",0,"This note changed on another device. Your draft is here. Save it as a separate note.",text);
+  if(go==="remove"){
+    const result=await db.prepare("DELETE FROM notes WHERE id=? AND version=?").bind(id,version).run();
+    return notepad(env,token,theme,"",0,result.meta.changes?"":"The note changed. Nothing was deleted.");
+  }
+  if(go==="delete"){
+    return page(`<main class="calendar-editor"><h1>Delete this note?</h1><p>This also removes it from your other devices.</p>
+      <form action="/write" method="post" class="row">
+      ${hidden("token",token)}${hidden("theme",theme)}${hidden("id",id)}${hidden("version",version)}${hidden("text",text)}
+      <button name="go" value="cancel">Cancel</button><button class="quiet" name="go" value="remove">Delete note</button></form></main>`,theme);
+  }
+  if(go==="cancel"){
+    const current=await db.prepare("SELECT version FROM notes WHERE id=?").bind(id).first();
+    return current?.version===version ? notepad(env,token,theme,id,offset,"",text) : conflict();
+  }
+  // Navigation and Lock submit the editor too. Only write a changed draft.
+  const changed=f.get("original")!==await noteHash(token,text);
+  if(!text.trim() && (go==="save" || version && changed && go!=="lock"))
+    return notepad(env,token,theme,"new",0,"Write something before saving. Use Delete to remove a saved note.",text);
+  if(changed && text.trim()){
+    const key=await cryptKey(env);
+    const body=await encrypt(text,key,id);
+    const preview=await encrypt(text.trim().slice(0,160),key,id+"/preview");
+    const now=Date.now();
+    const result=version===0
+      ? await db.prepare("INSERT INTO notes(id,body,preview,updated,version) VALUES (?,?,?,?,1) ON CONFLICT(id) DO NOTHING").bind(id,body,preview,now).run()
+      : await db.prepare("UPDATE notes SET body=?,preview=?,updated=?,version=version+1 WHERE id=? AND version=?").bind(body,preview,now,id,version).run();
+    if(!result.meta.changes) return conflict();
+  }
+  if(go==="lock") return lockSession(db,token,theme);
+  if(go==="monthly") return journal(env,token,theme,today().slice(0,7));
+  if(go==="older" || go==="newer") return notepad(env,token,theme,id,Math.max(0,offset+(go==="older"?pageSize:-pageSize)));
+  if(go==="new" || idPattern.test(go)) return notepad(env,token,theme,go,go==="new"?0:offset);
+  return notepad(env,token,theme,id,0,"Saved");
+}
+
+const sessionHash=token=>digest("notepad/v1/"+token);
+async function lockSession(db,token,theme){
+  await db.prepare("DELETE FROM sessions WHERE digest=?").bind(await sessionHash(token)).run();
+  return gate(theme);
+}
+
 async function handle(req,env) {
   const url=new URL(req.url);
   let theme=url.searchParams.get("theme")==="light"?"light":"dark";
   if(req.method==="GET") return url.pathname==="/"?gate(theme):page("Not found.",theme,404);
-  if(req.method!=="POST" || !["/type","/reminder","/calendar","/unlock","/lock","/save","/view","/done","/repeat","/stop-repeat","/checks","/confirm-remove","/remove"].includes(url.pathname)) return page("Not found.",theme,404);
-  if(!req.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded") || Number(req.headers.get("content-length")||0)>65536) return page("Invalid form.",theme,400);
+  if(req.method!=="POST" || !["/notes","/write","/type","/reminder","/calendar","/unlock","/lock","/save","/view","/done","/repeat","/stop-repeat","/checks","/confirm-remove","/remove"].includes(url.pathname)) return page("Not found.",theme,404);
+  if(!req.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded") || Number(req.headers.get("content-length")||0)>240000) return page("Invalid form.",theme,400);
   const source = req.headers.get("origin");
   if(source && source!==url.origin && source!==PORTFOLIO) return page("Invalid form origin.",theme,403);
   const f=new URLSearchParams(await req.text());
@@ -279,19 +428,38 @@ async function handle(req,env) {
   if(url.pathname==="/unlock") {
     const ip=await digest(req.headers.get("cf-connecting-ip")||"unknown");
     await db.batch([db.prepare("DELETE FROM sessions WHERE expires<=?").bind(now),db.prepare("DELETE FROM attempts WHERE until_time<=?").bind(now)]);
-    if(!await allowance(db,ip,6,now) || !await allowance(db,"total",60,now)) return gate(theme,"Too many attempts. Try again in five minutes.",429);
+    const recovery=f.get("recovery")||"";
+    if(!await allowance(db,ip,5,now,900) || !await allowance(db,"all-pins",12,now,3600) || !await allowance(db,"daily-pins",30,now,86400))
+      return gate(theme,"Too many attempts. Try again later.",429,recovery);
     const pin=f.get("pin")||"";
-    if(pin.length>64 || !await verify(pin,env.JOURNAL_VERIFIER)) return gate(theme,"Incorrect PIN. Please try again.",401);
+    if(!/^\d{4}$/.test(pin) || !await verify(pin,env.JOURNAL_VERIFIER)) return gate(theme,"Incorrect PIN. Please try again.",401,recovery);
     const token=uid()+uid();
-    await db.batch([db.prepare("INSERT INTO sessions VALUES (?,?)").bind(await digest(token),now+900),db.prepare("DELETE FROM attempts WHERE bucket=?").bind(ip)]);
-    return journal(env,token,theme,today().slice(0,7));
+    await db.batch([
+      db.prepare("INSERT INTO sessions VALUES (?,?)").bind(await sessionHash(token),now+900),
+      db.prepare("DELETE FROM attempts WHERE bucket=?").bind(ip),
+      db.prepare("UPDATE attempts SET count=max(0,count-1) WHERE bucket IN ('all-pins','daily-pins')")
+    ]);
+    if(recovery){
+      try{
+        const draft=await decrypt({id:"draft",body:recovery},await cryptKey(env));
+        return notepad(env,token,theme,"new",0,"Your session expired. Save this draft as a new note.",draft);
+      }catch{ return notepad(env,token,theme,"",0,"Could not recover the draft."); }
+    }
+    return notepad(env,token,theme);
   }
   const token=f.get("token")||"";
   if(token.length!==72) return gate(theme,"Enter your PIN to continue.",401);
-  const hashed=await digest(token);
+  const hashed=await sessionHash(token);
   const session=await db.prepare("UPDATE sessions SET expires=? WHERE digest=? AND expires>? RETURNING expires").bind(now+900,hashed,now).first();
-  if(!session) return gate(theme,"Your session has expired. Enter your PIN to continue.",401);
-  if(url.pathname==="/lock"){await db.prepare("DELETE FROM sessions WHERE digest=?").bind(hashed).run(); return gate(theme);}
+  if(!session){
+    const draft=url.pathname==="/write" && plain(f);
+    const recovery=draft && draft.length<=noteSize && await noteHash(token,draft)!==f.get("original")
+      ? await encrypt(draft,await cryptKey(env),"draft") : "";
+    return gate(theme,recovery?"Unlock to recover your draft.":"Your session has expired. Enter your PIN to continue.",401,recovery);
+  }
+  if(url.pathname==="/lock")return lockSession(db,token,theme);
+  if(url.pathname==="/notes")return notepad(env,token,theme);
+  if(url.pathname==="/write")return writeNote(env,token,theme,f);
   const id=f.get("id")||"",month=f.get("month")||today().slice(0,7);
   const filter=entryTypes.includes(f.get("filter")) ? f.get("filter") : "";
   const view=(m,msg="") => journal(env,token,theme,m,msg,filter);

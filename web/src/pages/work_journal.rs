@@ -12,9 +12,9 @@ pub fn render(light: bool) -> String {
         <main id="main" class="journal online-journal">
             <header class="journal-head">
                 <h1>"MyNote"</h1>
-                <a class="note" href=url.clone()>"Open the journal in full view"</a>
+                <a class="note" href=url.clone()>"Full screen"</a>
             </header>
-            <iframe title="Private work journal · PIN required" name="work-journal" src=url referrerpolicy="strict-origin"></iframe>
+            <iframe title="Private notepad and monthly log · PIN required" name="work-journal" src=url referrerpolicy="strict-origin"></iframe>
         </main>
     }
     .to_html()
